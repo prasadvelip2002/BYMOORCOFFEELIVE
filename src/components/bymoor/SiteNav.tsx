@@ -38,11 +38,11 @@ export function SiteNav() {
             <Coffee className="size-5" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-base tracking-wide text-cream">
-              Authentic Coorg Coffee
+            <span className="block font-display text-lg tracking-wide text-cream">
+              Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
             </span>
-            <span className="eyebrow block text-[0.6rem] text-accent">
-              From the land of mist &amp; honey
+            <span className="eyebrow block text-[0.62rem] text-accent tracking-widest uppercase">
+              Pure · Premium · Timeless
             </span>
           </span>
         </a>

@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 
-export const WHATSAPP_NUMBER = "919071870722";
+export const WHATSAPP_NUMBER = "919108553083";
+export const ALT_PHONE_NUMBER = "+91 96320 62109";
 
 export function waLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -9,7 +10,7 @@ export function waLink(message: string) {
 export function WhatsAppFloat() {
   return (
     <a
-      href={waLink("Hello Authentic Coorg Coffee! I would like to place an order.")}
+      href={waLink("Hello Bymoor Coffee! I would like to order the Premium Chikmagalur Filter Coffee.")}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteNav } from "@/components/coorg/SiteNav";
-import { Hero } from "@/components/coorg/Hero";
+import { SiteNav } from "@/components/bymoor/SiteNav";
+import { Hero } from "@/components/bymoor/Hero";
 import {
   About,
   Contact,
@@ -13,23 +13,23 @@ import {
   PromoBar,
   Testimonials,
   WhyUs,
-} from "@/components/coorg/sections";
-import { WhatsAppFloat } from "@/components/coorg/WhatsAppFloat";
+} from "@/components/bymoor/sections";
+import { WhatsAppFloat } from "@/components/bymoor/WhatsAppFloat";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Authentic Coorg Coffee | 100% Pure Robusta, Farm Fresh" },
+      { title: "Bymoor Coffee | Premium Chikmagalur Filter Coffee — Strong. Smooth. Soulful." },
       {
         name: "description",
         content:
-          "Buy 100% pure Robusta coffee powder from the misty hills of Coorg. Freshly roasted small batches, farm direct, delivered across India. Order on WhatsApp.",
+          "Buy authentic Bymoor Premium Chikmagalur Filter Coffee. Pure, Premium, Timeless South Indian filter coffee. 100% Arabica bean + chicory blend, shade grown. Order on WhatsApp: 91085 53083.",
       },
-      { property: "og:title", content: "Authentic Coorg Coffee | From Our Land to Your Cup" },
+      { property: "og:title", content: "Bymoor Coffee | From the Hills of Chikmagalur to Your Cup" },
       {
         property: "og:description",
         content:
-          "Single-origin Coorg coffee — handpicked, sun-dried and freshly roasted. Rich aroma, bold flavour, farm direct.",
+          "Strong. Smooth. Soulful. Authentic filter coffee from the misty hills of Chikkamagalur. Festive Offer 35% OFF.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,14 +40,14 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "Authentic Coorg Coffee",
+          name: "Bymoor Coffee",
           description:
-            "Single-origin Robusta and Arabica coffee grown and roasted in Coorg, Karnataka.",
-          telephone: "+919071870722",
-          email: "coorgcoffee1111@gmail.com",
+            "Pure, Premium, Timeless Chikmagalur Filter Coffee. Strong, smooth, and soulful.",
+          telephone: "+919108553083",
+          email: "bymoorcoffee@gmail.com",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Madikeri",
+            addressLocality: "Chikkamagaluru",
             addressRegion: "Karnataka",
             addressCountry: "IN",
           },

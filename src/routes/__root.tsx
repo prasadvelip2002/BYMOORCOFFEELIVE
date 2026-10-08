@@ -77,14 +77,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Bymoor Coffee | Premium Chikmagalur Filter Coffee" },
+      {
+        name: "description",
+        content:
+          "Bymoor Coffee — Pure, Premium, Timeless. Strong, Smooth, Soulful authentic South Indian filter coffee from the misty hills of Chikkamagalur to your cup.",
+      },
+      { name: "author", content: "Bymoor Coffee" },
+      { property: "og:title", content: "Bymoor Coffee — Strong. Smooth. Soulful." },
+      {
+        property: "og:description",
+        content:
+          "From the Hills of Chikmagalur to Your Cup. 100% Arabica & traditional chicory blend for the perfect filter coffee brew.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@bymoorcoffee" },
     ],
     links: [
       {

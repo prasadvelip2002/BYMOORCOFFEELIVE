@@ -52,10 +52,12 @@ function SectionHeading({
 
 export function PromoBar() {
   const items = [
-    "Free shipping above ₹999",
-    "10% off your first order — code COORG10",
-    "Freshly roasted every week",
-    "Farm direct from Coorg, Karnataka",
+    "Festive Offer: Flat 35% OFF — Limited Period!",
+    "From the Hills of Chikmagalur to Your Cup",
+    "Strong · Smooth · Soulful",
+    "Order on WhatsApp: 91085 53083 / 9632062109",
+    "Pure · Premium · Timeless Filter Coffee",
+    "100% Arabica Bean + Chicory Blend",
   ];
   return (
     <div className="overflow-hidden border-y border-accent/25 bg-espresso py-3">
@@ -71,10 +73,10 @@ export function PromoBar() {
 }
 
 const stats = [
-  { value: "10+", label: "Years of Experience" },
-  { value: "100%", label: "Pure Robusta" },
-  { value: "1000+", label: "Happy Customers" },
-  { value: "Weekly", label: "Freshly Roasted Batches" },
+  { value: "35% OFF", label: "Limited Festive Offer" },
+  { value: "100%", label: "Arabica Selection" },
+  { value: "Chikmagalur", label: "Single Mountain Origin" },
+  { value: "500g", label: "Fresh Aroma-Lock Pouch" },
 ];
 
 export function About() {
@@ -85,7 +87,7 @@ export function About() {
           <div className="relative">
             <img
               src={storyHarvest}
-              alt="Handpicked coffee cherries from a Coorg plantation"
+              alt="Coffee cherries maturing under shade trees in Chikkamagalur"
               loading="lazy"
               width={1200}
               height={1000}
@@ -93,7 +95,7 @@ export function About() {
             />
             <img
               src={heroPlantation}
-              alt="Coorg plantation hills in the morning mist"
+              alt="Misty Chikkamagalur hills and coffee plantations"
               loading="lazy"
               width={1920}
               height={1280}
@@ -105,17 +107,20 @@ export function About() {
         <Reveal delay={120}>
           <span className="eyebrow text-secondary">Our Heritage</span>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
-            The Story of Coorg Coffee
+            Under the thick shade of coffee gardens...
           </h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            High in the Western Ghats, where mist rests on the hills until noon, our coffee
-            grows slowly under the shade of native trees. Every cherry is handpicked at peak
-            ripeness, sun-dried on our own estate patios, and rested before roasting.
+          <p className="mt-2 font-display text-lg italic text-secondary/80">
+            "Nature brews the finest moments. In every cup, a promise of togetherness."
+          </p>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            From the misty hills of Chikkamagalur comes a blend that brings people closer.
+            Bymoor Coffee is rooted in an unwavering dedication to authentic South Indian filter kaapi:
+            pure, premium, and timeless.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            We roast in small batches to protect the aroma, grind to order, and pack the same
-            week — so the cup you brew tastes exactly like the land it came from. No blends
-            you can't trace, no chemicals, no shortcuts.
+            Handpicked under deep canopy shade, sun-dried on estate yards, and slow-roasted to
+            perfection, every batch delivers a rich aroma, velvety crema, and a taste that lingers
+            with warmth and soul.
           </p>
 
           <div className="mt-10 grid grid-cols-2 gap-5">
@@ -135,10 +140,10 @@ export function About() {
 }
 
 const reasons = [
-  { icon: Coffee, title: "100% Pure Robusta", text: "Single-origin beans, never blended with fillers." },
-  { icon: Flame, title: "Freshly Roasted", text: "Small batches roasted weekly for peak aroma." },
-  { icon: Mountain, title: "Farm Direct", text: "Straight from our Coorg estate to your kitchen." },
-  { icon: Leaf, title: "Naturally Grown", text: "Shade grown, chemical free, handpicked cherries." },
+  { icon: Leaf, title: "Grown in Ideal Shade", text: "Thick canopy preserves delicate aromatic oils and natural sweetness." },
+  { icon: Mountain, title: "Rich Soil & Nutrition", text: "Mineral-packed Western Ghats earth nourishing every cherry." },
+  { icon: Flame, title: "Rich Aroma & Smooth Taste", text: "Master roasted for full-bodied golden decoction with zero harshness." },
+  { icon: Heart, title: "Tradition in Every Cup", text: "More than just coffee... it is a feeling of home and togetherness." },
 ];
 
 export function WhyUs() {
@@ -147,9 +152,9 @@ export function WhyUs() {
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="Why Choose Us"
-          title="Crafted with uncompromising care"
-          sub="Four promises behind every pack of Authentic Coorg Coffee."
+          eyebrow="Why Choose Bymoor"
+          title="Strong. Smooth. Soulful."
+          sub="The four marks of authenticity behind every pack of Bymoor Filter Coffee."
         />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
@@ -171,34 +176,37 @@ export function WhyUs() {
 
 const products = [
   {
-    name: "Robusta Coffee Powder",
-    weight: "250 g",
-    price: 350,
-    mrp: 400,
-    rating: 4.8,
-    reviews: 64,
-    image: productHero,
-    note: "Bold and earthy. Perfect for your daily filter brew.",
-  },
-  {
-    name: "Robusta Coffee Powder",
+    name: "Bymoor Premium Filter Coffee",
     weight: "500 g",
-    price: 600,
-    mrp: 680,
+    price: 390,
+    mrp: 600,
     rating: 4.9,
-    reviews: 121,
-    image: galleryRoasting,
-    note: "Our bestseller — rich crema, deep chocolate finish.",
+    reviews: 148,
+    image: productHero,
+    badge: "Festive 35% OFF",
+    note: "Our flagship pouch. 100% Arabica Bean + 20% Chicory Blend. Strong, smooth & soulful.",
   },
   {
-    name: "Coorg Mist Blend",
-    weight: "1 kg",
-    price: 999,
-    mrp: 1200,
-    rating: 5,
-    reviews: 87,
+    name: "Bymoor Classic Filter Coffee",
+    weight: "250 g",
+    price: 210,
+    mrp: 320,
+    rating: 4.8,
+    reviews: 92,
+    image: galleryRoasting,
+    badge: "Save 35%",
+    note: "Rich aroma and velvety body for your daily morning South Indian filter brew.",
+  },
+  {
+    name: "Bymoor Togetherness Family Pack",
+    weight: "1 kg (2 × 500g)",
+    price: 750,
+    mrp: 1150,
+    rating: 5.0,
+    reviews: 115,
     image: storyHarvest,
-    note: "Arabica-Robusta estate blend from the land of mist & honey.",
+    badge: "Best Value · 35% OFF",
+    note: "Bring people closer. Double aroma-lock packs from the misty hills of Chikkamagalur.",
   },
 ];
 
@@ -207,9 +215,9 @@ export function Products() {
     <section id="products" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Featured Products"
-          title="Freshly roasted, ready to brew"
-          sub="Order in one tap on WhatsApp — we pack and dispatch within 24 hours."
+          eyebrow="Our Signature Blends"
+          title="Strong. Smooth. Soulful."
+          sub="Take advantage of our Limited Festive Offer — Flat 35% OFF. Order in one tap on WhatsApp."
         />
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {products.map((p, i) => (
@@ -222,8 +230,8 @@ export function Products() {
                     loading="lazy"
                     className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-secondary px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-secondary-foreground">
-                    Save ₹{p.mrp - p.price}
+                  <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-accent-foreground shadow-gold">
+                    {p.badge}
                   </span>
                   <button
                     aria-label="Add to wishlist"
@@ -243,18 +251,19 @@ export function Products() {
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-2xl">{p.name}</h3>
-                  <p className="eyebrow mt-1 text-secondary">{p.weight}</p>
+                  <p className="eyebrow mt-1 text-secondary font-semibold">{p.weight}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {p.note}
                   </p>
                   <div className="mt-5 flex items-baseline gap-3">
-                    <span className="font-display text-3xl">₹{p.price}</span>
+                    <span className="font-display text-3xl text-secondary">₹{p.price}</span>
                     <span className="text-sm text-muted-foreground line-through">₹{p.mrp}</span>
+                    <span className="text-xs font-semibold text-accent">35% OFF</span>
                   </div>
                   <div className="mt-6 flex gap-3">
                     <a
                       href={waLink(
-                        `I would like to order ${p.name} ${p.weight} (₹${p.price}) from Authentic Coorg Coffee.`,
+                        `Hi Bymoor Coffee! I would like to order ${p.name} (${p.weight}) for ₹${p.price} (Festive Offer 35% OFF).`,
                       )}
                       target="_blank"
                       rel="noreferrer"
@@ -282,13 +291,13 @@ export function Products() {
 }
 
 const steps = [
-  { title: "Plantation", text: "Shade-grown coffee in the misty hills of Coorg." },
-  { title: "Harvesting", text: "Only ripe red cherries, handpicked in passes." },
-  { title: "Drying", text: "Sun-dried on estate patios, raked by hand." },
-  { title: "Roasting", text: "Small-batch roast profiles built for aroma." },
-  { title: "Grinding", text: "Ground to order — filter, moka or press." },
-  { title: "Packing", text: "Sealed in aroma-lock pouches the same day." },
-  { title: "Delivered Fresh", text: "At your door within days of roasting." },
+  { title: "Grown in Ideal Shade", text: "Under the thick canopy of native trees in the misty hills of Chikkamagalur." },
+  { title: "Selective Handpicking", text: "Harvesting only ripe, red cherries at peak natural sugar concentration." },
+  { title: "Estate Drying", text: "Slowly sun-dried on clean estate yards to preserve rich flavours." },
+  { title: "Soulful Roasting", text: "Carefully roasted to coax out notes of chocolate, caramel, and warm spices." },
+  { title: "Traditional Blend", text: "Masterfully blended with 20% fine chicory for authentic South Indian filter kaapi." },
+  { title: "Aroma-Lock Packaging", text: "Sealed immediately in premium matte pouches with zip-lock freshness." },
+  { title: "To Your Cup", text: "Delivered fresh to your doorstep across India within days." },
 ];
 
 export function Journey() {
@@ -297,9 +306,9 @@ export function Journey() {
       <div className="mx-auto max-w-4xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="Coffee Journey"
-          title="From cherry to your cup"
-          sub="Seven deliberate steps, each one done by hand on our estate."
+          eyebrow="The Bymoor Craft"
+          title="From the Hills of Chikmagalur to Your Cup"
+          sub="Seven deliberate steps honoring the heritage of true South Indian filter coffee."
         />
         <ol className="relative mt-16 space-y-10 border-l border-accent/30 pl-8">
           {steps.map((s, i) => (
@@ -320,12 +329,12 @@ export function Journey() {
 }
 
 const benefits = [
-  "Rich aroma that fills the room",
-  "Strong, full-bodied flavour",
-  "Farm fresh, roasted weekly",
-  "Chemical free cultivation",
-  "Handpicked ripe cherries",
-  "Naturally shade grown",
+  "Premium Chikmagalur Mountain Origin",
+  "100% Arabica Bean + Chicory Blend",
+  "Rich aroma that awakens the senses",
+  "Thick, velvety golden decoction",
+  "Grown in ideal shade under thick tree cover",
+  "In every cup, a promise of togetherness",
 ];
 
 export function Difference() {
@@ -335,7 +344,7 @@ export function Difference() {
         <Reveal>
           <img
             src={galleryRoasting}
-            alt="Freshly roasted coffee beans pouring from the roaster"
+            alt="Freshly roasted filter coffee beans for Bymoor Coffee"
             loading="lazy"
             width={1000}
             height={1200}
@@ -343,13 +352,15 @@ export function Difference() {
           />
         </Reveal>
         <Reveal delay={120}>
-          <span className="eyebrow text-secondary">The Difference</span>
+          <span className="eyebrow text-secondary">The Bymoor Difference</span>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
-            Why our coffee tastes like Coorg
+            More than just coffee... it's a feeling of home
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            Altitude, mist and slow ripening give our beans a density you can taste. We never
-            over-roast to hide flaws, because there are none to hide.
+            From the misty hills of Chikkamagalur, Bymoor Coffee brings you an authentic filter
+            brew designed to spark brighter moments. Our beans ripen slowly in mineral-rich soil
+            and temperate hill breezes, resulting in an unforgettable cup that is strong, smooth,
+            and soulful.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {benefits.map((b) => (
@@ -369,19 +380,19 @@ export function Difference() {
 
 const testimonials = [
   {
-    name: "Anitha Rao",
+    name: "Kavitha Shastry",
     place: "Bengaluru, KA",
-    text: "The aroma the moment you open the pouch is unreal. This is the filter coffee I grew up with, finally back.",
+    text: "The aroma of Bymoor Coffee when the decoction brews takes me right back to our ancestral home. Thick, smooth, and no bitter aftertaste!",
   },
   {
-    name: "Rahul Menon",
-    place: "Kochi, KL",
-    text: "Bold, thick decoction and zero bitterness. I've switched my whole family to the 1kg Mist Blend.",
+    name: "Venkatesh Murthy",
+    place: "Chennai, TN",
+    text: "Hands down the best Chikmagalur filter coffee we've tried. The 35% festive offer on the 500g pouch made it impossible to pass up.",
   },
   {
-    name: "Priya Nair",
-    place: "Mysuru, KA",
-    text: "Ordered on WhatsApp at night, dispatched next morning. Freshness you can genuinely taste.",
+    name: "Siddharth Hegde",
+    place: "Mangaluru, KA",
+    text: "Ordered directly through WhatsApp. The beans are genuinely fresh and the packaging is luxurious. Truly pure and soulful.",
   },
 ];
 
@@ -393,8 +404,8 @@ export function Testimonials() {
       <div className="mx-auto max-w-5xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="Customer Love"
-          title="1000+ homes brewing Coorg"
+          eyebrow="Good Coffee · Brighter Moments"
+          title="Loved across thousands of South Indian homes"
         />
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
@@ -425,10 +436,10 @@ export function Testimonials() {
 }
 
 const gallery = [
-  { src: heroPlantation, alt: "Coorg plantation at sunrise", span: "md:row-span-2" },
-  { src: galleryRoasting, alt: "Roasting coffee beans", span: "" },
-  { src: storyHarvest, alt: "Handpicked coffee cherries", span: "" },
-  { src: productHero, alt: "Coorg Coffee packaging", span: "md:row-span-2" },
+  { src: heroPlantation, alt: "Chikkamagalur plantation at sunrise", span: "md:row-span-2" },
+  { src: galleryRoasting, alt: "Roasting Bymoor coffee beans", span: "" },
+  { src: storyHarvest, alt: "Ripe coffee cherries on shade trees", span: "" },
+  { src: productHero, alt: "Bymoor Coffee 500g pouch and brass filter coffee tumbler", span: "md:row-span-2" },
 ];
 
 export function Gallery() {
@@ -437,8 +448,8 @@ export function Gallery() {
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Gallery"
-          title="Life on the estate"
-          sub="Plantations, roasting days, packing mornings and fresh brews."
+          title="From Estate to Tumbler"
+          sub="Experience the origin, the craft, and the timeless ritual of Bymoor Coffee."
         />
         <div className="mt-14 grid auto-rows-[16rem] gap-5 md:grid-cols-3">
           {gallery.map((g, i) => (
@@ -461,24 +472,24 @@ export function Gallery() {
 
 const faqs = [
   {
-    q: "What type of coffee do you sell?",
-    a: "100% pure Coorg-grown coffee — single-origin Robusta powder, Arabica beans, and our signature Coorg Mist Blend.",
+    q: "What makes Bymoor Filter Coffee special?",
+    a: "Bymoor Coffee is sourced directly from the shade-grown hills of Chikkamagalur. We blend premium 100% Arabica beans with 20% select chicory to produce the classic, velvety, thick decoction cherished in South Indian filter coffee culture.",
   },
   {
-    q: "How fresh is the coffee?",
-    a: "We roast weekly in small batches and pack the same day, so your order is usually only days old when it arrives.",
+    q: "What is the Festive 35% OFF Offer?",
+    a: "For a limited period, all retail packs (including our 500g pouch and family packs) are offered at 35% off. Simply message us on WhatsApp or call 91085 53083 / 9632062109 to secure your festive discount.",
   },
   {
-    q: "How do you roast?",
-    a: "Slow drum roasting with profiles tuned per lot — medium-dark for Robusta to keep body without bitterness.",
+    q: "How should I brew Bymoor Coffee for the best decoction?",
+    a: "Use a traditional South Indian brass or stainless steel filter. Add 2-3 heaped teaspoons of Bymoor powder into the upper cup, lightly press with the disc, and pour boiling water. Allow 10-15 minutes for the thick decoction to collect. Mix with hot whole milk and jaggery or sugar, and froth back and forth in a davara-tumbler.",
   },
   {
-    q: "What is the shipping time?",
-    a: "Dispatch within 24 hours. Delivery typically takes 2-5 days across India. Free shipping above ₹999.",
+    q: "What is the shelf life and packaging?",
+    a: "Our coffee is packed in premium multi-layer matte black pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
   },
   {
-    q: "What is your return policy?",
-    a: "If a pack arrives damaged or the seal is broken, message us on WhatsApp within 48 hours for a free replacement.",
+    q: "How do I order and how fast is delivery?",
+    a: "You can place your order instantly by clicking any WhatsApp button or calling +91 91085 53083 / +91 9632062109. Orders are dispatched within 24 hours with reliable door delivery across India in 2 to 5 days.",
   },
 ];
 
@@ -487,7 +498,7 @@ export function Faq() {
   return (
     <section id="faq" className="bg-background pb-24 lg:pb-32">
       <div className="mx-auto max-w-3xl px-5 lg:px-10">
-        <SectionHeading eyebrow="FAQ" title="Good questions, honest answers" />
+        <SectionHeading eyebrow="FAQ" title="Frequently Asked Questions" />
         <div className="mt-12 divide-y divide-border rounded-2xl border border-border bg-card">
           {faqs.map((f, i) => (
             <div key={f.q}>
@@ -521,18 +532,18 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="Contact"
-          title="Let's get coffee to your kitchen"
-          sub="Retail, bulk and wholesale enquiries welcome."
+          eyebrow="Order & Enquiries"
+          title="Bring Bymoor to your home"
+          sub="Retail packs, festive gift boxes, and bulk cafe orders welcome."
         />
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <Reveal>
             <div className="space-y-4">
               {[
-                { icon: Phone, label: "Call us", value: "+91 90718 70722 · +91 94834 72070" },
-                { icon: Mail, label: "Email", value: "coorgcoffee1111@gmail.com" },
-                { icon: MapPin, label: "Estate", value: "Madikeri, Coorg, Karnataka, India" },
-                { icon: Truck, label: "Shipping", value: "All India · Free above ₹999" },
+                { icon: Phone, label: "Order & Support", value: "+91 91085 53083 · +91 96320 62109" },
+                { icon: Mail, label: "Email", value: "bymoorcoffee@gmail.com" },
+                { icon: MapPin, label: "Origin", value: "Chikkamagaluru, Karnataka, India" },
+                { icon: Truck, label: "Fast Delivery", value: "Pan-India Shipping · Dispatched in 24 hrs" },
               ].map((c) => (
                 <div
                   key={c.label}
@@ -548,8 +559,8 @@ export function Contact() {
                 </div>
               ))}
               <iframe
-                title="Coorg location map"
-                src="https://www.google.com/maps?q=Madikeri%20Coorg%20Karnataka&output=embed"
+                title="Chikkamagaluru location map"
+                src="https://www.google.com/maps?q=Chikkamagaluru%20Karnataka&output=embed"
                 loading="lazy"
                 className="h-64 w-full rounded-2xl border border-accent/20"
               />
@@ -582,13 +593,14 @@ export function Contact() {
                   </label>
                 ))}
                 <label className="block">
-                  <span className="eyebrow text-accent/80">Message</span>
+                  <span className="eyebrow text-accent/80">Message / Order details</span>
                   <textarea
                     required
                     name="message"
                     rows={4}
                     maxLength={1000}
-                    className="mt-2 w-full rounded-xl border border-accent/25 bg-espresso/60 px-4 py-3 text-sm text-cream outline-none focus:border-accent"
+                    placeholder="e.g. I want to order 2 packs of Bymoor 500g Filter Coffee with the 35% festive offer."
+                    className="mt-2 w-full rounded-xl border border-accent/25 bg-espresso/60 px-4 py-3 text-sm text-cream outline-none placeholder:text-cream/35 focus:border-accent"
                   />
                 </label>
               </div>
@@ -596,17 +608,17 @@ export function Contact() {
                 type="submit"
                 className="mt-6 w-full rounded-full bg-accent px-6 py-4 text-sm font-semibold text-accent-foreground shadow-gold transition-transform hover:scale-[1.02]"
               >
-                {sent ? "Thank you — we'll be in touch!" : "Send Enquiry"}
+                {sent ? "Thank you — we'll be in touch!" : "Send Order Request"}
               </button>
               <p className="mt-4 text-center text-xs text-cream/55">
-                Prefer instant replies?{" "}
+                Prefer instant order over WhatsApp?{" "}
                 <a
-                  href={waLink("Hello! I have an enquiry about Coorg Coffee.")}
+                  href={waLink("Hello Bymoor Coffee! I would like to place an order.")}
                   target="_blank"
                   rel="noreferrer"
                   className="text-accent underline"
                 >
-                  Message us on WhatsApp
+                  Order on WhatsApp
                 </a>
               </p>
             </form>
@@ -622,12 +634,18 @@ export function Footer() {
     <footer className="border-t border-accent/20 bg-espresso pt-16 pb-8">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-4 lg:px-10">
         <div>
-          <p className="font-display text-xl text-cream">Authentic Coorg Coffee</p>
-          <p className="eyebrow mt-2 text-accent">From the land of mist &amp; honey</p>
-          <p className="mt-5 text-sm leading-relaxed text-cream/65">
-            Single-origin coffee grown, roasted and packed by our family in the hills of
-            Coorg, Karnataka.
+          <p className="font-display text-2xl text-cream">
+            Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
           </p>
+          <p className="eyebrow mt-2 text-accent">Pure · Premium · Timeless</p>
+          <p className="mt-5 text-sm leading-relaxed text-cream/65">
+            Strong. Smooth. Soulful. Authentic South Indian filter coffee sourced from the
+            misty shade-grown hills of Chikkamagalur to your cup.
+          </p>
+          <div className="mt-4 flex flex-col gap-1 text-xs text-cream/80">
+            <span>📞 +91 91085 53083</span>
+            <span>📞 +91 96320 62109</span>
+          </div>
         </div>
         <div>
           <p className="eyebrow text-accent">Quick Links</p>
@@ -644,54 +662,40 @@ export function Footer() {
         <div>
           <p className="eyebrow text-accent">Products</p>
           <ul className="mt-4 space-y-2 text-sm text-cream/70">
-            <li>250g Robusta Powder</li>
-            <li>500g Robusta Powder</li>
-            <li>1kg Coorg Mist Blend</li>
-            <li>Arabica Beans</li>
-            <li>Gift &amp; Combo Packs</li>
+            <li>Bymoor Premium 500g Pouch</li>
+            <li>Bymoor Classic 250g Pouch</li>
+            <li>Bymoor Togetherness 1kg Pack</li>
+            <li>100% Arabica &amp; Chicory Blend</li>
+            <li>Festive Offers (35% OFF)</li>
           </ul>
         </div>
         <div>
-          <p className="eyebrow text-accent">Newsletter</p>
+          <p className="eyebrow text-accent">Follow Our Journey</p>
           <p className="mt-4 text-sm text-cream/65">
-            Brewing tips, harvest news and early access to new roasts.
+            Follow our Instagram @bymoorcoffee for harvest stories and special offers.
           </p>
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mt-4 flex overflow-hidden rounded-full border border-accent/30"
-          >
-            <input
-              type="email"
-              required
-              placeholder="you@email.com"
-              className="w-full bg-transparent px-4 py-3 text-sm text-cream outline-none placeholder:text-cream/40"
-            />
-            <button className="bg-accent px-5 text-sm font-semibold text-accent-foreground">
-              Join
-            </button>
-          </form>
-          <div className="mt-5 flex gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://instagram.com/coorg_coffee_"
+              href="https://www.instagram.com/bymoorcoffee/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-accent/30 px-4 py-2 text-xs text-cream/80 hover:border-accent hover:text-accent"
+              className="rounded-full border border-accent/40 bg-cream/5 px-4 py-2 text-xs font-medium text-cream hover:border-accent hover:text-accent"
             >
-              Instagram
+              @bymoorcoffee
             </a>
             <a
-              href={waLink("Hi Coorg Coffee!")}
+              href={waLink("Hi Bymoor Coffee!")}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-accent/30 px-4 py-2 text-xs text-cream/80 hover:border-accent hover:text-accent"
+              className="rounded-full border border-accent/40 bg-accent/15 px-4 py-2 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground"
             >
-              WhatsApp
+              Order on WhatsApp
             </a>
           </div>
         </div>
       </div>
       <p className="mt-12 text-center text-xs text-cream/45">
-        © {new Date().getFullYear()} Authentic Coorg Coffee. All rights reserved.
+        © {new Date().getFullYear()} Bymoor Coffee. All rights reserved. Chikkamagaluru, Karnataka.
       </p>
     </footer>
   );
