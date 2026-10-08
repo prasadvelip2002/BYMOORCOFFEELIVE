@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, MessageCircle, Star, ShoppingBag } from "lucide-react";
 import heroPlantation from "@/assets/hero-plantation.jpg";
 import productHero from "@/assets/product-hero.jpg";
 import { FloatingBeans } from "./FloatingBeans";
@@ -56,24 +56,25 @@ export function Hero() {
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href={waLink("Hi Bymoor Coffee! I would like to order the 500g Premium Chikmagalur Filter Coffee (Festive Offer 35% OFF).")}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-gold transition-transform hover:scale-[1.03]"
+              href="#products"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-bold text-accent-foreground shadow-gold transition-all hover:scale-[1.03] hover:brightness-105"
             >
-              <MessageCircle className="size-4" />
-              Order on WhatsApp
+              <ShoppingBag className="size-4" />
+              Shop Now · 35% OFF
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="#products"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/35 px-8 py-4 text-sm font-semibold text-cream transition-colors hover:border-accent hover:text-accent"
+              href={waLink("Hi Bymoor Coffee! I would like to order the 500g Premium Chikmagalur Filter Coffee (Festive Offer 35% OFF).")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-cream/35 px-7 py-4 text-sm font-semibold text-cream transition-colors hover:border-accent hover:text-accent"
             >
-              Explore Products
+              <MessageCircle className="size-4" />
+              Order on WhatsApp
             </a>
             <a
               href="tel:+919108553083"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary/80 border border-cream/20 px-6 py-4 text-sm font-semibold text-cream transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-cream/10 border border-cream/20 px-6 py-4 text-sm font-semibold text-cream transition-transform hover:scale-[1.03]"
             >
               Call: 91085 53083
             </a>

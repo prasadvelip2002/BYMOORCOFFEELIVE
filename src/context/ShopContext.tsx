@@ -1,0 +1,395 @@
+import React, { createContext, useContext, useEffect, useState } from "react";
+import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType } from "@/types/ecommerce";
+import { AVAILABLE_COUPONS } from "@/data/products";
+import { toast } from "sonner";
+
+interface ShopContextType {
+  cart: CartItem[];
+  wishlist: string[]; // product IDs
+  savedAddress: DeliveryAddress | null;
+  orders: Order[];
+  appliedCoupon: Coupon | null;
+  isCartOpen: boolean;
+  isWishlistOpen: boolean;
+  isCheckoutOpen: boolean;
+  activeOrder: Order | null;
+  quickViewProduct: Product | null;
+  
+  // Actions
+  addToCart: (
+    product: Product,
+    variantWeight: string,
+    grind: GrindType,
+    quantity?: number,
+    openDrawer?: boolean
+  ) => void;
+  updateQuantity: (cartItemId: string, delta: number) => void;
+  removeFromCart: (cartItemId: string) => void;
+  clearCart: () => void;
+  toggleWishlist: (product: Product) => void;
+  isInWishlist: (productId: string) => boolean;
+  saveAddress: (address: DeliveryAddress) => void;
+  applyCoupon: (code: string) => boolean;
+  removeCoupon: () => void;
+  createOrder: (
+    address: DeliveryAddress,
+    paymentMethod: "razorpay" | "cod",
+    paymentId?: string
+  ) => Order;
+  setIsCartOpen: (open: boolean) => void;
+  setIsWishlistOpen: (open: boolean) => void;
+  setIsCheckoutOpen: (open: boolean) => void;
+  setActiveOrder: (order: Order | null) => void;
+  setQuickViewProduct: (product: Product | null) => void;
+  buyNow: (product: Product, variantWeight: string, grind: GrindType, quantity?: number) => void;
+
+  // Computed
+  totalItemsCount: number;
+  subtotal: number;
+  mrpTotal: number;
+  discount: number;
+  couponDiscount: number;
+  shippingFee: number;
+  total: number;
+  totalSavings: number;
+}
+
+const ShopContext = createContext<ShopContextType | undefined>(undefined);
+
+const CART_STORAGE_KEY = "bymoor_cart_v1";
+const WISHLIST_STORAGE_KEY = "bymoor_wishlist_v1";
+const ADDRESS_STORAGE_KEY = "bymoor_address_v1";
+const ORDERS_STORAGE_KEY = "bymoor_orders_v1";
+
+export function ShopProvider({ children }: { children: React.ReactNode }) {
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [wishlist, setWishlist] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [savedAddress, setSavedAddress] = useState<DeliveryAddress | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = localStorage.getItem(ADDRESS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [orders, setOrders] = useState<Order[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [activeOrder, setActiveOrder] = useState<Order | null>(null);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  // Sync to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [wishlist]);
+
+  useEffect(() => {
+    if (savedAddress) {
+      try {
+        localStorage.setItem(ADDRESS_STORAGE_KEY, JSON.stringify(savedAddress));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, [savedAddress]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [orders]);
+
+  // Calculations
+  const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const mrpTotal = cart.reduce((acc, item) => acc + item.mrp * item.quantity, 0);
+
+  const couponDiscount = appliedCoupon ? Math.round((subtotal * appliedCoupon.discountPercent) / 100) : 0;
+  const shippingFee = subtotal === 0 || subtotal >= 499 ? 0 : 50;
+  const total = Math.max(0, subtotal - couponDiscount + shippingFee);
+  const discount = mrpTotal > subtotal ? mrpTotal - subtotal : 0;
+  const totalSavings = discount + couponDiscount;
+
+  const addToCart = (
+    product: Product,
+    variantWeight: string,
+    grind: GrindType,
+    quantity: number = 1,
+    openDrawer: boolean = true
+  ) => {
+    const variant = product.variants.find((v) => v.weight === variantWeight) || product.variants[0];
+    const cartItemId = `${product.id}_${variant.weight}_${grind}`;
+
+    setCart((prev) => {
+      const existing = prev.find((item) => item.cartItemId === cartItemId);
+      if (existing) {
+        return prev.map((item) =>
+          item.cartItemId === cartItemId
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          cartItemId,
+          productId: product.id,
+          name: product.name,
+          weight: variant.weight,
+          grind,
+          price: variant.price,
+          mrp: variant.mrp,
+          quantity,
+          image: product.image,
+        },
+      ];
+    });
+
+    toast.success(`Added ${product.name} (${variant.weight}) to cart`, {
+      description: `₹${variant.price} · ${grind}`,
+      action: {
+        label: "View Cart",
+        onClick: () => setIsCartOpen(true),
+      },
+    });
+
+    if (openDrawer) {
+      setIsCartOpen(true);
+    }
+  };
+
+  const buyNow = (
+    product: Product,
+    variantWeight: string,
+    grind: GrindType,
+    quantity: number = 1
+  ) => {
+    addToCart(product, variantWeight, grind, quantity, false);
+    setIsCartOpen(false);
+    setIsCheckoutOpen(true);
+  };
+
+  const updateQuantity = (cartItemId: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((item) => {
+          if (item.cartItemId === cartItemId) {
+            const nextQty = item.quantity + delta;
+            return nextQty > 0 ? { ...item, quantity: nextQty } : null;
+          }
+          return item;
+        })
+        .filter(Boolean) as CartItem[]
+    );
+  };
+
+  const removeFromCart = (cartItemId: string) => {
+    setCart((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
+    toast.info("Item removed from cart");
+  };
+
+  const clearCart = () => {
+    setCart([]);
+  };
+
+  const toggleWishlist = (product: Product) => {
+    setWishlist((prev) => {
+      const exists = prev.includes(product.id);
+      if (exists) {
+        toast.info(`Removed ${product.name} from Wishlist`);
+        return prev.filter((id) => id !== product.id);
+      } else {
+        toast.success(`Added to Wishlist!`, {
+          description: product.name,
+        });
+        return [...prev, product.id];
+      }
+    });
+  };
+
+  const isInWishlist = (productId: string) => wishlist.includes(productId);
+
+  const saveAddress = (address: DeliveryAddress) => {
+    setSavedAddress(address);
+    toast.success("Delivery address saved successfully");
+  };
+
+  const applyCoupon = (code: string) => {
+    const trimmed = code.trim().toUpperCase();
+    const found = AVAILABLE_COUPONS.find((c) => c.code.toUpperCase() === trimmed);
+    if (!found) {
+      toast.error("Invalid coupon code", {
+        description: "Please check the coupon code and try again.",
+      });
+      return false;
+    }
+
+    if (subtotal < found.minOrder) {
+      toast.error(`Minimum order of ₹${found.minOrder} required`, {
+        description: `Add ₹${found.minOrder - subtotal} more to apply ${found.code}.`,
+      });
+      return false;
+    }
+
+    setAppliedCoupon(found);
+    toast.success(`Coupon ${found.code} applied!`, {
+      description: `You saved ${found.discountPercent}% on this order!`,
+    });
+    return true;
+  };
+
+  const removeCoupon = () => {
+    setAppliedCoupon(null);
+    toast.info("Coupon removed");
+  };
+
+  const createOrder = (
+    address: DeliveryAddress,
+    paymentMethod: "razorpay" | "cod",
+    paymentId?: string
+  ): Order => {
+    const orderNumber = `BYM-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+    const now = new Date();
+    
+    // Estimated delivery in 3 to 5 business days
+    const estDate = new Date();
+    estDate.setDate(estDate.getDate() + 3);
+    const estimatedDeliveryDate = estDate.toLocaleDateString("en-IN", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    });
+
+    const newOrder: Order = {
+      id: `ord_${Date.now()}`,
+      orderNumber,
+      createdAt: now.toISOString(),
+      items: cart.map((i) => ({
+        productId: i.productId,
+        name: i.name,
+        weight: i.weight,
+        grind: i.grind,
+        price: i.price,
+        mrp: i.mrp,
+        quantity: i.quantity,
+        image: i.image,
+      })),
+      shippingAddress: address,
+      paymentMethod,
+      paymentStatus: paymentMethod === "razorpay" ? "paid" : "pending",
+      razorpayPaymentId: paymentId,
+      subtotal,
+      discount: totalSavings,
+      shippingFee,
+      couponCode: appliedCoupon?.code,
+      total,
+      status: "Order Confirmed",
+      estimatedDeliveryDate,
+    };
+
+    setOrders((prev) => [newOrder, ...prev]);
+    saveAddress(address);
+    clearCart();
+    setAppliedCoupon(null);
+    setActiveOrder(newOrder);
+    setIsCheckoutOpen(false);
+
+    return newOrder;
+  };
+
+  return (
+    <ShopContext.Provider
+      value={{
+        cart,
+        wishlist,
+        savedAddress,
+        orders,
+        appliedCoupon,
+        isCartOpen,
+        isWishlistOpen,
+        isCheckoutOpen,
+        activeOrder,
+        quickViewProduct,
+        addToCart,
+        buyNow,
+        updateQuantity,
+        removeFromCart,
+        clearCart,
+        toggleWishlist,
+        isInWishlist,
+        saveAddress,
+        applyCoupon,
+        removeCoupon,
+        createOrder,
+        setIsCartOpen,
+        setIsWishlistOpen,
+        setIsCheckoutOpen,
+        setActiveOrder,
+        setQuickViewProduct,
+        totalItemsCount,
+        subtotal,
+        mrpTotal,
+        discount,
+        couponDiscount,
+        shippingFee,
+        total,
+        totalSavings,
+      }}
+    >
+      {children}
+    </ShopContext.Provider>
+  );
+}
+
+export function useShop() {
+  const context = useContext(ShopContext);
+  if (!context) {
+    throw new Error("useShop must be used within a ShopProvider");
+  }
+  return context;
+}
