@@ -1,7 +1,7 @@
 import type { Product, Order, DeliveryAddress, CartItem } from "@/types/ecommerce";
 import { PRODUCTS } from "@/data/products";
 
-const API_BASE = (import.meta.env["VITE_API_BASE_URL"] as string) || "http://localhost:5000/api";
+const API_BASE = (import.meta.env["VITE_API_BASE_URL"] as string) || "http://localhost:5050/api";
 
 export async function fetchProductsFromApi(): Promise<Product[]> {
   try {
