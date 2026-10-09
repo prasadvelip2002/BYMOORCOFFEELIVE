@@ -1,0 +1,6 @@
+@BymoorCoffee.Api_HostAddress = http://localhost:5187
+
+GET {{BymoorCoffee.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
