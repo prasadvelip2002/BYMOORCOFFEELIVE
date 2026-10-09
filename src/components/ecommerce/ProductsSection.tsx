@@ -46,12 +46,14 @@ export function ProductsSection() {
   });
 
   const getVariant = (product: Product) => {
-    const weight = selectedVariants[product.id] || product.variants[0].weight;
-    return product.variants.find((v) => v.weight === weight) || product.variants[0];
+    const fallback = product.variants[0] ?? { weight: "500 g", price: 390, mrp: 600 };
+    const weight = selectedVariants[product.id] ?? fallback.weight;
+    return product.variants.find((v) => v.weight === weight) ?? fallback;
   };
 
-  const getGrind = (product: Product) => {
-    return selectedGrinds[product.id] || product.availableGrinds[0];
+  const getGrind = (product: Product): GrindType => {
+    const fallback: GrindType = product.availableGrinds[0] ?? "South Indian Filter (Medium-Fine)";
+    return selectedGrinds[product.id] ?? fallback;
   };
 
   return (

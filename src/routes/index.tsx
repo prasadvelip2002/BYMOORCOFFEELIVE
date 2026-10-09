@@ -22,6 +22,10 @@ import { CheckoutModal } from "@/components/ecommerce/CheckoutModal";
 import { ProductQuickViewModal } from "@/components/ecommerce/ProductQuickViewModal";
 import { OrderSuccessModal } from "@/components/ecommerce/OrderSuccessModal";
 import { OrdersListModal } from "@/components/ecommerce/OrdersListModal";
+import { MobileBottomNav } from "@/components/ecommerce/MobileBottomNav";
+import { AuthModal } from "@/components/ecommerce/AuthModal";
+import { SearchModal } from "@/components/ecommerce/SearchModal";
+import { TrustBadges } from "@/components/ecommerce/TrustBadges";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,11 +73,12 @@ function Index() {
   const [isOrdersOpen, setIsOrdersOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-16 md:pb-0">
       <SiteNav onOpenOrders={() => setIsOrdersOpen(true)} />
       <main>
         <Hero />
         <PromoBar />
+        <TrustBadges />
         <About />
         <WhyUs />
         <ProductsSection />
@@ -87,6 +92,9 @@ function Index() {
       <Footer />
       <WhatsAppFloat />
 
+      {/* Mobile Bottom Navigation Bar (like Coorg Coffees) */}
+      <MobileBottomNav />
+
       {/* E-Commerce Drawers & Modals */}
       <CartDrawer />
       <WishlistDrawer />
@@ -94,6 +102,8 @@ function Index() {
       <ProductQuickViewModal />
       <OrderSuccessModal />
       <OrdersListModal isOpen={isOrdersOpen} onClose={() => setIsOrdersOpen(false)} />
+      <AuthModal />
+      <SearchModal />
     </div>
   );
 }

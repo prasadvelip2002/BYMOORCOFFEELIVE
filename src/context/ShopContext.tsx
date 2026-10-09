@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType } from "@/types/ecommerce";
+import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType, UserProfile } from "@/types/ecommerce";
 import { AVAILABLE_COUPONS } from "@/data/products";
 import { toast } from "sonner";
 
@@ -9,9 +9,13 @@ interface ShopContextType {
   savedAddress: DeliveryAddress | null;
   orders: Order[];
   appliedCoupon: Coupon | null;
+  user: UserProfile | null;
+  theme: "dark" | "light";
   isCartOpen: boolean;
   isWishlistOpen: boolean;
   isCheckoutOpen: boolean;
+  isAuthModalOpen: boolean;
+  isSearchModalOpen: boolean;
   activeOrder: Order | null;
   quickViewProduct: Product | null;
   
@@ -36,9 +40,14 @@ interface ShopContextType {
     paymentMethod: "razorpay" | "cod",
     paymentId?: string
   ) => Order;
+  login: (email: string, name?: string, phone?: string) => void;
+  logout: () => void;
+  toggleTheme: () => void;
   setIsCartOpen: (open: boolean) => void;
   setIsWishlistOpen: (open: boolean) => void;
   setIsCheckoutOpen: (open: boolean) => void;
+  setIsAuthModalOpen: (open: boolean) => void;
+  setIsSearchModalOpen: (open: boolean) => void;
   setActiveOrder: (order: Order | null) => void;
   setQuickViewProduct: (product: Product | null) => void;
   buyNow: (product: Product, variantWeight: string, grind: GrindType, quantity?: number) => void;
@@ -60,6 +69,8 @@ const CART_STORAGE_KEY = "bymoor_cart_v1";
 const WISHLIST_STORAGE_KEY = "bymoor_wishlist_v1";
 const ADDRESS_STORAGE_KEY = "bymoor_address_v1";
 const ORDERS_STORAGE_KEY = "bymoor_orders_v1";
+const USER_STORAGE_KEY = "bymoor_user_v1";
+const THEME_STORAGE_KEY = "bymoor_theme_v1";
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -102,12 +113,57 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
+  const [user, setUser] = useState<UserProfile | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = localStorage.getItem(USER_STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+      // Pre-seed with user's email if not already present
+      return {
+        id: "usr_prasad",
+        name: "Prasad Velip",
+        email: "prasadvelip2002@gmail.com",
+        phone: "9108553083",
+        joinedDate: "October 2026",
+      };
+    } catch {
+      return null;
+    }
+  });
+
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+      return "dark"; // Default luxury dark roast aesthetic like coorgcoffees
+    } catch {
+      return "dark";
+    }
+  });
+
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [activeOrder, setActiveOrder] = useState<Order | null>(null);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  // Sync theme to HTML class
+  useEffect(() => {
+    try {
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (e) {
+      console.error(e);
+    }
+  }, [theme]);
 
   // Sync to localStorage
   useEffect(() => {
@@ -144,6 +200,43 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }
   }, [orders]);
 
+  useEffect(() => {
+    try {
+      if (user) {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(USER_STORAGE_KEY);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, [user]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  const login = (email: string, name?: string, phone?: string) => {
+    const defaultName = email.split("@")[0] ?? "User";
+    const newUser: UserProfile = {
+      id: `usr_${Date.now()}`,
+      name: name || defaultName,
+      email,
+      phone: phone || "9108553083",
+      joinedDate: new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }),
+    };
+    setUser(newUser);
+    setIsAuthModalOpen(false);
+    toast.success(`Welcome back, ${newUser.name}!`, {
+      description: "Signed in to your Bymoor Coffee account.",
+    });
+  };
+
+  const logout = () => {
+    setUser(null);
+    toast.info("Signed out successfully");
+  };
+
   // Calculations
   const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
@@ -162,7 +255,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     quantity: number = 1,
     openDrawer: boolean = true
   ) => {
-    const variant = product.variants.find((v) => v.weight === variantWeight) || product.variants[0];
+    const fallbackVariant = product.variants[0] ?? { weight: "500 g", price: 390, mrp: 600 };
+    const variant = product.variants.find((v) => v.weight === variantWeight) ?? fallbackVariant;
     const cartItemId = `${product.id}_${variant.weight}_${grind}`;
 
     setCart((prev) => {
@@ -322,11 +416,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       shippingAddress: address,
       paymentMethod,
       paymentStatus: paymentMethod === "razorpay" ? "paid" : "pending",
-      razorpayPaymentId: paymentId,
+      razorpayPaymentId: paymentId ?? undefined,
       subtotal,
       discount: totalSavings,
       shippingFee,
-      couponCode: appliedCoupon?.code,
+      couponCode: appliedCoupon?.code ?? undefined,
       total,
       status: "Order Confirmed",
       estimatedDeliveryDate,
@@ -350,9 +444,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         savedAddress,
         orders,
         appliedCoupon,
+        user,
+        theme,
         isCartOpen,
         isWishlistOpen,
         isCheckoutOpen,
+        isAuthModalOpen,
+        isSearchModalOpen,
         activeOrder,
         quickViewProduct,
         addToCart,
@@ -366,9 +464,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         applyCoupon,
         removeCoupon,
         createOrder,
+        login,
+        logout,
+        toggleTheme,
         setIsCartOpen,
         setIsWishlistOpen,
         setIsCheckoutOpen,
+        setIsAuthModalOpen,
+        setIsSearchModalOpen,
         setActiveOrder,
         setQuickViewProduct,
         totalItemsCount,

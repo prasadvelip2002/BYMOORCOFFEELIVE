@@ -49,12 +49,12 @@ export interface CartItem {
 export interface DeliveryAddress {
   fullName: string;
   phone: string;
-  alternatePhone?: string;
+  alternatePhone?: string | undefined;
   email: string;
   pincode: string;
   flatHouse: string;
   streetArea: string;
-  landmark?: string;
+  landmark?: string | undefined;
   city: string;
   state: string;
   addressType: "home" | "work";
@@ -79,11 +79,11 @@ export interface Order {
   shippingAddress: DeliveryAddress;
   paymentMethod: "razorpay" | "cod";
   paymentStatus: "paid" | "pending";
-  razorpayPaymentId?: string;
+  razorpayPaymentId?: string | undefined;
   subtotal: number;
   discount: number;
   shippingFee: number;
-  couponCode?: string;
+  couponCode?: string | undefined;
   total: number;
   status: "Order Confirmed" | "Roasting & Packing" | "Dispatched from Chikmagalur" | "Out for Delivery" | "Delivered";
   estimatedDeliveryDate: string;
@@ -95,3 +95,12 @@ export interface Coupon {
   minOrder: number;
   description: string;
 }
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string | undefined;
+  joinedDate: string;
+}
+

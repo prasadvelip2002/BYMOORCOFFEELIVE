@@ -31,17 +31,19 @@ export function ProductQuickViewModal() {
 
   useEffect(() => {
     if (quickViewProduct) {
-      setSelectedWeight(quickViewProduct.variants[0].weight);
-      setSelectedGrind(quickViewProduct.availableGrinds[0]);
+      const firstVariant = quickViewProduct.variants[0];
+      const firstGrind = quickViewProduct.availableGrinds[0];
+      if (firstVariant) setSelectedWeight(firstVariant.weight);
+      if (firstGrind) setSelectedGrind(firstGrind);
       setQuantity(1);
     }
   }, [quickViewProduct]);
 
   if (!quickViewProduct) return null;
 
+  const fallbackVariant = quickViewProduct.variants[0] ?? { weight: "500 g", price: 390, mrp: 600 };
   const currentVariant =
-    quickViewProduct.variants.find((v) => v.weight === selectedWeight) ||
-    quickViewProduct.variants[0];
+    quickViewProduct.variants.find((v) => v.weight === selectedWeight) ?? fallbackVariant;
 
   const inWishlist = isInWishlist(quickViewProduct.id);
   const discountPercent = Math.round(

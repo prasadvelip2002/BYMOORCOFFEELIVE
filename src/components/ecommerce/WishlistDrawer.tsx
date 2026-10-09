@@ -63,8 +63,8 @@ export function WishlistDrawer() {
             ) : (
               <div className="space-y-4">
                 {wishlistProducts.map((product) => {
-                  const defaultVariant = product.variants[0];
-                  const defaultGrind = product.availableGrinds[0];
+                  const defaultVariant = product.variants[0] ?? { weight: "500 g", price: 390, mrp: 600 };
+                  const defaultGrind = product.availableGrinds[0] ?? "South Indian Filter (Medium-Fine)";
 
                   return (
                     <div
