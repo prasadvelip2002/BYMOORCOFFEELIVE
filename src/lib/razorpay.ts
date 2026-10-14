@@ -79,7 +79,9 @@ export const processRazorpayPayment = async ({
 }: ProcessPaymentParams) => {
   try {
     const loaded = await loadRazorpayScript();
-    const envKey = (import.meta.env["VITE_RAZORPAY_KEY_ID"] as string) || "";
+    const envKey =
+      (import.meta.env["VITE_RAZORPAY_KEY_ID"] as string) ||
+      "rzp_live_Tng3rrjcSfesuW";
 
     // If Razorpay SDK loaded and we have a key (or test key)
     if (loaded && window.Razorpay && envKey && !envKey.startsWith("rzp_test_placeholder")) {

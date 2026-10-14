@@ -14,8 +14,12 @@ dist-ssr
 .vinxi
 .tanstack/**
 .nitro
-.vercel
 *.local
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+*.Development.json
 
 # Wrangler / Cloudflare
 .wrangler/
