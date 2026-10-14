@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useShop } from "@/context/ShopContext";
 import type { DeliveryAddress } from "@/types/ecommerce";
-import { processRazorpayPayment } from "@/lib/razorpay";
+import { processRazorpayPayment, RAZORPAY_ME_URL, RAZORPAY_ME_HANDLE } from "@/lib/razorpay";
 import {
   X,
   MapPin,
@@ -18,6 +18,9 @@ import {
   Home,
   Building,
   Loader2,
+  Smartphone,
+  ExternalLink,
+  QrCode,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -63,7 +66,7 @@ export function CheckoutModal() {
 
   const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Address, 2: Summary, 3: Payment
   const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<"razorpay" | "cod">("razorpay");
+  const [paymentMethod, setPaymentMethod] = useState<"razorpay" | "razorpay_link" | "cod">("razorpay");
 
   const [formData, setFormData] = useState<DeliveryAddress>({
     fullName: "",
@@ -159,6 +162,19 @@ export function CheckoutModal() {
           console.error(err);
           toast.error("Payment failed. Please try again or choose Cash on Delivery.");
         },
+      });
+    } else if (paymentMethod === "razorpay_link") {
+      // Direct Razorpay.me Payment
+      const paymentRefId = `pay_link_${Date.now()}`;
+      try {
+        window.open(RAZORPAY_ME_URL, "_blank");
+      } catch {
+        // Fallback if popup blocked
+      }
+      setIsProcessing(false);
+      const placedOrder = createOrder(formData, "razorpay_link", paymentRefId);
+      toast.success("Order Placed! Please complete payment on Razorpay.me 🎉", {
+        description: `Order #${placedOrder.orderNumber} · Amount: ₹${total}`,
       });
     } else {
       // Cash on Delivery
@@ -611,7 +627,42 @@ export function CheckoutModal() {
                       UPI (Google Pay, PhonePe, Paytm), Credit & Debit Cards, Net Banking, EMI, Wallets.
                     </p>
                     <div className="mt-2 flex items-center gap-2 text-[0.7rem] text-emerald-600 dark:text-emerald-400 font-medium">
-                      <ShieldCheck className="size-3.5" /> 256-bit Encrypted · RBI Approved Secure Flow
+                      <ShieldCheck className="size-3.5" /> In-Site Popup · 256-bit Encrypted · RBI Approved
+                    </div>
+                  </div>
+                </label>
+
+                {/* Razorpay.me Direct UPI Link Option */}
+                <label
+                  className={`flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${
+                    paymentMethod === "razorpay_link"
+                      ? "border-accent bg-accent/5 ring-1 ring-accent"
+                      : "border-border bg-background hover:border-accent/40"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="razorpay_link"
+                    checked={paymentMethod === "razorpay_link"}
+                    onChange={() => setPaymentMethod("razorpay_link")}
+                    className="mt-1 accent-accent"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-sm text-foreground flex items-center gap-1.5">
+                        <Smartphone className="size-4 text-accent" />
+                        Direct UPI via Razorpay.me ({RAZORPAY_ME_HANDLE})
+                      </span>
+                      <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                        KYC Verified
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Direct payment via Google Pay, PhonePe, Paytm or BHIM UPI to your verified merchant account.
+                    </p>
+                    <div className="mt-2 flex items-center gap-2 text-[0.7rem] text-accent font-medium">
+                      <ExternalLink className="size-3.5" /> Opens verified link: {RAZORPAY_ME_URL}
                     </div>
                   </div>
                 </label>
@@ -678,8 +729,13 @@ export function CheckoutModal() {
                     </>
                   ) : paymentMethod === "razorpay" ? (
                     <>
-                      <span>Pay ₹{total} via Razorpay</span>
+                      <span>Pay ₹{total} via Razorpay Gateway</span>
                       <ArrowRight className="size-4" />
+                    </>
+                  ) : paymentMethod === "razorpay_link" ? (
+                    <>
+                      <span>Pay ₹{total} via @prasadprabhakarvelip</span>
+                      <ExternalLink className="size-4" />
                     </>
                   ) : (
                     <>

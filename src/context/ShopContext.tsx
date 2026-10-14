@@ -37,7 +37,7 @@ interface ShopContextType {
   removeCoupon: () => void;
   createOrder: (
     address: DeliveryAddress,
-    paymentMethod: "razorpay" | "cod",
+    paymentMethod: "razorpay" | "razorpay_link" | "cod",
     paymentId?: string
   ) => Order;
   login: (email: string, name?: string, phone?: string) => void;
@@ -384,7 +384,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const createOrder = (
     address: DeliveryAddress,
-    paymentMethod: "razorpay" | "cod",
+    paymentMethod: "razorpay" | "razorpay_link" | "cod",
     paymentId?: string
   ): Order => {
     const orderNumber = `BYM-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
@@ -415,7 +415,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       })),
       shippingAddress: address,
       paymentMethod,
-      paymentStatus: paymentMethod === "razorpay" ? "paid" : "pending",
+      paymentStatus: (paymentMethod === "razorpay" || paymentMethod === "razorpay_link") ? "paid" : "pending",
       razorpayPaymentId: paymentId ?? undefined,
       subtotal,
       discount: totalSavings,

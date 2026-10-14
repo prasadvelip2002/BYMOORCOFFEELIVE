@@ -125,3 +125,6 @@ export const processRazorpayPayment = async ({
     if (onError) onError(error);
   }
 };
+
+export const RAZORPAY_ME_URL = "https://razorpay.me/@prasadprabhakarvelip";
+export const RAZORPAY_ME_HANDLE = "@prasadprabhakarvelip";

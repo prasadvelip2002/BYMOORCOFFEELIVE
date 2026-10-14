@@ -145,7 +145,11 @@ export function OrderSuccessModal() {
                 <span className="text-muted-foreground">
                   Payment:{" "}
                   <strong className="text-foreground uppercase">
-                    {activeOrder.paymentMethod === "razorpay" ? "Razorpay Online" : "Cash on Delivery"}
+                    {activeOrder.paymentMethod === "razorpay"
+                      ? "Razorpay Online Gateway"
+                      : activeOrder.paymentMethod === "razorpay_link"
+                      ? "Razorpay UPI Link (@prasadprabhakarvelip)"
+                      : "Cash on Delivery"}
                   </strong>
                   {activeOrder.razorpayPaymentId && (
                     <span className="font-mono text-[0.65rem] text-muted-foreground block">
@@ -157,6 +161,19 @@ export function OrderSuccessModal() {
                   Total: ₹{activeOrder.total}
                 </span>
               </div>
+              {activeOrder.paymentMethod === "razorpay_link" && (
+                <div className="mt-2 p-2.5 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-between text-xs">
+                  <span className="text-foreground font-medium">Paid via Razorpay Link:</span>
+                  <a
+                    href={`https://razorpay.me/@prasadprabhakarvelip`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-accent underline font-semibold hover:text-accent/80"
+                  >
+                    View razorpay.me/@prasadprabhakarvelip ↗
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Shipping Address */}

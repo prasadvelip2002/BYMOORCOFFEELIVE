@@ -77,7 +77,7 @@ export interface Order {
   createdAt: string;
   items: OrderItem[];
   shippingAddress: DeliveryAddress;
-  paymentMethod: "razorpay" | "cod";
+  paymentMethod: "razorpay" | "razorpay_link" | "cod";
   paymentStatus: "paid" | "pending";
   razorpayPaymentId?: string | undefined;
   subtotal: number;
