@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType, UserProfile } from "@/types/ecommerce";
 import { AVAILABLE_COUPONS } from "@/data/products";
+import { createOrderOnApi } from "@/lib/api";
 import { toast } from "sonner";
 
 interface ShopContextType {
@@ -25,7 +26,8 @@ interface ShopContextType {
     variantWeight: string,
     grind: GrindType,
     quantity?: number,
-    openDrawer?: boolean
+    openDrawer?: boolean,
+    purchasePlan?: "one-time" | "monthly"
   ) => void;
   updateQuantity: (cartItemId: string, delta: number) => void;
   removeFromCart: (cartItemId: string) => void;
@@ -40,6 +42,7 @@ interface ShopContextType {
     paymentMethod: "razorpay" | "razorpay_link" | "cod",
     paymentId?: string
   ) => Order;
+  updateLocalOrderStatus: (orderId: string, status: Order["status"]) => void;
   login: (email: string, name?: string, phone?: string) => void;
   logout: () => void;
   toggleTheme: () => void;
@@ -50,7 +53,13 @@ interface ShopContextType {
   setIsSearchModalOpen: (open: boolean) => void;
   setActiveOrder: (order: Order | null) => void;
   setQuickViewProduct: (product: Product | null) => void;
-  buyNow: (product: Product, variantWeight: string, grind: GrindType, quantity?: number) => void;
+  buyNow: (
+    product: Product,
+    variantWeight: string,
+    grind: GrindType,
+    quantity?: number,
+    purchasePlan?: "one-time" | "monthly"
+  ) => void;
 
   // Computed
   totalItemsCount: number;
@@ -70,7 +79,7 @@ const WISHLIST_STORAGE_KEY = "bymoor_wishlist_v1";
 const ADDRESS_STORAGE_KEY = "bymoor_address_v1";
 const ORDERS_STORAGE_KEY = "bymoor_orders_v1";
 const USER_STORAGE_KEY = "bymoor_user_v1";
-const THEME_STORAGE_KEY = "bymoor_theme_v1";
+const THEME_STORAGE_KEY = "bymoor_theme_v2";
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -132,13 +141,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
       if (saved === "light" || saved === "dark") return saved;
-      return "dark"; // Default luxury dark roast aesthetic like coorgcoffees
+      return "light"; // Bright Levista-inspired light storefront default
     } catch {
-      return "dark";
+      return "light";
     }
   });
 
@@ -253,11 +262,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     variantWeight: string,
     grind: GrindType,
     quantity: number = 1,
-    openDrawer: boolean = true
+    openDrawer: boolean = true,
+    purchasePlan: "one-time" | "monthly" = "one-time"
   ) => {
     const fallbackVariant = product.variants[0] ?? { weight: "500 g", price: 390, mrp: 600 };
     const variant = product.variants.find((v) => v.weight === variantWeight) ?? fallbackVariant;
-    const cartItemId = `${product.id}_${variant.weight}_${grind}`;
+    const unitPrice =
+      purchasePlan === "monthly" ? Math.round(variant.price * 0.9) : variant.price;
+    const cartItemId = `${product.id}_${variant.weight}_${grind}_${purchasePlan}`;
 
     setCart((prev) => {
       const existing = prev.find((item) => item.cartItemId === cartItemId);
@@ -273,19 +285,23 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         {
           cartItemId,
           productId: product.id,
-          name: product.name,
+          name:
+            purchasePlan === "monthly"
+              ? `${product.name} (Monthly Refill)`
+              : product.name,
           weight: variant.weight,
           grind,
-          price: variant.price,
+          price: unitPrice,
           mrp: variant.mrp,
           quantity,
           image: product.image,
+          purchasePlan,
         },
       ];
     });
 
     toast.success(`Added ${product.name} (${variant.weight}) to cart`, {
-      description: `₹${variant.price} · ${grind}`,
+      description: `₹${unitPrice} · ${purchasePlan === "monthly" ? "Monthly Refill (10% Extra OFF)" : grind}`,
       action: {
         label: "View Cart",
         onClick: () => setIsCartOpen(true),
@@ -301,9 +317,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     product: Product,
     variantWeight: string,
     grind: GrindType,
-    quantity: number = 1
+    quantity: number = 1,
+    purchasePlan: "one-time" | "monthly" = "one-time"
   ) => {
-    addToCart(product, variantWeight, grind, quantity, false);
+    addToCart(product, variantWeight, grind, quantity, false, purchasePlan);
     setIsCartOpen(false);
     setIsCheckoutOpen(true);
   };
@@ -426,6 +443,9 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       estimatedDeliveryDate,
     };
 
+    const snapshotCart = [...cart];
+    const snapshotCoupon = appliedCoupon?.code;
+
     setOrders((prev) => [newOrder, ...prev]);
     saveAddress(address);
     clearCart();
@@ -433,7 +453,27 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setActiveOrder(newOrder);
     setIsCheckoutOpen(false);
 
+    // Sync order to .NET + PostgreSQL backend asynchronously
+    void createOrderOnApi(
+      address,
+      snapshotCart,
+      paymentMethod,
+      snapshotCoupon,
+      user?.id,
+      {
+        orderNumber: newOrder.orderNumber,
+        paymentStatus: newOrder.paymentStatus === "paid" ? "Paid" : "Pending",
+        razorpayPaymentId: paymentId,
+      }
+    );
+
     return newOrder;
+  };
+
+  const updateLocalOrderStatus = (orderId: string, status: Order["status"]) => {
+    setOrders((prev) =>
+      prev.map((o) => (o.id === orderId || o.orderNumber === orderId ? { ...o, status } : o))
+    );
   };
 
   return (
@@ -464,6 +504,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         applyCoupon,
         removeCoupon,
         createOrder,
+        updateLocalOrderStatus,
         login,
         logout,
         toggleTheme,

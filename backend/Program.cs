@@ -47,7 +47,7 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
     {
-        db.Database.EnsureCreated();
+        AppDbContext.EnsureSchema(db);
         AppDbContext.SeedData(db);
     }
     catch (Exception ex)

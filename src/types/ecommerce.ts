@@ -31,11 +31,71 @@ export interface Product {
   rating: number;
   reviewsCount: number;
   inStock: boolean;
-  category: "signature" | "pure-arabica" | "specialty" | "combos";
+  category: "signature" | "pure-arabica" | "specialty" | "instant" | "cold-brew" | "combos";
+}
+
+export interface BrewRecipe {
+  id: string;
+  title: string;
+  method: string;
+  prepTime: string;
+  difficulty: "Classic" | "Quick" | "Craft";
+  ratio: string;
+  recommendedBlend: string;
+  description: string;
+  steps: string[];
+  proTip: string;
+}
+
+export interface StoreOutletItem {
+  id: string;
+  name: string;
+  outletType: "Roastery Flagship" | "Experience Cafe" | "Retail Stockist";
+  city: string;
+  state: string;
+  address: string;
+  phone: string;
+  hours: string;
+}
+
+export interface InquiryItem {
+  id: string;
+  type: "franchise" | "wholesale" | "contact" | "newsletter";
+  fullName: string;
+  email: string;
+  phone: string;
+  companyOrCity: string;
+  state: string;
+  planOrVolume: string;
+  message: string;
+  status: "New" | "Contacted" | "Approved" | "Archived";
+  createdAt: string;
+}
+
+export interface ProductReviewItem {
+  id: string;
+  productSlug: string;
+  reviewerName: string;
+  reviewerCity: string;
+  rating: number;
+  title: string;
+  comment: string;
+  verifiedPurchase: boolean;
+  createdAt: string;
+}
+
+export interface JournalArticle {
+  id: string;
+  slug: string;
+  tag: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  body: string[];
 }
 
 export interface CartItem {
-  cartItemId: string; // unique hash (productId + variantWeight + grind)
+  cartItemId: string; // unique hash (productId + variantWeight + grind + plan)
   productId: string;
   name: string;
   weight: string;
@@ -44,6 +104,7 @@ export interface CartItem {
   mrp: number;
   quantity: number;
   image: string;
+  purchasePlan?: "one-time" | "monthly" | undefined;
 }
 
 export interface DeliveryAddress {

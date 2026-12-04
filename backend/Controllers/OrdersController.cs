@@ -30,7 +30,9 @@ namespace BymoorCoffee.Api.Controllers
                 return BadRequest(new { message = "Invalid order data or empty items." });
             }
 
-            var orderNumber = $"BYM-{DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()[^6..]}-{new Random().Next(100, 999)}";
+            var orderNumber = !string.IsNullOrWhiteSpace(req.OrderNumber)
+                ? req.OrderNumber.Trim()
+                : $"BYM-{DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()[^6..]}-{new Random().Next(100, 999)}";
             
             decimal subtotal = req.Items.Sum(i => i.Price * i.Quantity);
             decimal mrpTotal = req.Items.Sum(i => i.Mrp * i.Quantity);
@@ -39,11 +41,12 @@ namespace BymoorCoffee.Api.Controllers
             decimal total = subtotal + shippingFee;
 
             var estDate = DateTime.UtcNow.AddDays(4).ToString("ddd, d MMM");
+            Guid? parsedUserId = Guid.TryParse(req.UserId, out var uId) ? uId : null;
 
             var order = new Order
             {
                 OrderNumber = orderNumber,
-                UserId = req.UserId,
+                UserId = parsedUserId,
                 CustomerName = req.Address.FullName,
                 CustomerEmail = req.Address.Email ?? string.Empty,
                 CustomerPhone = req.Address.Phone,
@@ -54,12 +57,15 @@ namespace BymoorCoffee.Api.Controllers
                 CouponCode = req.CouponCode,
                 Total = total,
                 PaymentMethod = req.PaymentMethod,
-                PaymentStatus = req.PaymentMethod == "cod" ? "Pending" : "Pending",
+                PaymentStatus = !string.IsNullOrWhiteSpace(req.PaymentStatus)
+                    ? req.PaymentStatus
+                    : (req.PaymentMethod == "cod" ? "Pending" : "Pending"),
+                RazorpayPaymentId = req.RazorpayPaymentId,
                 OrderStatus = "Order Confirmed",
                 EstimatedDeliveryDate = estDate,
                 Items = req.Items.Select(i => new OrderItem
                 {
-                    ProductId = i.ProductId,
+                    ProductId = Guid.TryParse(i.ProductId, out var pId) ? pId : null,
                     Name = i.Name,
                     Weight = i.Weight,
                     Grind = i.Grind,

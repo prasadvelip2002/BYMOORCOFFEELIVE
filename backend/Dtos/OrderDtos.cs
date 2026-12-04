@@ -6,7 +6,7 @@ namespace BymoorCoffee.Api.Dtos
 {
     public class CreateOrderItemDto
     {
-        public Guid? ProductId { get; set; }
+        public string? ProductId { get; set; }
         [Required] public string Name { get; set; } = string.Empty;
         [Required] public string Weight { get; set; } = string.Empty;
         [Required] public string Grind { get; set; } = string.Empty;
@@ -32,10 +32,13 @@ namespace BymoorCoffee.Api.Dtos
 
     public class CreateOrderRequest
     {
-        public Guid? UserId { get; set; }
+        public string? UserId { get; set; }
+        public string? OrderNumber { get; set; }
+        public string? PaymentStatus { get; set; }
+        public string? RazorpayPaymentId { get; set; }
         [Required] public DeliveryAddressDto Address { get; set; } = new();
         [Required] public List<CreateOrderItemDto> Items { get; set; } = new();
-        public string PaymentMethod { get; set; } = "razorpay"; // 'razorpay' or 'cod'
+        public string PaymentMethod { get; set; } = "razorpay"; // 'razorpay', 'razorpay_link', or 'cod'
         public string? CouponCode { get; set; }
     }
 

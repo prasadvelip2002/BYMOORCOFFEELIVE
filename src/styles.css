@@ -41,47 +41,42 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --espresso: oklch(0.234 0.041 45.2);
-  --forest: oklch(0.397 0.048 152.5);
-  --cream: oklch(0.966 0.014 90.5);
-  --gold: oklch(0.756 0.082 82.4);
-  --gold-foreground: oklch(0.234 0.041 45.2);
+  --radius: 0.75rem;
+  --espresso: #241e17;
+  --forest: #174f40;
+  --cream: #faf7f3;
+  --gold: #d49a2a;
+  --gold-foreground: #241e17;
 
-  --background: oklch(0.966 0.014 90.5);
-  --foreground: oklch(0.234 0.041 45.2);
-  --card: oklch(0.99 0.008 90.5);
-  --card-foreground: oklch(0.234 0.041 45.2);
-  --popover: oklch(0.99 0.008 90.5);
-  --popover-foreground: oklch(0.234 0.041 45.2);
-  --primary: oklch(0.234 0.041 45.2);
-  --primary-foreground: oklch(0.966 0.014 90.5);
-  --secondary: oklch(0.397 0.048 152.5);
-  --secondary-foreground: oklch(0.966 0.014 90.5);
-  --muted: oklch(0.93 0.017 88);
-  --muted-foreground: oklch(0.46 0.03 60);
-  --accent: oklch(0.756 0.082 82.4);
-  --accent-foreground: oklch(0.234 0.041 45.2);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.87 0.02 85);
-  --input: oklch(0.87 0.02 85);
-  --ring: oklch(0.756 0.082 82.4);
+  --background: #ffffff;
+  --foreground: #241e17;
+  --card: #ffffff;
+  --card-foreground: #241e17;
+  --popover: #ffffff;
+  --popover-foreground: #241e17;
+  --primary: #392215;
+  --primary-foreground: #ffffff;
+  --secondary: #174f40;
+  --secondary-foreground: #ffffff;
+  --muted: #faf7f3;
+  --muted-foreground: #5d5249;
+  --accent: #174f40;
+  --accent-foreground: #ffffff;
+  --destructive: #c5382e;
+  --destructive-foreground: #ffffff;
+  --border: #e5e1d6;
+  --input: #e5e1d6;
+  --ring: #174f40;
 
   --gradient-hero: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--espresso) 30%, transparent) 0%,
-    color-mix(in oklab, var(--espresso) 72%, transparent) 55%,
-    var(--espresso) 100%
+    90deg,
+    rgba(23, 61, 49, 0.88) 0%,
+    rgba(36, 30, 23, 0.65) 55%,
+    rgba(36, 30, 23, 0.28) 100%
   );
-  --gradient-gold: linear-gradient(
-    100deg,
-    color-mix(in oklab, var(--gold) 70%, white),
-    var(--gold) 45%,
-    color-mix(in oklab, var(--gold) 75%, black)
-  );
-  --shadow-luxe: 0 30px 70px -30px color-mix(in oklab, var(--espresso) 55%, transparent);
-  --shadow-gold: 0 18px 40px -18px color-mix(in oklab, var(--gold) 55%, transparent);
+  --gradient-gold: linear-gradient(100deg, #174f40, #2f6e5a 50%, #173d31);
+  --shadow-luxe: 0 20px 50px -24px rgba(36, 30, 23, 0.18);
+  --shadow-gold: 0 12px 30px -14px rgba(23, 79, 64, 0.35);
 }
 
 .dark {

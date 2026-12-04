@@ -1,111 +1,144 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle, Star, ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import heroPlantation from "@/assets/hero-plantation.jpg";
 import productHero from "@/assets/product-hero.jpg";
-import { FloatingBeans } from "./FloatingBeans";
-import { waLink } from "./WhatsAppFloat";
+import galleryRoasting from "@/assets/gallery-roasting.jpg";
+
+const SLIDES = [
+  {
+    eyebrow: "CHIKMAGALUR'S FINEST ESTATE COFFEE",
+    title: "Bring Richness to Your Everyday Cup",
+    subtitle:
+      "Handpicked under thick silver-oak shade in Chikkamagaluru. Classic 80:20, 70:30 & 100% Pure Arabica filter blends.",
+    ctaLabel: "Shop Filter Coffee",
+    ctaTo: "/shop" as const,
+    ctaCategory: "signature" as const,
+    badge: "Festive Offer: Flat 35% OFF",
+    image: heroPlantation,
+  },
+  {
+    eyebrow: "ROASTED FRESH IN SMALL BATCHES",
+    title: "Strong. Smooth. Soulful Filter Kaapi",
+    subtitle:
+      "Slow-roasted for a thick golden decoction and velvety crema. Delivered fresh in aroma-lock zipper pouches.",
+    ctaLabel: "Explore All Blends",
+    ctaTo: "/shop" as const,
+    ctaCategory: "all" as const,
+    badge: "Free Shipping Above ₹499",
+    image: productHero,
+  },
+  {
+    eyebrow: "INSTANT CRYSTALS & COLD BREW",
+    title: "Café-Style Coffee in 10 Seconds",
+    subtitle:
+      "100% pure freeze-dried Chikmagalur Arabica crystals and overnight cold brew steep bags for work & travel.",
+    ctaLabel: "Shop Instant & Cold Brew",
+    ctaTo: "/shop" as const,
+    ctaCategory: "instant" as const,
+    badge: "New Estate Launch",
+    image: galleryRoasting,
+  },
+];
 
 export function Hero() {
-  const [offset, setOffset] = useState(0);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setOffset(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const timer = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
   }, []);
 
+  const slide = SLIDES[active] ?? SLIDES[0]!;
+
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden bg-espresso">
-      <img
-        src={heroPlantation}
-        alt="Sunrise over the misty coffee plantations of Chikkamagalur"
-        width={1920}
-        height={1280}
-        className="absolute inset-0 size-full object-cover"
-        style={{ transform: `translate3d(0, ${offset * 0.28}px, 0) scale(1.12)` }}
-      />
-      <div className="absolute inset-0 bg-hero-overlay" />
-      <FloatingBeans />
+    <section
+      id="home"
+      className="relative mt-[88px] sm:mt-[96px] overflow-hidden bg-[#173D31]"
+    >
+      <div className="relative min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center">
+        {/* Background Image */}
+        <img
+          src={slide.image}
+          alt={slide.title}
+          className="absolute inset-0 size-full object-cover transition-all duration-700"
+        />
+        {/* Clean gradient overlay for crisp text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#173D31]/90 via-[#241E17]/70 to-[#241E17]/25" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-36 pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pt-44">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-accent">
-              <Star className="size-3.5 fill-accent" /> Premium Chikmagalur Origin
-            </span>
-            <span className="eyebrow inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-accent-foreground shadow-gold">
-              Festive Offer: 35% OFF
-            </span>
-          </div>
+        {/* Content */}
+        <div className="relative mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
+          <div className="max-w-2xl text-white">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded-full bg-[#C5382E] px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">
+                {slide.badge}
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5B301]">
+                {slide.eyebrow}
+              </span>
+            </div>
 
-          <h1 className="mt-7 font-display text-5xl leading-[1.03] text-cream sm:text-6xl lg:text-7xl">
-            Bymoor <span className="text-gold-gradient">Coffee</span>
-          </h1>
-          <p className="mt-3 font-display text-2xl italic text-accent tracking-wide sm:text-3xl">
-            Strong. Smooth. Soulful.
-          </p>
-          <p className="mt-2 text-sm uppercase tracking-widest text-cream/70 font-medium">
-            From the Hills of Chikmagalur to Your Cup
-          </p>
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+              {slide.title}
+            </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/80">
-            More than just coffee... it's a feeling in every sip. Crafted from handpicked
-            beans grown under the thick canopy shade of Chikkamagalur's misty hills. Rich aroma,
-            velvety smooth decoction, and a timeless tradition of togetherness.
-          </p>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/85 max-w-xl">
+              {slide.subtitle}
+            </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#products"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-bold text-accent-foreground shadow-gold transition-all hover:scale-[1.03] hover:brightness-105"
-            >
-              <ShoppingBag className="size-4" />
-              Shop Now · 35% OFF
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href={waLink("Hi Bymoor Coffee! I would like to order the 500g Premium Chikmagalur Filter Coffee (Festive Offer 35% OFF).")}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/35 px-7 py-4 text-sm font-semibold text-cream transition-colors hover:border-accent hover:text-accent"
-            >
-              <MessageCircle className="size-4" />
-              Order on WhatsApp
-            </a>
-            <a
-              href="tel:+919108553083"
-              className="inline-flex items-center gap-2 rounded-full bg-cream/10 border border-cream/20 px-6 py-4 text-sm font-semibold text-cream transition-transform hover:scale-[1.03]"
-            >
-              Call: 91085 53083
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                to={slide.ctaTo}
+                search={slide.ctaCategory === "all" ? {} : { category: slide.ctaCategory }}
+                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/20 px-7 py-3.5 text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
+              >
+                <ShoppingBag className="size-4" />
+                {slide.ctaLabel}
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                to="/recipes"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#241E17] hover:bg-[#FAF7F3] transition-colors"
+              >
+                Brewing Guides
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="relative">
-          <div
-            className="glass-panel overflow-hidden rounded-[2rem] p-3 shadow-2xl"
-            style={{ transform: `translate3d(0, ${offset * -0.05}px, 0)` }}
-          >
-            <img
-              src={productHero}
-              alt="Bymoor Coffee - Premium Chikmagalur Filter Coffee 500g pouch and brass filter coffee tumbler"
-              width={1200}
-              height={1408}
-              className="h-[26rem] w-full rounded-[1.6rem] object-cover lg:h-[34rem]"
+        {/* Left / Right Arrows */}
+        <button
+          type="button"
+          onClick={() => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 size-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 size-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
+        >
+          <ChevronRight className="size-5" />
+        </button>
+
+        {/* Dots */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-2 rounded-full transition-all ${
+                active === i ? "w-8 bg-[#F5B301]" : "w-2 bg-white/45 hover:bg-white/75"
+              }`}
             />
-          </div>
-          <div className="glass-panel absolute -bottom-6 left-4 rounded-2xl px-6 py-4 text-cream">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-3xl text-accent">₹390</span>
-              <span className="text-sm text-cream/50 line-through">₹600</span>
-              <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[0.7rem] font-bold text-accent">
-                35% OFF
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-cream/80 font-medium">
-              500g Premium Filter Coffee · 100% Arabica Blend
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </section>

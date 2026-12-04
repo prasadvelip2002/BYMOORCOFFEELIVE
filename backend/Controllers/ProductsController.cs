@@ -19,20 +19,25 @@ namespace BymoorCoffee.Api.Controllers
             _db = db;
         }
 
-        // GET: /api/products
+        // GET: /api/products?includeInactive=true
         [HttpGet]
-        public async Task<IActionResult> GetProducts([FromQuery] string? category)
+        public async Task<IActionResult> GetProducts([FromQuery] string? category, [FromQuery] bool includeInactive = false)
         {
             var query = _db.Products
                 .Include(p => p.Variants)
-                .Where(p => p.IsActive);
+                .AsQueryable();
+
+            if (!includeInactive)
+            {
+                query = query.Where(p => p.IsActive);
+            }
 
             if (!string.IsNullOrEmpty(category) && category != "all")
             {
                 query = query.Where(p => p.Category == category);
             }
 
-            var products = await query.ToListAsync();
+            var products = await query.OrderByDescending(p => p.CreatedAt).ToListAsync();
             return Ok(products);
         }
 
@@ -55,6 +60,17 @@ namespace BymoorCoffee.Api.Controllers
             _db.Products.Add(product);
             await _db.SaveChangesAsync();
             return CreatedAtAction(nameof(GetProductBySlug), new { slug = product.Slug }, product);
+        }
+
+        // PATCH: /api/products/{id}/toggle-active (Admin)
+        [HttpPatch("{id:guid}/toggle-active")]
+        public async Task<IActionResult> ToggleActive(Guid id)
+        {
+            var product = await _db.Products.FindAsync(id);
+            if (product == null) return NotFound();
+            product.IsActive = !product.IsActive;
+            await _db.SaveChangesAsync();
+            return Ok(product);
         }
     }
 }

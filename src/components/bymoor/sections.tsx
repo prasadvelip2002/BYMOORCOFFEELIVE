@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   Coffee,
   Flame,
@@ -15,6 +16,8 @@ import {
   Star,
   Truck,
 } from "lucide-react";
+import { submitInquiryToApi, subscribeNewsletterToApi } from "@/lib/api";
+import { toast } from "sonner";
 import storyHarvest from "@/assets/story-harvest.jpg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
 import heroPlantation from "@/assets/hero-plantation.jpg";
@@ -60,11 +63,11 @@ export function PromoBar() {
     "100% Arabica Bean + Chicory Blend",
   ];
   return (
-    <div className="overflow-hidden border-y border-accent/25 bg-espresso py-3">
+    <div className="overflow-hidden border-y border-[#174F40]/20 bg-[#174F40] py-3">
       <div className="animate-marquee flex w-max gap-12 pr-12">
         {[...items, ...items, ...items, ...items].map((item, i) => (
-          <span key={i} className="eyebrow flex items-center gap-3 text-accent/85">
-            <Sparkles className="size-3.5" /> {item}
+          <span key={i} className="eyebrow flex items-center gap-3 text-white/95">
+            <Sparkles className="size-3.5 text-[#F5B301]" /> {item}
           </span>
         ))}
       </div>
@@ -148,10 +151,9 @@ const reasons = [
 
 export function WhyUs() {
   return (
-    <section id="why" className="bg-espresso py-24 lg:py-32">
+    <section id="why" className="bg-[#FAF7F3] dark:bg-card py-20 lg:py-28 border-y border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          light
           eyebrow="Why Choose Bymoor"
           title="Strong. Smooth. Soulful."
           sub="The four marks of authenticity behind every pack of Bymoor Filter Coffee."
@@ -159,12 +161,12 @@ export function WhyUs() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={i * 100}>
-              <div className="group h-full rounded-2xl border border-accent/20 bg-cream/5 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-accent/60 hover:shadow-gold">
-                <span className="flex size-12 items-center justify-center rounded-full bg-accent/15 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+              <div className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#174F40]/50 hover:shadow-lg">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-[#E9F2EF] text-[#174F40] transition-colors group-hover:bg-[#174F40] group-hover:text-white">
                   <r.icon className="size-5" />
                 </span>
-                <h3 className="mt-6 font-display text-xl text-cream">{r.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-cream/65">{r.text}</p>
+                <h3 className="mt-6 font-display text-xl font-bold text-foreground">{r.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
               </div>
             </Reveal>
           ))}
@@ -527,11 +529,28 @@ export function Faq() {
 
 export function Contact() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    setSubmitting(true);
+    await submitInquiryToApi({
+      type: "contact",
+      fullName: String(formData.get("name") || ""),
+      phone: String(formData.get("phone") || ""),
+      email: String(formData.get("email") || ""),
+      message: String(formData.get("message") || ""),
+    });
+    setSubmitting(false);
+    setSent(true);
+    toast.success("Enquiry received! Our Chikmagalur team will call you shortly.");
+  };
+
   return (
-    <section id="contact" className="bg-espresso py-24 lg:py-32">
+    <section id="contact" className="bg-[#FAF7F3] dark:bg-card py-20 lg:py-28 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          light
           eyebrow="Order & Enquiries"
           title="Bring Bymoor to your home"
           sub="Retail packs, festive gift boxes, and bulk cafe orders welcome."
@@ -547,14 +566,14 @@ export function Contact() {
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="flex items-start gap-4 rounded-2xl border border-accent/20 bg-cream/5 p-5"
+                  className="flex items-start gap-4 rounded-2xl border border-border bg-background p-5"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E9F2EF] text-[#174F40]">
                     <c.icon className="size-4" />
                   </span>
                   <div>
-                    <p className="eyebrow text-accent/80">{c.label}</p>
-                    <p className="mt-1 text-sm text-cream/85">{c.value}</p>
+                    <p className="eyebrow text-[#174F40]">{c.label}</p>
+                    <p className="mt-1 text-sm text-foreground">{c.value}</p>
                   </div>
                 </div>
               ))}
@@ -569,11 +588,8 @@ export function Contact() {
 
           <Reveal delay={120}>
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-              className="rounded-[1.75rem] border border-accent/20 bg-cream/5 p-7"
+              onSubmit={handleSubmit}
+              className="rounded-[1.75rem] border border-border bg-background p-7 shadow-sm"
             >
               <div className="grid gap-4">
                 {[
@@ -582,41 +598,42 @@ export function Contact() {
                   { label: "Email", type: "email", name: "email" },
                 ].map((f) => (
                   <label key={f.name} className="block">
-                    <span className="eyebrow text-accent/80">{f.label}</span>
+                    <span className="eyebrow text-[#174F40]">{f.label}</span>
                     <input
                       required
                       type={f.type}
                       name={f.name}
                       maxLength={120}
-                      className="mt-2 w-full rounded-xl border border-accent/25 bg-espresso/60 px-4 py-3 text-sm text-cream outline-none focus:border-accent"
+                      className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-[#174F40]"
                     />
                   </label>
                 ))}
                 <label className="block">
-                  <span className="eyebrow text-accent/80">Message / Order details</span>
+                  <span className="eyebrow text-[#174F40]">Message / Order details</span>
                   <textarea
                     required
                     name="message"
                     rows={4}
                     maxLength={1000}
                     placeholder="e.g. I want to order 2 packs of Bymoor 500g Filter Coffee with the 35% festive offer."
-                    className="mt-2 w-full rounded-xl border border-accent/25 bg-espresso/60 px-4 py-3 text-sm text-cream outline-none placeholder:text-cream/35 focus:border-accent"
+                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-[#174F40]"
                   />
                 </label>
               </div>
               <button
                 type="submit"
-                className="mt-6 w-full rounded-full bg-accent px-6 py-4 text-sm font-semibold text-accent-foreground shadow-gold transition-transform hover:scale-[1.02]"
+                disabled={submitting}
+                className="mt-6 w-full rounded-full bg-[#174F40] px-6 py-4 text-sm font-semibold text-white hover:bg-[#173d31] transition-colors disabled:opacity-60"
               >
-                {sent ? "Thank you — we'll be in touch!" : "Send Order Request"}
+                {submitting ? "Sending..." : sent ? "Thank you — we'll be in touch!" : "Send Order Request"}
               </button>
-              <p className="mt-4 text-center text-xs text-cream/55">
+              <p className="mt-4 text-center text-xs text-muted-foreground">
                 Prefer instant order over WhatsApp?{" "}
                 <a
                   href={waLink("Hello Bymoor Coffee! I would like to place an order.")}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-accent underline"
+                  className="text-[#174F40] font-semibold underline"
                 >
                   Order on WhatsApp
                 </a>
@@ -630,50 +647,71 @@ export function Contact() {
 }
 
 export function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    await subscribeNewsletterToApi(newsletterEmail.trim());
+    setSubscribed(true);
+    setNewsletterEmail("");
+    toast.success("Subscribed! Use code FIRSTSIP at checkout for 15% OFF.");
+  };
+
   return (
     <footer className="border-t border-accent/20 bg-espresso pt-16 pb-8">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-4 lg:px-10">
-        <div>
+      {/* Newsletter Capture Strip (Levista-style welcome perk) */}
+      <div className="mx-auto max-w-7xl px-5 lg:px-10 mb-14">
+        <div className="rounded-3xl border border-accent/25 bg-cream/5 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <p className="eyebrow text-accent">Fresh Harvest Dispatch</p>
+            <h3 className="mt-1 font-display text-2xl font-bold text-cream">
+              Unlock 15% OFF Your First Roast (<span className="text-accent font-mono">FIRSTSIP</span>)
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm text-cream/65">
+              Join Chikmagalur coffee lovers for brewing notes, seasonal harvest drops, and festive offers.
+            </p>
+          </div>
+          {subscribed ? (
+            <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-5 py-3 text-xs sm:text-sm text-emerald-300 font-semibold">
+              Subscribed! Apply coupon <span className="font-mono text-accent">FIRSTSIP</span> in your cart for 15% OFF.
+            </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+              <input
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="w-full sm:w-72 rounded-full border border-accent/30 bg-espresso/80 px-5 py-3 text-sm text-cream placeholder:text-cream/40 focus:border-accent focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-accent px-6 py-3 text-xs sm:text-sm font-bold text-accent-foreground shadow-gold hover:brightness-105 shrink-0"
+              >
+                Get 15% OFF
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-5 lg:px-10">
+        <div className="lg:col-span-2">
           <p className="font-display text-2xl text-cream">
             Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
           </p>
           <p className="eyebrow mt-2 text-accent">Pure · Premium · Timeless</p>
-          <p className="mt-5 text-sm leading-relaxed text-cream/65">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">
             Strong. Smooth. Soulful. Authentic South Indian filter coffee sourced from the
-            misty shade-grown hills of Chikkamagalur to your cup.
+            misty shade-grown hills of Chikkamagaluru to your cup.
           </p>
           <div className="mt-4 flex flex-col gap-1 text-xs text-cream/80">
-            <span>📞 +91 91085 53083</span>
-            <span>📞 +91 96320 62109</span>
+            <span>📞 +91 91085 53083 · +91 96320 62109</span>
+            <span>✉️ bymoorcoffee@gmail.com</span>
           </div>
-        </div>
-        <div>
-          <p className="eyebrow text-accent">Quick Links</p>
-          <ul className="mt-4 space-y-2 text-sm text-cream/70">
-            {["About", "Products", "Journey", "Gallery", "FAQ", "Contact"].map((l) => (
-              <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="hover:text-accent">
-                  {l}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow text-accent">Products</p>
-          <ul className="mt-4 space-y-2 text-sm text-cream/70">
-            <li>Bymoor Premium 500g Pouch</li>
-            <li>Bymoor Classic 250g Pouch</li>
-            <li>Bymoor Togetherness 1kg Pack</li>
-            <li>100% Arabica &amp; Chicory Blend</li>
-            <li>Festive Offers (35% OFF)</li>
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow text-accent">Follow Our Journey</p>
-          <p className="mt-4 text-sm text-cream/65">
-            Follow our Instagram @bymoorcoffee for harvest stories and special offers.
-          </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="https://www.instagram.com/bymoorcoffee/"
@@ -692,6 +730,36 @@ export function Footer() {
               Order on WhatsApp
             </a>
           </div>
+        </div>
+        <div>
+          <p className="eyebrow text-accent">Shop Coffee</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/70">
+            <li><Link to="/shop" search={{}} className="hover:text-accent">All Blends &amp; Packs</Link></li>
+            <li><Link to="/shop" search={{ category: "signature" }} className="hover:text-accent">Filter Coffee Blends</Link></li>
+            <li><Link to="/shop" search={{ category: "instant" }} className="hover:text-accent">Estate Instant Coffee</Link></li>
+            <li><Link to="/shop" search={{ category: "cold-brew" }} className="hover:text-accent">Cold Brew Steep Bags</Link></li>
+            <li><Link to="/shop" search={{ category: "combos" }} className="hover:text-accent">Brass Filter Combos</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow text-accent">Chikmagalur &amp; Brews</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/70">
+            <li><Link to="/recipes" className="hover:text-accent">Brewing Recipes &amp; Journal</Link></li>
+            <li><Link to="/franchise" className="hover:text-accent">Cafe &amp; Store Locator</Link></li>
+            <li><Link to="/orders" className="hover:text-accent">Track My Orders</Link></li>
+            <li><Link to="/franchise" className="hover:text-accent">Franchise Opportunity</Link></li>
+            <li><Link to="/wholesale" className="hover:text-accent">B2B / HORECA Supply</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow text-accent">Help &amp; Policies</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/70">
+            <li><Link to="/policies" hash="shipping" className="hover:text-accent">Shipping Policy</Link></li>
+            <li><Link to="/policies" hash="refund" className="hover:text-accent">Return &amp; Refund Policy</Link></li>
+            <li><Link to="/policies" hash="privacy" className="hover:text-accent">Privacy Policy</Link></li>
+            <li><Link to="/policies" hash="terms" className="hover:text-accent">Terms &amp; Conditions</Link></li>
+            <li><Link to="/admin" className="hover:text-accent">Store Admin Portal</Link></li>
+          </ul>
         </div>
       </div>
       <p className="mt-12 text-center text-xs text-cream/45">
