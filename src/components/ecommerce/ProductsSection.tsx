@@ -125,25 +125,25 @@ export function ProductsSection({
         </div>
 
         {/* Filter Controls & Search */}
-        <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Categories */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-8 flex flex-col gap-3">
+          {/* Categories: horizontal scroll on mobile, wrap on desktop */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
             {[
               { id: "all", label: "All Blends" },
-              { id: "signature", label: "Filter Coffee (80:20 · 70:30 · 60:40)" },
-              { id: "pure-arabica", label: "100% Pure Arabica" },
-              { id: "specialty", label: "Specialty Grade AAA" },
-              { id: "instant", label: "Instant Coffee" },
+              { id: "signature", label: "Filter Coffee" },
+              { id: "pure-arabica", label: "100% Arabica" },
+              { id: "specialty", label: "Specialty AAA" },
+              { id: "instant", label: "Instant" },
               { id: "cold-brew", label: "Cold Brew" },
               { id: "combos", label: "Brassware & Combos" },
             ].map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id as CategoryFilter)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                   activeCategory === cat.id
-                    ? "bg-secondary text-secondary-foreground shadow-sm"
-                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-accent/40"
+                    ? "bg-[#174F40] text-white shadow-sm"
+                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-[#174F40]/40"
                 }`}
               >
                 {cat.label}

@@ -126,7 +126,7 @@ export function About() {
             with warmth and soul.
           </p>
 
-          <div className="mt-10 grid grid-cols-2 gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-5">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 90}>
                 <div className="rounded-2xl border border-border bg-card p-5">
@@ -135,6 +135,15 @@ export function About() {
                 </div>
               </Reveal>
             ))}
+          </div>
+
+          <div className="mt-8">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#173d31] transition-colors"
+            >
+              Read Full Estate Story &amp; Meet Our Team →
+            </Link>
           </div>
         </Reveal>
       </div>
