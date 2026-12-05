@@ -8,6 +8,7 @@ import productHero from "@/assets/product-hero.jpg";
 import bymoorProduct from "@/assets/bymoor-product.jpg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
 import storyHarvest from "@/assets/story-harvest.jpg";
+import heroPlantation from "@/assets/hero-plantation.jpg";
 
 export const SHOP_CATEGORIES = [
   {
@@ -323,42 +324,111 @@ export const ESTATE_INFRASTRUCTURE_STATS = [
 export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
   {
     id: "jrn-1",
-    slug: "how-to-choose-coffee-chicory-ratio",
-    tag: "Brewing Science",
-    readTime: "4 min read",
-    title: "80:20 vs 70:30 vs 60:40: Choosing Your Ideal South Indian Filter Ratio",
+    slug: "birthplace-of-indian-coffee-bababudangiri-chikmagalur",
+    tag: "Coffee History",
+    date: "Dec 02, 2026",
+    author: "Bymoor Heritage Desk",
+    readTime: "5 min read",
+    image: heroPlantation,
+    recommendedSlug: "bymoor-royal-reserve-filter-coffee",
+    title: "From Seven Seeds to Every Home: The History of Chikkamagaluru Coffee",
     excerpt:
-      "Chicory isn't a filler when sourced right—learn how roasted French chicory shapes crema thickness, sweetness, and milk pairing.",
+      "Overview: Indian coffee began in the 17th century on the misty slopes of Bababudangiri in Chikkamagaluru—evolving from sacred courtyard trees into South India's beloved filter kaapi ritual...",
     body: [
-      "In South Indian filter coffee, the ratio of roasted Arabica/Robusta to Jamnagar chicory determines both the body of your decoction and how cleanly it cuts through boiling milk.",
-      "An 80:20 blend (like Bymoor Royal Reserve) lets bright Chikmagalur cocoa and toasted almond aromatics lead, while 20% chicory adds velvet body and natural caramelized warmth.",
-      "If you love classic 'Hotel-style' or Kumbakonam degree kaapi with dense microfoam and rich jaggery notes, 70:30 or 60:40 builds a syrupy first-press decoction without increasing caffeine bitterness.",
+      "The story of Indian coffee is inseparable from Chikkamagaluru. In the late 1670s, the revered Sufi saint Hazrat Dada Hayath Mir Qalandar—popularly known as Baba Budan—returned from a pilgrimage to Yemen carrying seven raw coffee seeds tucked inside his robe, planting them in the misty hills of Chandragiri (now Bababudangiri) in Karnataka.",
+      "By the 19th century, shaded mountain estates across Chikkamagaluru and the Western Ghats began cultivating high-grown Arabica under a canopy of silver oak, wild pepper, and cardamom. Unlike sun-baked monocultures elsewhere in the world, Chikkamagaluru's monsoon microclimate slowed cherry ripening, locking rich cocoa, nutty caramel, and floral sweetness into every bean.",
+      "As coffee culture moved from estates into South Indian temple towns, households perfected the slow-drip metal filter and the iconic brass davara-tumbler pour—turning Chikkamagaluru harvest into an everyday celebration of warmth and togetherness.",
     ],
   },
   {
     id: "jrn-2",
-    slug: "bababudangiri-shade-grown-arabica-story",
-    tag: "Origin & Heritage",
-    readTime: "5 min read",
-    title: "Why Bababudangiri's Silver-Oak Canopy Produces Sweeter Beans",
+    slug: "evolution-of-south-indian-filter-coffee-powder",
+    tag: "Coffee History",
+    date: "Nov 30, 2026",
+    author: "Bymoor Roastery Team",
+    readTime: "4 min read",
+    image: productHero,
+    recommendedSlug: "bymoor-degree-heritage-60-40",
+    title: "From Streets to Homes: The Evolution of Filter Coffee Powder & Degree Kaapi",
     excerpt:
-      "At 4,000+ feet in Chikkamagaluru, filtered monsoon sunlight slows coffee cherry maturation—concentrating natural sugars inside every bean.",
+      "Overview: How South Indian coffee houses, salinometer-tested 'degree' milk, and traditional brass drip filters shaped the unmistakable aroma of morning kaapi...",
     body: [
-      "Unlike sun-exposed monoculture plantations, Chikmagalur's heritage estates grow Arabica beneath two tiers of native shade trees, wild pepper vines, and cardamom.",
-      "Slower cherry ripening extends the harvest window, allowing complex chocolate, plum, and honeyed precursors to develop naturally before sun-drying on raised patios.",
+      "Long before cafés existed on high streets, early South Indian coffee pioneers in temple towns and railway junctions tested milk purity with a lactometer—checking its 'degrees' so every cup poured thick, creamy, and unadulterated. That tradition gave birth to the cherished name 'Degree Coffee'.",
+      "Roastmasters soon discovered that blending freshly roasted Chikkamagaluru Arabica with Jamnagar roasted chicory created a darker, velvety decoction that held its aroma even when whipped briskly between a brass davara and tumbler.",
+      "Today, Bymoor Coffee preserves that exact heritage—small-batch roasting in Chikkamagaluru and nitrogen-flushing every pouch within hours of grinding so your kitchen smells just like a morning coffee house.",
     ],
   },
   {
     id: "jrn-3",
-    slug: "keeping-filter-coffee-fresh-aroma-lock",
-    tag: "Storage Guide",
-    readTime: "3 min read",
-    title: "5 Mistakes That Steal Your Filter Coffee Aroma (And How to Fix Them)",
+    slug: "how-to-choose-coffee-chicory-ratio",
+    tag: "Brewing Guides",
+    date: "Nov 28, 2026",
+    author: "Prasad Velip · Master Taster",
+    readTime: "4 min read",
+    image: galleryRoasting,
+    recommendedSlug: "bymoor-royal-reserve-filter-coffee",
+    title: "Chikmagalur Coffee Powder: How to Choose 100%, 80:20, 70:30, or 60:40",
     excerpt:
-      "Never store roasted coffee in the fridge. Here is how one-way degassing valves and dark airtight jars preserve estate freshness.",
+      "Overview: Walk into any store and you will see numbers like 80:20 and 70:30 on coffee packs. Here is how each coffee-to-chicory ratio changes crema, strength, and sweetness...",
     body: [
-      "Roasted coffee is porous and absorbs moisture and kitchen odors rapidly. Refrigeration introduces condensation every time you scoop.",
-      "Keep your Bymoor pouch sealed with its built-in aroma-lock zipper inside a cool, dark cupboard—and grind or order fresh 250g/500g packs every 3–4 weeks.",
+      "In South Indian filter coffee, the ratio of roasted coffee beans to roasted chicory root determines both decoction viscosity and flavor balance.",
+      "An 80:20 blend (Bymoor Royal Reserve) is the golden all-rounder: 80% high-elevation Arabica leads with dark chocolate and toasted almond aromatics, while 20% chicory adds velvet crema.",
+      "Choose 70:30 or 60:40 if you love thick, hotel-style degree kaapi with full-cream milk, or step up to 100% Pure Arabica if you enjoy black coffee, French Press, or delicate clean milk brews.",
+    ],
+  },
+  {
+    id: "jrn-4",
+    slug: "how-to-use-indian-brass-coffee-filter",
+    tag: "Brewing Guides",
+    date: "Nov 26, 2026",
+    author: "Bymoor Brew Lab",
+    readTime: "3 min read",
+    image:
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+    recommendedSlug: "heritage-brass-filter-set-combo",
+    title: "How to Use a Traditional Indian Brass Coffee Filter for Authentic Decoction",
+    excerpt:
+      "Overview: Brewing authentic decoction at home takes just 15 minutes—learn the exact powder depth, water temperature, and pressing secret that prevents clogged filters...",
+    body: [
+      "The classic two-chamber South Indian filter looks simple, yet two small mistakes—pressing the powder too hard or using boiling water straight off a rolling boil—can choke the drip or scorch delicate oils.",
+      "Add 3 heaped tablespoons of medium-fine filter grind into the upper chamber, tap gently to level, and rest the umbrella plunger lightly on top without forcing it down.",
+      "Pour 120ml of 93°C hot water in slow circles, cover with the lid, and wait 12–15 minutes. Pour the dark, syrupy first-press decoction into steaming hot milk and aerate with your davara for a rich frothy crown.",
+    ],
+  },
+  {
+    id: "jrn-5",
+    slug: "best-premium-instant-and-cold-coffee-recipes",
+    tag: "Recipes & Hacks",
+    date: "Nov 22, 2026",
+    author: "Bymoor Cafe Kitchen",
+    readTime: "4 min read",
+    image: bymoorProduct,
+    recommendedSlug: "bymoor-estate-instant-coffee",
+    title: "6 Easy Café-Style Coffee Recipes You Can Make at Home in 5 Minutes",
+    excerpt:
+      "Overview: From whipped frothy iced coffee and Chikmagalur cardamom mocha to overnight cold brew tonic—turn your kitchen into a specialty coffee bar...",
+    body: [
+      "You don't need an expensive espresso machine to enjoy café-quality beverages at home. With Bymoor Freeze-Dried Instant Crystals or Cold Brew Steep Bags, barista drinks take under five minutes.",
+      "For Café-Style Frothy Cold Coffee, whisk 2 tsp Bymoor Instant Gold with sugar and 2 tbsp warm water until thick and glossy, then pour over iced milk.",
+      "For monsoon evenings, melt 15g dark chocolate into simmering milk with a pinch of crushed cardamom and stir in 1.5 tsp Bymoor Instant Coffee for an aromatic Chikmagalur Hot Mocha.",
+    ],
+  },
+  {
+    id: "jrn-6",
+    slug: "best-coffee-in-chikmagalur-for-home-and-gifting",
+    tag: "Estate & Gifting",
+    date: "Nov 18, 2026",
+    author: "Bymoor Curation Team",
+    readTime: "3 min read",
+    image: storyHarvest,
+    recommendedSlug: "bymoor-mysore-nuggets-aaa",
+    title: "Best Coffee in Chikkamagaluru for Home Brewing & Festive Gifting",
+    excerpt:
+      "Overview: Whether you are visiting the misty coffee hills or ordering online, discover why Grade AAA Mysore Nuggets and Brass Filter Gift Kits top every coffee lover's list...",
+    body: [
+      "Chikkamagaluru's elevation above 4,000 feet produces India's prized specialty export—Mysore Nuggets Extra Bold (Grade AAA)—uniform screen 19 beans celebrated globally for smooth baker's chocolate crema.",
+      "For festive gifting, housewarmings, and corporate hampers, pairing a 500g aroma-lock pouch of Royal Reserve with a heavy-gauge pure brass filter and davara-tumbler set creates a keepsake used every single morning.",
+      "All Bymoor pouches include a one-way aroma valve and re-sealable zipper so your gift stays estate-fresh from the Western Ghats to any doorstep in India.",
     ],
   },
 ];

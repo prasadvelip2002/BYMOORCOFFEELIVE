@@ -56,9 +56,9 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative mt-[88px] sm:mt-[96px] overflow-hidden bg-[#173D31]"
+      className="relative mt-[82px] sm:mt-[92px] overflow-hidden bg-[#173D31]"
     >
-      <div className="relative min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center">
+      <div className="relative min-h-[420px] sm:min-h-[540px] lg:min-h-[600px] flex items-center">
         {/* Background Image */}
         <img
           src={slide.image}
@@ -66,41 +66,41 @@ export function Hero() {
           className="absolute inset-0 size-full object-cover transition-all duration-700"
         />
         {/* Clean gradient overlay for crisp text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#173D31]/90 via-[#241E17]/70 to-[#241E17]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#173D31]/92 via-[#241E17]/75 to-[#241E17]/30" />
 
         {/* Content */}
-        <div className="relative mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 py-12 sm:py-16 lg:px-10">
           <div className="max-w-2xl text-white">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full bg-[#C5382E] px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#C5382E] px-3 py-1 text-[0.62rem] sm:text-[0.7rem] font-bold uppercase tracking-wider text-white">
                 {slide.badge}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5B301]">
+              <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#F5B301]">
                 {slide.eyebrow}
               </span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+            <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
               {slide.title}
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/85 max-w-xl">
+            <p className="mt-3 text-xs sm:text-base leading-relaxed text-white/85 max-w-xl">
               {slide.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <Link
                 to={slide.ctaTo}
                 search={slide.ctaCategory === "all" ? {} : { category: slide.ctaCategory }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/20 px-7 py-3.5 text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
               >
-                <ShoppingBag className="size-4" />
+                <ShoppingBag className="size-3.5 sm:size-4" />
                 {slide.ctaLabel}
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-3.5 sm:size-4" />
               </Link>
               <Link
                 to="/recipes"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#241E17] hover:bg-[#FAF7F3] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#241E17] hover:bg-[#FAF7F3] transition-colors"
               >
                 Brewing Guides
               </Link>

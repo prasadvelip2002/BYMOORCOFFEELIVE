@@ -13,7 +13,7 @@ export function MobileBottomNav() {
   } = useShop();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 bg-card/95 backdrop-blur-xl border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.15)] md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 bg-card/95 backdrop-blur-xl border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="grid grid-cols-5 h-16 max-w-md mx-auto items-center px-1">
         <Link
           to="/"

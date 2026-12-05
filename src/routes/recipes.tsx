@@ -6,90 +6,266 @@ import {
   BLEND_RATIO_GUIDE,
   COFFEE_JOURNAL_ARTICLES,
 } from "@/data/brandContent";
+import type { JournalArticle } from "@/types/ecommerce";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
-  ChevronDown,
-  ChevronUp,
+  Calendar,
   Clock,
   Coffee,
   Flame,
+  History,
   Sparkles,
+  User,
+  X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/recipes")({
   head: () => ({
     meta: [
-      { title: "South Indian Filter Coffee Brewing Guide, Recipes & Journal | Bymoor Coffee" },
+      { title: "Blogs, Coffee History & Brewing Recipes | Bymoor Coffee" },
       {
         name: "description",
         content:
-          "Master authentic Chikmagalur brass filter decoction, frothy instant coffee, mocha, cold brew, and read estate coffee stories.",
+          "Read Chikkamagaluru coffee history, South Indian filter coffee guides, coffee-to-chicory ratio comparisons, and home brewing recipes.",
       },
     ],
   }),
   component: RecipesPage,
 });
 
+const BLOG_TAGS = [
+  "All",
+  "Coffee History",
+  "Brewing Guides",
+  "Recipes & Hacks",
+  "Estate & Gifting",
+] as const;
+
+const COFFEE_TIMELINE = [
+  {
+    era: "1670s",
+    title: "Seven Seeds in Bababudangiri",
+    text: "Saint Baba Budan plants seven Yemen coffee seeds in the hills of Chikkamagaluru—giving birth to Indian coffee.",
+  },
+  {
+    era: "1840s",
+    title: "Shade-Grown Canopy Estates",
+    text: "Plantations flourish under silver oak, pepper, and cardamom canopies across the Western Ghats.",
+  },
+  {
+    era: "1920s",
+    title: "Brass Filter & Degree Kaapi",
+    text: "South Indian households pair slow-drip brass filters and davara-tumblers with rich estate-roasted chicory blends.",
+  },
+  {
+    era: "Today",
+    title: "Bymoor Fresh-Roasted Dispatch",
+    text: "Small-batch roasted in Chikkamagaluru and nitrogen-sealed for 24-hour pan-India delivery.",
+  },
+];
+
 function RecipesPage() {
-  const [expandedArticle, setExpandedArticle] = useState<string | null>(
-    COFFEE_JOURNAL_ARTICLES[0]?.id ?? null
+  const [selectedTag, setSelectedTag] =
+    useState<(typeof BLOG_TAGS)[number]>("All");
+  const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(
+    null
   );
+
+  const visibleArticles =
+    selectedTag === "All"
+      ? COFFEE_JOURNAL_ARTICLES
+      : COFFEE_JOURNAL_ARTICLES.filter((a) => a.tag === selectedTag);
 
   return (
     <PageShell topPadding>
-      <section className="bg-espresso py-16 text-cream border-b border-accent/20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10 text-center">
-          <span className="eyebrow inline-flex items-center gap-2 text-accent">
-            <Coffee className="size-3.5" /> The Art of South Indian Brewing
+      {/* Top Banner (Levista Blog Header Style) */}
+      <section className="bg-[#173D31] py-14 sm:py-16 text-white border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 text-center">
+          <span className="eyebrow inline-flex items-center gap-2 text-[#F5B301]">
+            <BookOpen className="size-3.5" /> BLOGS &amp; BREWING GUIDES
           </span>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl font-bold">
-            Brewing Guides &amp; <span className="text-gold-gradient">Coffee Journal</span>
+          <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold">
+            Our Blogs &amp; Chikkamagaluru Coffee Stories
           </h1>
-          <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-cream/75">
-            From slow brass-filter decoction to café-style cold coffee and Chikmagalur origin stories—brew every cup like an estate roaster.
+          <p className="mt-3 max-w-2xl mx-auto text-xs sm:text-base text-white/80">
+            Explore the 350-year history of Indian coffee in Chikkamagaluru, master traditional brass filter decoctions, and discover café-style home recipes.
           </p>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10 space-y-14">
-          {/* Recipes Grid */}
-          <div className="grid gap-8 lg:grid-cols-2">
+      {/* OUR BLOGS — Levista-Inspired Illustrated Grid */}
+      <section className="py-12 sm:py-16 bg-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow text-[#174F40]">OUR BLOGS</span>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-foreground">
+                Stories, Coffee History &amp; Brew Guides
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+              {BLOG_TAGS.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setSelectedTag(tag)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    selectedTag === tag
+                      ? "bg-[#174F40] text-white shadow-sm"
+                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-[#174F40]/40"
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleArticles.map((article) => (
+              <article
+                key={article.id}
+                className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-lg hover:border-[#174F40]/40"
+              >
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(article)}
+                    className="relative block w-full aspect-[16/10] overflow-hidden bg-muted text-left"
+                  >
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-[#174F40] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white shadow-sm">
+                      {article.tag}
+                    </span>
+                  </button>
+
+                  <div className="p-5 sm:p-6">
+                    <div className="flex items-center justify-between text-[0.72rem] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="size-3.5 text-[#174F40]" /> Date: {article.date}
+                      </span>
+                      <span>{article.readTime}</span>
+                    </div>
+
+                    <h3
+                      onClick={() => setActiveArticle(article)}
+                      className="mt-2.5 font-display text-lg sm:text-xl font-bold text-foreground group-hover:text-[#174F40] transition-colors cursor-pointer line-clamp-2"
+                    >
+                      {article.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                      {article.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-2 border-t border-border/60 flex items-center justify-between">
+                  <span className="text-[0.72rem] text-muted-foreground truncate">
+                    By {article.author}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(article)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#174F40] hover:underline shrink-0"
+                  >
+                    Read Blog <ArrowUpRight className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Chikkamagaluru Coffee Heritage Timeline */}
+      <section className="bg-[#FAF7F3] dark:bg-card py-14 border-y border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div className="max-w-2xl">
+            <span className="eyebrow inline-flex items-center gap-1.5 text-[#174F40]">
+              <History className="size-3.5" /> Coffee Heritage Timeline
+            </span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-foreground">
+              350+ Years of Chikkamagaluru Coffee Legacy
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {COFFEE_TIMELINE.map((step) => (
+              <div
+                key={step.era}
+                className="rounded-2xl border border-border bg-background p-4 sm:p-6 space-y-2"
+              >
+                <span className="inline-block rounded-full bg-[#E9F2EF] px-3 py-1 font-mono text-xs font-bold text-[#174F40]">
+                  {step.era}
+                </span>
+                <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Step-by-Step Brewing Recipes */}
+      <section className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-12">
+          <div>
+            <span className="eyebrow inline-flex items-center gap-1.5 text-[#174F40]">
+              <Coffee className="size-3.5" /> Home Brewing Guides
+            </span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-foreground">
+              Step-by-Step Filter, Cold Brew &amp; Café Recipes
+            </h2>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
             {BREW_RECIPES.map((recipe) => (
               <article
                 key={recipe.id}
-                className="rounded-[2rem] border border-border bg-card p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:border-accent/40 transition-colors"
+                className="rounded-2xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#174F40]/40 transition-colors"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent">
+                    <span className="rounded-full bg-[#E9F2EF] px-3 py-1 text-xs font-bold text-[#174F40]">
                       {recipe.method}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                      <Clock className="size-3.5 text-accent" /> {recipe.prepTime} · {recipe.difficulty}
+                      <Clock className="size-3.5 text-[#174F40]" /> {recipe.prepTime} · {recipe.difficulty}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 font-display text-2xl font-bold text-foreground">
+                  <h3 className="mt-4 font-display text-xl sm:text-2xl font-bold text-foreground">
                     {recipe.title}
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     {recipe.description}
                   </p>
 
-                  <div className="mt-4 rounded-xl bg-muted/50 border border-border px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-4 rounded-xl bg-muted border border-border px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <strong className="text-foreground">Brew Ratio:</strong>{" "}
                       <span className="text-muted-foreground">{recipe.ratio}</span>
                     </span>
-                    <span className="font-semibold text-accent">{recipe.recommendedBlend}</span>
+                    <span className="font-semibold text-[#174F40]">{recipe.recommendedBlend}</span>
                   </div>
 
                   <ol className="mt-5 space-y-3">
                     {recipe.steps.map((step, idx) => (
                       <li key={idx} className="flex gap-3 text-sm text-muted-foreground">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/20 font-mono text-xs font-bold text-accent">
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#E9F2EF] font-mono text-xs font-bold text-[#174F40]">
                           {idx + 1}
                         </span>
                         <span className="leading-relaxed">{step}</span>
@@ -98,8 +274,8 @@ function RecipesPage() {
                   </ol>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-accent/25 bg-accent/5 p-4 text-xs">
-                  <p className="font-semibold text-accent flex items-center gap-1.5">
+                <div className="mt-6 rounded-xl border border-[#174F40]/20 bg-[#E9F2EF]/60 dark:bg-muted p-4 text-xs">
+                  <p className="font-semibold text-[#174F40] flex items-center gap-1.5">
                     <Sparkles className="size-3.5" /> Roaster's Pro Tip
                   </p>
                   <p className="mt-1 text-muted-foreground">{recipe.proTip}</p>
@@ -108,77 +284,12 @@ function RecipesPage() {
             ))}
           </div>
 
-          {/* Coffee Journal / Editorial Stories (Levista Blog Pattern) */}
-          <div className="space-y-6">
-            <div>
-              <span className="eyebrow inline-flex items-center gap-1.5 text-accent">
-                <BookOpen className="size-3.5" /> Chikmagalur Coffee Journal
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold">
-                Stories, Ratios &amp; Freshness Guides
-              </h2>
-            </div>
-
-            <div className="grid gap-5 lg:grid-cols-3">
-              {COFFEE_JOURNAL_ARTICLES.map((article) => {
-                const isOpen = expandedArticle === article.id;
-                return (
-                  <article
-                    key={article.id}
-                    className="rounded-3xl border border-border bg-card p-6 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="rounded-full bg-accent/15 px-3 py-0.5 font-bold text-accent">
-                          {article.tag}
-                        </span>
-                        <span className="text-muted-foreground">{article.readTime}</span>
-                      </div>
-                      <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-                        {article.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                        {article.excerpt}
-                      </p>
-
-                      {isOpen && (
-                        <div className="mt-4 space-y-3 border-t border-border pt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                          {article.body.map((p, idx) => (
-                            <p key={idx}>{p}</p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedArticle(isOpen ? null : article.id)
-                      }
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
-                    >
-                      {isOpen ? (
-                        <>
-                          Show Less <ChevronUp className="size-3.5" />
-                        </>
-                      ) : (
-                        <>
-                          Read Full Guide <ChevronDown className="size-3.5" />
-                        </>
-                      )}
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Ratio quick lookup */}
-          <div className="rounded-[2rem] border border-border bg-card p-8">
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="font-display text-2xl font-bold flex items-center gap-2">
-                  <Flame className="size-5 text-accent" /> Quick Blend Pairing Chart
+                  <Flame className="size-5 text-[#174F40]" /> Quick Blend Pairing Chart
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
                   Pick the right coffee-to-chicory balance for your household preference.
@@ -187,20 +298,20 @@ function RecipesPage() {
               <Link
                 to="/shop"
                 search={{}}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground"
+                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#173d31]"
               >
                 Shop All Blends <ArrowRight className="size-3.5" />
               </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {BLEND_RATIO_GUIDE.map((b) => (
                 <Link
                   key={b.ratio}
                   to="/products/$slug"
                   params={{ slug: b.slug }}
-                  className="rounded-xl border border-border bg-background p-4 hover:border-accent/50 transition-colors"
+                  className="rounded-xl border border-border bg-background p-4 hover:border-[#174F40]/50 transition-colors"
                 >
-                  <span className="font-mono text-sm font-bold text-accent">{b.ratio}</span>
+                  <span className="font-mono text-sm font-bold text-[#174F40]">{b.ratio}</span>
                   <p className="mt-1 font-display font-bold text-foreground">{b.name}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{b.bestFor}</p>
                 </Link>
@@ -209,6 +320,82 @@ function RecipesPage() {
           </div>
         </div>
       </section>
+
+      {/* Full Blog Article Reader Modal */}
+      {activeArticle && (
+        <div className="fixed inset-0 z-50 overflow-y-auto">
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setActiveArticle(null)}
+          />
+          <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <article className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-card border border-border shadow-2xl">
+              <div className="relative aspect-[16/9] w-full bg-muted">
+                <img
+                  src={activeArticle.image}
+                  alt={activeArticle.title}
+                  className="size-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setActiveArticle(null)}
+                  aria-label="Close article"
+                  className="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
+                >
+                  <X className="size-5" />
+                </button>
+                <span className="absolute left-4 bottom-4 rounded-full bg-[#174F40] px-3.5 py-1 text-xs font-bold text-white">
+                  {activeArticle.tag}
+                </span>
+              </div>
+
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="size-3.5 text-[#174F40]" /> {activeArticle.date}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <User className="size-3.5 text-[#174F40]" /> {activeArticle.author}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="size-3.5 text-[#174F40]" /> {activeArticle.readTime}
+                  </span>
+                </div>
+
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
+                  {activeArticle.title}
+                </h2>
+
+                <div className="space-y-4 text-sm sm:text-base leading-relaxed text-muted-foreground pt-2">
+                  {activeArticle.body.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+
+                <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                  {activeArticle.recommendedSlug && (
+                    <Link
+                      to="/products/$slug"
+                      params={{ slug: activeArticle.recommendedSlug }}
+                      onClick={() => setActiveArticle(null)}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#173d31]"
+                    >
+                      Shop Featured Blend <ArrowRight className="size-3.5" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(null)}
+                    className="rounded-full border border-border px-5 py-2.5 text-xs font-semibold hover:bg-muted"
+                  >
+                    Close Article
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      )}
     </PageShell>
   );
 }
