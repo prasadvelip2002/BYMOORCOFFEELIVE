@@ -22,10 +22,10 @@ const navItems = [
   { label: "Home", to: "/" as const },
   { label: "Shop", to: "/shop" as const },
   { label: "Recipes", to: "/recipes" as const },
-  { label: "Franchise", to: "/franchise" as const },
-  { label: "Wholesale", to: "/wholesale" as const },
+  // { label: "Franchise", to: "/franchise" as const },
+  // { label: "Wholesale", to: "/wholesale" as const },
   { label: "Orders", to: "/orders" as const },
-  { label: "Admin", to: "/admin" as const },
+  // { label: "Admin", to: "/admin" as const },
 ];
 
 const ANNOUNCEMENTS = [
@@ -139,7 +139,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
                       isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
                     }`}
                   >
-                    {item.to === "/admin" && <ShieldCheck className="size-3.5" />}
+                    {/* {item.to === "/admin" && <ShieldCheck className="size-3.5" />} */}
                     {item.label}
                   </Link>
                 </li>

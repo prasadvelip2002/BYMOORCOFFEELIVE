@@ -40,7 +40,7 @@
   --shadow-gold: var(--shadow-gold);
 }
 
-:root {
+/* :root {
   --radius: 0.75rem;
   --espresso: #241e17;
   --forest: #174f40;
@@ -97,6 +97,88 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.756 0.082 82.4);
+} */
+:root {
+  --radius: 0.75rem;
+
+  /* Coffee Theme */
+  --espresso: #2B1B14;
+  --forest: #6B422C;
+  --cream: #F5EFE6;
+  --gold: #C58B52;
+  --gold-foreground: #2B1B14;
+
+  --background: #F5EFE6;
+  --foreground: #2B1B14;
+
+  --card: #FFFFFF;
+  --card-foreground: #2B1B14;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #2B1B14;
+
+  --primary: #6B422C;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #A66B3F;
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #F5EFE6;
+  --muted-foreground: #6B422C;
+
+  --accent: #C58B52;
+  --accent-foreground: #2B1B14;
+
+  --destructive: #c5382e;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #E5D6C7;
+  --input: #E5D6C7;
+  --ring: #A66B3F;
+
+  --gradient-hero: linear-gradient(
+    90deg,
+    rgba(43, 27, 20, 0.88) 0%,
+    rgba(107, 66, 44, 0.65) 55%,
+    rgba(166, 107, 63, 0.28) 100%
+  );
+
+  --gradient-gold: linear-gradient(
+    100deg,
+    #6B422C,
+    #A66B3F 50%,
+    #C58B52
+  );
+
+  --shadow-luxe: 0 20px 50px -24px rgba(43, 27, 20, 0.18);
+  --shadow-gold: 0 12px 30px -14px rgba(166, 107, 63, 0.35);
+}
+
+.dark {
+  --background: #2B1B14;
+  --foreground: #F5EFE6;
+
+  --card: #39271F;
+  --card-foreground: #F5EFE6;
+
+  --popover: #39271F;
+  --popover-foreground: #F5EFE6;
+
+  --primary: #C58B52;
+  --primary-foreground: #2B1B14;
+
+  --secondary: #6B422C;
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #39271F;
+  --muted-foreground: #D6B99D;
+
+  --accent: #A66B3F;
+  --accent-foreground: #FFFFFF;
+
+  --border: rgba(245, 239, 230, 0.12);
+  --input: rgba(245, 239, 230, 0.16);
+  --ring: #C58B52;
 }
 
 @layer base {
