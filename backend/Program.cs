@@ -24,8 +24,28 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Configure PostgreSQL via Entity Framework Core
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// Configure PostgreSQL via Entity Framework Core (supports both Npgsql Key=Value and postgresql:// URI from Neon/Render)
+var rawConnectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var connectionString = rawConnectionString;
+
+if (!string.IsNullOrWhiteSpace(rawConnectionString) &&
+    (rawConnectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
+     rawConnectionString.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase)))
+{
+    var uri = new Uri(rawConnectionString);
+    var userInfo = uri.UserInfo.Split(':', 2);
+    var csb = new Npgsql.NpgsqlConnectionStringBuilder
+    {
+        Host = uri.Host,
+        Port = uri.Port > 0 ? uri.Port : 5432,
+        Database = uri.AbsolutePath.TrimStart('/'),
+        Username = userInfo.Length > 0 ? Uri.UnescapeDataString(userInfo[0]) : string.Empty,
+        Password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : string.Empty,
+        SslMode = Npgsql.SslMode.Require,
+    };
+    connectionString = csb.ConnectionString;
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     if (!string.IsNullOrEmpty(connectionString))
