@@ -19,14 +19,12 @@ import {
 import { useShop } from "@/context/ShopContext";
 
 const navItems = [
-  { label: "Home", to: "/" as const },
-  { label: "Shop", to: "/shop" as const },
-  { label: "Recipes", to: "/recipes" as const },
-  // { label: "Franchise", to: "/franchise" as const },
-  // { label: "Wholesale", to: "/wholesale" as const },
-  { label: "Orders", to: "/orders" as const },
-  // { label: "Admin", to: "/admin" as const },
-];
+  { label: "Home", route: "/" as const },
+  { label: "Shop", route: "/shop" as const },
+  { label: "About", route: "/about" as const },
+  { label: "Blog & Recipes", route: "/recipes" as const },
+  { label: "Contact", href: "/#contact" },
+] as const;
 
 const ANNOUNCEMENTS = [
   "Hand-Picked Shade-Grown Arabica · Chikkamagaluru, Karnataka",
@@ -77,7 +75,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             <span>{ANNOUNCEMENTS[tickerIdx]}</span>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0 text-white/90">
+          <div className="hidden sm:flex items-center gap-4 shrink-0 text-white/90">
             <span className="hidden md:inline-flex items-center gap-1">
               <MapPin className="size-3 text-[#F5B301] shrink-0" /> Chikkamagaluru
             </span>
@@ -123,12 +121,13 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul className="hidden items-center gap-6 lg:flex">
+          <ul className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => {
               const isActive =
-                item.to === "/"
+                "route" in item &&
+                (item.route === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.to);
+                  : pathname.startsWith(item.route));
               return (
                 <li key={item.to}>
                   <Link
@@ -139,7 +138,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
                       isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
                     }`}
                   >
-                    {/* {item.to === "/admin" && <ShieldCheck className="size-3.5" />} */}
+                    {item.to === "/admin" && <ShieldCheck className="size-3.5" />}
                     {item.label}
                   </Link>
                 </li>
@@ -147,12 +146,12 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             })}
           </ul>
 
-          {/* Action Icons */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Action Icons: on mobile, Search/Cart/Account live in MobileBottomNav */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setIsSearchModalOpen(true)}
               aria-label="Search products"
-              className="flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
+              className="hidden md:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
               title="Search"
             >
               <Search className="size-4" />
@@ -170,7 +169,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             <button
               onClick={() => setIsAuthModalOpen(true)}
               aria-label="Account profile"
-              className="flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
+              className="hidden md:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
               title={user ? `Signed in as ${user.name}` : "Sign In"}
             >
               <User className="size-4" />
@@ -179,7 +178,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             <button
               onClick={() => setIsWishlistOpen(true)}
               aria-label="Wishlist"
-              className="relative hidden sm:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
+              className="relative hidden md:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-[#174F40] hover:bg-muted transition-colors"
               title="Wishlist"
             >
               <Heart className="size-4" />
@@ -193,10 +192,10 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Shopping Cart"
-              className="relative flex items-center gap-2 rounded-full bg-[#174F40] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#173d31] transition-all shadow-sm"
+              className="hidden md:flex relative items-center gap-2 rounded-full bg-[#174F40] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#173d31] transition-all shadow-sm"
             >
               <ShoppingBag className="size-4" />
-              <span className="hidden sm:inline">Cart</span>
+              <span>Cart</span>
               {totalItemsCount > 0 && (
                 <span className="flex size-5 items-center justify-center rounded-full bg-[#F5B301] text-[0.65rem] font-bold text-[#241E17]">
                   {totalItemsCount}
@@ -218,16 +217,37 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
         {open && (
           <ul className="mx-5 mt-3 grid gap-1 rounded-2xl bg-card p-4 border border-border lg:hidden shadow-xl">
             {navItems.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/85 hover:bg-muted hover:text-[#174F40]"
-                >
-                  {item.label}
-                </Link>
+              <li key={item.label}>
+                {"href" in item ? (
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/85 hover:bg-muted hover:text-[#174F40]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    to={item.route}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/85 hover:bg-muted hover:text-[#174F40]"
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
+            <li>
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  setIsWishlistOpen(true);
+                }}
+                className="w-full text-left rounded-lg px-3 py-2.5 text-sm text-foreground/85 font-medium hover:bg-muted hover:text-[#174F40] flex items-center gap-2"
+              >
+                <Heart className="size-4 text-[#C5382E]" /> Wishlist ({wishlist.length})
+              </button>
+            </li>
             {onOpenOrders && (
               <li>
                 <button

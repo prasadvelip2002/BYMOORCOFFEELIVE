@@ -194,20 +194,26 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (savedAddress) {
       try {
-        localStorage.setItem(ADDRESS_STORAGE_KEY, JSON.stringify(savedAddress));
+        const key = user?.email
+          ? `${ADDRESS_STORAGE_KEY}_${user.email.toLowerCase()}`
+          : ADDRESS_STORAGE_KEY;
+        localStorage.setItem(key, JSON.stringify(savedAddress));
       } catch (e) {
         console.error(e);
       }
     }
-  }, [savedAddress]);
+  }, [savedAddress, user?.email]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      const key = user?.email
+        ? `${ORDERS_STORAGE_KEY}_${user.email.toLowerCase()}`
+        : ORDERS_STORAGE_KEY;
+      localStorage.setItem(key, JSON.stringify(orders));
     } catch (e) {
       console.error(e);
     }
-  }, [orders]);
+  }, [orders, user?.email]);
 
   useEffect(() => {
     try {
@@ -226,23 +232,40 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   };
 
   const login = (email: string, name?: string, phone?: string) => {
-    const defaultName = email.split("@")[0] ?? "User";
+    const cleanEmail = email.trim().toLowerCase();
+    const defaultName = cleanEmail.split("@")[0] ?? "User";
     const newUser: UserProfile = {
       id: `usr_${Date.now()}`,
       name: name || defaultName,
-      email,
-      phone: phone || "9108553083",
+      email: cleanEmail,
+      phone: phone?.trim() || undefined,
       joinedDate: new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }),
     };
     setUser(newUser);
+
+    // Load user-specific orders & address when switching accounts
+    if (typeof window !== "undefined") {
+      try {
+        const userOrders = localStorage.getItem(`${ORDERS_STORAGE_KEY}_${cleanEmail}`);
+        setOrders(userOrders ? JSON.parse(userOrders) : []);
+        const userAddr = localStorage.getItem(`${ADDRESS_STORAGE_KEY}_${cleanEmail}`);
+        setSavedAddress(userAddr ? JSON.parse(userAddr) : null);
+      } catch {
+        setOrders([]);
+        setSavedAddress(null);
+      }
+    }
+
     setIsAuthModalOpen(false);
-    toast.success(`Welcome back, ${newUser.name}!`, {
-      description: "Signed in to your Bymoor Coffee account.",
+    toast.success(`Welcome, ${newUser.name}!`, {
+      description: `Signed in as ${cleanEmail}`,
     });
   };
 
   const logout = () => {
     setUser(null);
+    setOrders([]);
+    setSavedAddress(null);
     toast.info("Signed out successfully");
   };
 

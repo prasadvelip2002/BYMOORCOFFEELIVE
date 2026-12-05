@@ -87,11 +87,15 @@ export interface ProductReviewItem {
 export interface JournalArticle {
   id: string;
   slug: string;
-  tag: string;
+  tag: "Coffee History" | "Brewing Guides" | "Recipes & Hacks" | "Estate & Gifting";
+  date: string;
+  author: string;
   readTime: string;
+  image: string;
   title: string;
   excerpt: string;
   body: string[];
+  recommendedSlug?: string;
 }
 
 export interface CartItem {

@@ -14,7 +14,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-secondary px-5 py-4 text-secondary-foreground shadow-luxe transition-transform hover:scale-105"
+      className="fixed bottom-20 right-3 md:bottom-6 md:right-6 z-40 flex items-center gap-3 rounded-full bg-[#174F40] p-3.5 md:px-5 md:py-3.5 text-white shadow-xl transition-transform hover:scale-105"
     >
       <MessageCircle className="size-5" />
       <span className="hidden text-sm font-semibold sm:inline">Order on WhatsApp</span>
