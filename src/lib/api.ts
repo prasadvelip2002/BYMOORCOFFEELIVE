@@ -13,16 +13,333 @@ import { FALLBACK_OUTLETS, SEEDED_REVIEWS } from "@/data/brandContent";
 const API_BASE = (import.meta.env["VITE_API_BASE_URL"] as string) || "http://localhost:5050/api";
 const LOCAL_INQUIRIES_KEY = "bymoor_inquiries_v1";
 const LOCAL_REVIEWS_KEY = "bymoor_reviews_v1";
+const LOCAL_CUSTOM_PRODUCTS_KEY = "bymoor_custom_products_v1";
+const ADMIN_SESSION_STORAGE_KEY = "bymoor_admin_session_v2";
 
-export async function fetchProductsFromApi(): Promise<Product[]> {
+function getAdminAuthHeaders(): Record<string, string> {
+  if (typeof window === "undefined") return {};
   try {
-    const res = await fetch(`${API_BASE}/products`);
-    if (!res.ok) throw new Error("Failed to fetch products");
-    const data = await res.json();
-    return data && data.length > 0 ? data : PRODUCTS;
+    const raw = sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as { token?: string };
+    return parsed.token ? { Authorization: `Bearer ${parsed.token}` } : {};
   } catch {
-    // Graceful fallback to rich local catalog if backend is not yet started
-    return PRODUCTS;
+    return {};
+  }
+}
+
+interface BackendProductDto {
+  id: string;
+  name: string;
+  slug: string;
+  subtitle?: string;
+  description?: string;
+  category?: string;
+  roastLevel?: string;
+  elevation?: string;
+  origin?: string;
+  blendRatio?: string;
+  notes?: string[];
+  availableGrinds?: string[];
+  imageUrl?: string;
+  image?: string;
+  badge?: string;
+  rating?: number;
+  reviewsCount?: number;
+  isActive?: boolean;
+  variants?: Array<{ weight: string; price: number; mrp: number; sku?: string }>;
+}
+
+function getLocalCustomProducts(): Product[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(LOCAL_CUSTOM_PRODUCTS_KEY);
+    return raw ? (JSON.parse(raw) as Product[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalCustomProducts(list: Product[]) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(LOCAL_CUSTOM_PRODUCTS_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function mapBackendProduct(raw: BackendProductDto): Product {
+  const staticMatch = PRODUCTS.find((p) => p.slug === raw.slug);
+  const rawImg = raw.imageUrl || raw.image || "";
+  const resolvedImage =
+    staticMatch && (!rawImg || rawImg.startsWith("/assets/"))
+      ? staticMatch.image
+      : rawImg || staticMatch?.image || PRODUCTS[0]?.image || "";
+
+  const validCategories: Product["category"][] = [
+    "signature",
+    "pure-arabica",
+    "specialty",
+    "instant",
+    "cold-brew",
+    "combos",
+  ];
+  const category = validCategories.includes(raw.category as Product["category"])
+    ? (raw.category as Product["category"])
+    : staticMatch?.category ?? "signature";
+
+  const validRoasts: Product["roastLevel"][] = [
+    "Medium Roast",
+    "Medium-Dark Roast",
+    "Dark Roast",
+    "Light-Medium Roast",
+  ];
+  const roastLevel = validRoasts.includes(raw.roastLevel as Product["roastLevel"])
+    ? (raw.roastLevel as Product["roastLevel"])
+    : staticMatch?.roastLevel ?? "Medium-Dark Roast";
+
+  const fallbackGrinds: Product["availableGrinds"] = staticMatch?.availableGrinds ?? [
+    "South Indian Filter (Medium-Fine)",
+    "Whole Beans",
+  ];
+
+  return {
+    id: raw.id || staticMatch?.id || `prod_${raw.slug}`,
+    name: raw.name,
+    slug: raw.slug,
+    subtitle: raw.subtitle ?? staticMatch?.subtitle ?? "",
+    description: raw.description ?? staticMatch?.description ?? "",
+    notes: raw.notes && raw.notes.length > 0 ? raw.notes : staticMatch?.notes ?? ["Rich Cocoa", "Roasted Nut"],
+    roastLevel,
+    aromaScore: staticMatch?.aromaScore ?? 5,
+    bodyScore: staticMatch?.bodyScore ?? 4,
+    acidityScore: staticMatch?.acidityScore ?? 3,
+    elevation: raw.elevation ?? staticMatch?.elevation ?? "4,200 ft",
+    origin: raw.origin ?? staticMatch?.origin ?? "Chikmagalur, Karnataka",
+    blendRatio: raw.blendRatio ?? staticMatch?.blendRatio ?? "80:20",
+    variants:
+      raw.variants && raw.variants.length > 0
+        ? raw.variants.map((v) => ({ weight: v.weight, price: Number(v.price), mrp: Number(v.mrp) }))
+        : staticMatch?.variants ?? [{ weight: "250 g", price: 249, mrp: 299 }],
+    availableGrinds:
+      raw.availableGrinds && raw.availableGrinds.length > 0
+        ? (raw.availableGrinds as Product["availableGrinds"])
+        : fallbackGrinds,
+    image: resolvedImage,
+    badge: raw.badge ?? staticMatch?.badge ?? "New Launch",
+    rating: Number(raw.rating ?? staticMatch?.rating ?? 4.8),
+    reviewsCount: Number(raw.reviewsCount ?? staticMatch?.reviewsCount ?? 1),
+    inStock: raw.isActive ?? staticMatch?.inStock ?? true,
+    category,
+  };
+}
+
+export async function fetchProductsFromApi(includeInactive = false): Promise<Product[]> {
+  const customLocal = getLocalCustomProducts();
+  try {
+    const res = await fetch(
+      `${API_BASE}/products${includeInactive ? "?includeInactive=true" : ""}`,
+      {
+        headers: includeInactive ? getAdminAuthHeaders() : {},
+      }
+    );
+    if (!res.ok) throw new Error("Failed to fetch products");
+    const data = (await res.json()) as BackendProductDto[];
+    if (data && data.length > 0) {
+      const mapped = data.map(mapBackendProduct);
+      const seenSlugs = new Set(mapped.map((m) => m.slug));
+      const extras = customLocal.filter((c) => !seenSlugs.has(c.slug) && (includeInactive || c.inStock));
+      return [...extras, ...mapped];
+    }
+    return [...customLocal, ...PRODUCTS];
+  } catch {
+    return [...customLocal.filter((c) => includeInactive || c.inStock), ...PRODUCTS];
+  }
+}
+
+export interface CreateProductPayload {
+  name: string;
+  slug: string;
+  subtitle: string;
+  description: string;
+  category: Product["category"];
+  roastLevel: Product["roastLevel"];
+  elevation: string;
+  origin: string;
+  blendRatio: string;
+  notes: string[];
+  availableGrinds: Product["availableGrinds"];
+  imageUrl: string;
+  badge: string;
+  variants: Array<{ weight: string; price: number; mrp: number; sku: string }>;
+}
+
+export async function createProductOnApi(payload: CreateProductPayload): Promise<{
+  ok: boolean;
+  offline?: boolean;
+  error?: string;
+  product?: Product;
+}> {
+  try {
+    const res = await fetch(`${API_BASE}/products`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAdminAuthHeaders() },
+      body: JSON.stringify({
+        name: payload.name,
+        slug: payload.slug,
+        subtitle: payload.subtitle,
+        description: payload.description,
+        category: payload.category,
+        roastLevel: payload.roastLevel,
+        elevation: payload.elevation,
+        origin: payload.origin,
+        blendRatio: payload.blendRatio,
+        notes: payload.notes,
+        availableGrinds: payload.availableGrinds,
+        imageUrl: payload.imageUrl,
+        badge: payload.badge,
+        rating: 4.9,
+        reviewsCount: 1,
+        isActive: true,
+        variants: payload.variants,
+      }),
+    });
+    if (!res.ok) {
+      const err = (await res.json().catch(() => ({}))) as { message?: string };
+      return { ok: false, error: err.message || "Could not create product on server" };
+    }
+    const created = (await res.json()) as BackendProductDto;
+    return { ok: true, product: mapBackendProduct(created) };
+  } catch {
+    const localProd: Product = {
+      id: `custom_${Date.now()}`,
+      name: payload.name,
+      slug: payload.slug,
+      subtitle: payload.subtitle,
+      description: payload.description,
+      notes: payload.notes,
+      roastLevel: payload.roastLevel,
+      aromaScore: 5,
+      bodyScore: 4,
+      acidityScore: 3,
+      elevation: payload.elevation,
+      origin: payload.origin,
+      blendRatio: payload.blendRatio,
+      variants: payload.variants.map((v) => ({ weight: v.weight, price: v.price, mrp: v.mrp })),
+      availableGrinds: payload.availableGrinds,
+      image: payload.imageUrl || PRODUCTS[0]?.image || "",
+      badge: payload.badge || "New Estate Batch",
+      rating: 4.9,
+      reviewsCount: 1,
+      inStock: true,
+      category: payload.category,
+    };
+    saveLocalCustomProducts([localProd, ...getLocalCustomProducts()]);
+    return { ok: true, offline: true, product: localProd };
+  }
+}
+
+export async function updateProductOnApi(
+  id: string,
+  payload: CreateProductPayload
+): Promise<{
+  ok: boolean;
+  offline?: boolean;
+  error?: string;
+  product?: Product;
+}> {
+  if (id.startsWith("custom_")) {
+    const updatedList = getLocalCustomProducts().map((p) =>
+      p.id === id
+        ? {
+            ...p,
+            name: payload.name,
+            slug: payload.slug,
+            subtitle: payload.subtitle,
+            description: payload.description,
+            category: payload.category,
+            roastLevel: payload.roastLevel,
+            elevation: payload.elevation,
+            origin: payload.origin,
+            blendRatio: payload.blendRatio,
+            notes: payload.notes,
+            availableGrinds: payload.availableGrinds,
+            image: payload.imageUrl || p.image,
+            badge: payload.badge,
+            variants: payload.variants.map((v) => ({ weight: v.weight, price: v.price, mrp: v.mrp })),
+          }
+        : p
+    );
+    saveLocalCustomProducts(updatedList);
+    const updatedItem = updatedList.find((p) => p.id === id);
+    return updatedItem ? { ok: true, offline: true, product: updatedItem } : { ok: false, error: "Not found" };
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...getAdminAuthHeaders() },
+      body: JSON.stringify({
+        name: payload.name,
+        slug: payload.slug,
+        subtitle: payload.subtitle,
+        description: payload.description,
+        category: payload.category,
+        roastLevel: payload.roastLevel,
+        elevation: payload.elevation,
+        origin: payload.origin,
+        blendRatio: payload.blendRatio,
+        notes: payload.notes,
+        availableGrinds: payload.availableGrinds,
+        imageUrl: payload.imageUrl,
+        badge: payload.badge,
+        variants: payload.variants,
+      }),
+    });
+    if (!res.ok) {
+      const err = (await res.json().catch(() => ({}))) as { message?: string };
+      return { ok: false, error: err.message || "Could not update product" };
+    }
+    const updated = (await res.json()) as BackendProductDto;
+    return { ok: true, product: mapBackendProduct(updated) };
+  } catch {
+    return { ok: false, error: "Backend API unreachable to save product edits." };
+  }
+}
+
+export async function deleteProductOnApi(id: string): Promise<boolean> {
+  if (id.startsWith("custom_")) {
+    saveLocalCustomProducts(getLocalCustomProducts().filter((p) => p.id !== id));
+    return true;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}`, {
+      method: "DELETE",
+      headers: getAdminAuthHeaders(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function toggleProductActiveOnApi(id: string): Promise<boolean> {
+  if (id.startsWith("custom_")) {
+    const updated = getLocalCustomProducts().map((p) =>
+      p.id === id ? { ...p, inStock: !p.inStock } : p
+    );
+    saveLocalCustomProducts(updated);
+    return true;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}/toggle-active`, {
+      method: "PATCH",
+      headers: getAdminAuthHeaders(),
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
 }
 
@@ -189,7 +506,9 @@ export async function submitInquiryToApi(
 
 export async function fetchInquiriesFromApi(): Promise<InquiryItem[]> {
   try {
-    const res = await fetch(`${API_BASE}/inquiries`);
+    const res = await fetch(`${API_BASE}/inquiries`, {
+      headers: getAdminAuthHeaders(),
+    });
     if (!res.ok) throw new Error("Failed to load inquiries");
     return (await res.json()) as InquiryItem[];
   } catch {
@@ -204,7 +523,7 @@ export async function updateInquiryStatusOnApi(
   try {
     const res = await fetch(`${API_BASE}/inquiries/${id}/status`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...getAdminAuthHeaders() },
       body: JSON.stringify({ status }),
     });
     if (res.ok) return true;
@@ -265,7 +584,9 @@ export interface BackendOrderSummary {
 
 export async function fetchAllOrdersFromApi(): Promise<BackendOrderSummary[]> {
   try {
-    const res = await fetch(`${API_BASE}/orders`);
+    const res = await fetch(`${API_BASE}/orders`, {
+      headers: getAdminAuthHeaders(),
+    });
     if (!res.ok) throw new Error("Failed to fetch orders");
     return (await res.json()) as BackendOrderSummary[];
   } catch {
@@ -282,12 +603,68 @@ export async function updateOrderStatusOnApi(
   try {
     const res = await fetch(`${API_BASE}/orders/${id}/status`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...getAdminAuthHeaders() },
       body: JSON.stringify({ status, trackingNumber, courierPartner }),
     });
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+export interface DispatchOrderResponse {
+  ok: boolean;
+  order?: BackendOrderSummary;
+  trackingUrl?: string;
+  courierAutoBooked?: boolean;
+  bookingNote?: string;
+  whatsAppAutoSent?: boolean;
+  whatsAppRedirectUrl?: string;
+  error?: string;
+}
+
+export async function dispatchOrderOnApi(
+  id: string,
+  payload: {
+    courierPartner?: string;
+    trackingNumber?: string;
+    targetStatus?: string;
+  }
+): Promise<DispatchOrderResponse> {
+  try {
+    const res = await fetch(`${API_BASE}/orders/${id}/dispatch`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAdminAuthHeaders() },
+      body: JSON.stringify({
+        courierPartner: payload.courierPartner,
+        trackingNumber: payload.trackingNumber,
+        targetStatus: payload.targetStatus ?? "Dispatched from Chikmagalur",
+        frontendBaseUrl: typeof window !== "undefined" ? window.location.origin : "https://bymoorcoffee.com",
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      order?: BackendOrderSummary;
+      trackingUrl?: string;
+      courierAutoBooked?: boolean;
+      bookingNote?: string;
+      whatsAppAutoSent?: boolean;
+      whatsAppRedirectUrl?: string;
+      message?: string;
+    };
+    if (!res.ok || !data.order) {
+      return { ok: false, error: data.message || "Failed to dispatch order" };
+    }
+    return {
+      ok: true,
+      order: data.order,
+      ...(data.trackingUrl ? { trackingUrl: data.trackingUrl } : {}),
+      ...(typeof data.courierAutoBooked === "boolean" ? { courierAutoBooked: data.courierAutoBooked } : {}),
+      ...(data.bookingNote ? { bookingNote: data.bookingNote } : {}),
+      ...(typeof data.whatsAppAutoSent === "boolean" ? { whatsAppAutoSent: data.whatsAppAutoSent } : {}),
+      ...(data.whatsAppRedirectUrl ? { whatsAppRedirectUrl: data.whatsAppRedirectUrl } : {}),
+    };
+  } catch {
+    return { ok: false, error: "Backend API unreachable during dispatch" };
   }
 }
 
@@ -388,4 +765,166 @@ export async function subscribeNewsletterToApi(email: string): Promise<InquiryIt
     planOrVolume: "FIRSTSIP (15% OFF)",
     message: "Subscribed via Bymoor footer newsletter",
   });
+}
+
+export async function syncUserLoginToApi(
+  email: string,
+  name?: string,
+  phone?: string
+): Promise<{ id?: string } | null> {
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, name, phone, isGoogleSignIn: true }),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as { id?: string };
+  } catch {
+    return null;
+  }
+}
+
+export async function authenticateWithApi(
+  mode: "login" | "register",
+  payload: { email: string; password: string; name?: string; phone?: string }
+): Promise<{
+  ok: boolean;
+  offline?: boolean;
+  error?: string;
+  user?: { id?: string; name?: string; email?: string; phone?: string };
+}> {
+  try {
+    const res = await fetch(`${API_BASE}/auth/${mode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: payload.email,
+        password: payload.password,
+        name: payload.name,
+        phone: payload.phone,
+        isGoogleSignIn: false,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      message?: string;
+      id?: string;
+      name?: string;
+      email?: string;
+      phone?: string;
+    };
+    if (!res.ok) {
+      return { ok: false, error: data.message || "Authentication failed" };
+    }
+    return { ok: true, user: data };
+  } catch {
+    return { ok: false, offline: true };
+  }
+}
+
+export async function verifyAdminCredentialsOnApi(
+  email: string,
+  password: string
+): Promise<{
+  authorized: boolean;
+  adminName?: string;
+  email?: string;
+  token?: string;
+  message?: string;
+}> {
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanPassword = password.trim();
+  try {
+    const res = await fetch(`${API_BASE}/auth/admin-verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: cleanEmail, password: cleanPassword }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      authorized?: boolean;
+      adminName?: string;
+      email?: string;
+      token?: string;
+      message?: string;
+    };
+    if (!res.ok) {
+      return {
+        authorized: false,
+        message: data.message || "Invalid admin email or password.",
+      };
+    }
+    return {
+      authorized: true,
+      adminName: data.adminName ?? "Bymoor Store Admin",
+      email: data.email ?? cleanEmail,
+      ...(data.token ? { token: data.token } : {}),
+    };
+  } catch {
+    const ok =
+      cleanEmail === "admin@bymoorcoffee.com" && cleanPassword === "BymoorAdmin@2026";
+    return ok
+      ? { authorized: true, adminName: "Bymoor Store Admin", email: cleanEmail }
+      : { authorized: false, message: "Invalid admin credentials." };
+  }
+}
+
+export async function requestPasswordResetOnApi(email: string): Promise<{
+  ok: boolean;
+  message: string;
+  devPreviewCode?: string;
+}> {
+  try {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim() }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      sent?: boolean;
+      message?: string;
+      devPreviewCode?: string;
+    };
+    return {
+      ok: res.ok && Boolean(data.sent ?? true),
+      message:
+        data.message ||
+        "If an account exists for that email, a 6-digit reset code has been generated.",
+      ...(data.devPreviewCode ? { devPreviewCode: data.devPreviewCode } : {}),
+    };
+  } catch {
+    return {
+      ok: false,
+      message: "Backend service unavailable. Please ensure API is running to reset password.",
+    };
+  }
+}
+
+export async function resetPasswordOnApi(
+  email: string,
+  code: string,
+  newPassword: string
+): Promise<{ ok: boolean; message: string }> {
+  try {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email.trim(),
+        code: code.trim(),
+        newPassword,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { message?: string };
+    return {
+      ok: res.ok,
+      message:
+        data.message ||
+        (res.ok ? "Password updated successfully." : "Invalid or expired verification code."),
+    };
+  } catch {
+    return {
+      ok: false,
+      message: "Backend service unavailable. Please retry.",
+    };
+  }
 }

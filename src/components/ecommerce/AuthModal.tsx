@@ -2,6 +2,11 @@ import React, { useState } from "react";
 import { useShop } from "@/context/ShopContext";
 import { triggerGoogleSignIn } from "@/lib/googleAuth";
 import {
+  authenticateWithApi,
+  requestPasswordResetOnApi,
+  resetPasswordOnApi,
+} from "@/lib/api";
+import {
   X,
   User,
   Mail,
@@ -29,21 +34,95 @@ export function AuthModal() {
     setActiveOrder,
   } = useShop();
 
-  const [tab, setTab] = useState<"signin" | "register">("signin");
-  const [email, setEmail] = useState("prasadvelip2002@gmail.com");
-  const [name, setName] = useState("Prasad Velip");
-  const [phone, setPhone] = useState("9108553083");
+  const [tab, setTab] = useState<"signin" | "register" | "forgot">("signin");
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [resetCode, setResetCode] = useState("");
+  const [resetSent, setResetSent] = useState(false);
+  const [devCodeHint, setDevCodeHint] = useState<string | null>(null);
+
+  const [submitting, setSubmitting] = useState(false);
 
   if (!isAuthModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
       toast.error("Please enter a valid email address");
       return;
     }
-    login(email, name, phone);
+    if (!password.trim() || password.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
+    setSubmitting(true);
+    if (tab === "forgot") {
+      if (!resetSent) {
+        const res = await requestPasswordResetOnApi(email);
+        setSubmitting(false);
+        if (res.ok) {
+          setResetSent(true);
+          setDevCodeHint(res.devPreviewCode ?? null);
+          toast.success(res.message);
+        } else {
+          toast.error(res.message);
+        }
+        return;
+      }
+
+      if (!resetCode.trim()) {
+        setSubmitting(false);
+        toast.error("Please enter the 6-digit verification code.");
+        return;
+      }
+      if (!password.trim() || password.length < 6) {
+        setSubmitting(false);
+        toast.error("New password must be at least 6 characters.");
+        return;
+      }
+      const resetRes = await resetPasswordOnApi(email, resetCode, password);
+      setSubmitting(false);
+      if (resetRes.ok) {
+        toast.success(resetRes.message);
+        setTab("signin");
+        setResetSent(false);
+        setResetCode("");
+        setPassword("");
+        setDevCodeHint(null);
+      } else {
+        toast.error(resetRes.message);
+      }
+      return;
+    }
+
+    const result = await authenticateWithApi(
+      tab === "signin" ? "login" : "register",
+      {
+        email: email.trim(),
+        password,
+        ...(tab === "register" && name.trim() ? { name: name.trim() } : {}),
+        ...(tab === "register" && phone.trim() ? { phone: phone.trim() } : {}),
+      }
+    );
+    setSubmitting(false);
+
+    if (result.ok && result.user) {
+      login(
+        result.user.email || email,
+        result.user.name || name,
+        result.user.phone || phone
+      );
+      setPassword("");
+    } else if (result.offline) {
+      // Offline fallback if backend is unreachable in local static mode
+      login(email, name, phone);
+      setPassword("");
+    } else {
+      toast.error(result.error || "Invalid credentials");
+    }
   };
 
   const handleGoogleSignIn = () => {
@@ -52,12 +131,7 @@ export function AuthModal() {
         login(gUser.email, gUser.name);
       },
       () => {
-        // Fallback when VITE_GOOGLE_CLIENT_ID is not yet configured in .env
-        login(
-          email || "prasadvelip2002@gmail.com",
-          name || "Prasad Velip",
-          phone
-        );
+        toast.info("Google Sign-In is loading—please enter your email below or retry.");
       }
     );
   };
@@ -235,17 +309,25 @@ export function AuthModal() {
               {/* Tab Selector */}
               <div className="grid grid-cols-2 rounded-2xl bg-espresso/5 p-1 border border-border text-xs font-semibold">
                 <button
-                  onClick={() => setTab("signin")}
+                  type="button"
+                  onClick={() => {
+                    setTab("signin");
+                    setResetSent(false);
+                  }}
                   className={`py-2 rounded-xl transition-all ${
-                    tab === "signin"
+                    tab === "signin" || tab === "forgot"
                       ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  Sign In
+                  {tab === "forgot" ? "Reset Password" : "Sign In"}
                 </button>
                 <button
-                  onClick={() => setTab("register")}
+                  type="button"
+                  onClick={() => {
+                    setTab("register");
+                    setResetSent(false);
+                  }}
                   className={`py-2 rounded-xl transition-all ${
                     tab === "register"
                       ? "bg-card text-foreground shadow-sm"
@@ -312,42 +394,99 @@ export function AuthModal() {
                   </div>
                 )}
 
-                <div>
-                  <label className="block text-xs font-semibold text-muted-foreground mb-1">
-                    Password (Optional for Demo)
-                  </label>
-                  <div className="relative">
-                    <Lock className="size-4 absolute left-3 top-3 text-muted-foreground" />
-                    <input
-                      type="password"
-                      placeholder="••••••••"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-xs focus:border-accent focus:outline-none"
-                    />
+                {tab === "forgot" && resetSent && (
+                  <>
+                    {devCodeHint && (
+                      <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[0.7rem] text-amber-800 dark:text-amber-200">
+                        Dev preview code (SMTP not configured):{" "}
+                        <strong className="font-mono">{devCodeHint}</strong>
+                      </div>
+                    )}
+                    <div>
+                      <label className="block text-xs font-semibold text-muted-foreground mb-1">
+                        6-Digit Verification Code
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={6}
+                        placeholder="Enter 6-digit code"
+                        value={resetCode}
+                        onChange={(e) => setResetCode(e.target.value)}
+                        className="w-full rounded-xl border border-border bg-background py-2.5 px-3 text-xs font-mono tracking-widest focus:border-accent focus:outline-none"
+                      />
+                    </div>
+                  </>
+                )}
+
+                {(tab !== "forgot" || resetSent) && (
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-semibold text-muted-foreground">
+                        {tab === "forgot" ? "New Password" : "Password"}
+                      </label>
+                      {tab === "signin" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTab("forgot");
+                            setResetSent(false);
+                            setPassword("");
+                          }}
+                          className="text-[0.7rem] font-semibold text-accent hover:underline"
+                        >
+                          Forgot password?
+                        </button>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <Lock className="size-4 absolute left-3 top-3 text-muted-foreground" />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        placeholder="Minimum 6 characters"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-xs focus:border-accent focus:outline-none"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
+
+                {tab === "forgot" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab("signin");
+                      setResetSent(false);
+                      setDevCodeHint(null);
+                    }}
+                    className="text-[0.7rem] font-semibold text-muted-foreground hover:text-foreground"
+                  >
+                    ← Back to Sign In
+                  </button>
+                )}
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground hover:bg-secondary transition-all shadow-md"
+                  disabled={submitting}
+                  className="w-full flex items-center justify-center gap-2 rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground hover:bg-secondary transition-all shadow-md disabled:opacity-60"
                 >
-                  <span>{tab === "signin" ? "Sign In" : "Create Account"}</span>
+                  <span>
+                    {submitting
+                      ? "Please wait..."
+                      : tab === "forgot"
+                        ? resetSent
+                          ? "Update Password"
+                          : "Send Verification Code"
+                        : tab === "signin"
+                          ? "Sign In"
+                          : "Create Account"}
+                  </span>
                   <ArrowRight className="size-3.5" />
                 </button>
               </form>
-
-              {/* 1-Click Fast Login Helper */}
-              <div className="pt-2 text-center">
-                <button
-                  type="button"
-                  onClick={() => login("prasadvelip2002@gmail.com", "Prasad Velip", "9108553083")}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-accent/60 bg-accent/10 px-4 py-2 text-xs font-semibold text-foreground hover:bg-accent/20 transition-colors"
-                >
-                  <Sparkles className="size-3 text-accent" />
-                  <span>One-Click Sign In as Prasad Velip</span>
-                </button>
-              </div>
             </div>
           )}
         </div>

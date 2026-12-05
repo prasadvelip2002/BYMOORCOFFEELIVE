@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
+import { fetchProductsFromApi } from "@/lib/api";
+import type { Product } from "@/types/ecommerce";
 import {
   X,
   Search,
@@ -20,10 +22,12 @@ export function SearchModal() {
   } = useShop();
 
   const [query, setQuery] = useState("");
+  const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isSearchModalOpen) {
+      void fetchProductsFromApi().then(setCatalog);
       setTimeout(() => inputRef.current?.focus(), 100);
     } else {
       setQuery("");
@@ -32,7 +36,7 @@ export function SearchModal() {
 
   if (!isSearchModalOpen) return null;
 
-  const results = PRODUCTS.filter((p) => {
+  const results = catalog.filter((p) => {
     if (!query.trim()) return false;
     const q = query.toLowerCase();
     return (

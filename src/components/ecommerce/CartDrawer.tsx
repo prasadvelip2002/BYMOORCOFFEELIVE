@@ -31,6 +31,8 @@ export function CartDrawer() {
     appliedCoupon,
     applyCoupon,
     removeCoupon,
+    user,
+    setIsAuthModalOpen,
     setIsCheckoutOpen,
   } = useShop();
 
@@ -54,6 +56,10 @@ export function CartDrawer() {
 
   const handleProceedToCheckout = () => {
     setIsCartOpen(false);
+    if (!user) {
+      setIsAuthModalOpen(true);
+      return;
+    }
     setIsCheckoutOpen(true);
   };
 

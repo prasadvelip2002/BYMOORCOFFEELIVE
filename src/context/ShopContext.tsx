@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType, UserProfile } from "@/types/ecommerce";
 import { AVAILABLE_COUPONS } from "@/data/products";
-import { createOrderOnApi } from "@/lib/api";
+import { createOrderOnApi, syncUserLoginToApi } from "@/lib/api";
 import { toast } from "sonner";
 
 interface ShopContextType {
@@ -78,7 +78,7 @@ const CART_STORAGE_KEY = "bymoor_cart_v1";
 const WISHLIST_STORAGE_KEY = "bymoor_wishlist_v1";
 const ADDRESS_STORAGE_KEY = "bymoor_address_v1";
 const ORDERS_STORAGE_KEY = "bymoor_orders_v1";
-const USER_STORAGE_KEY = "bymoor_user_v1";
+const USER_STORAGE_KEY = "bymoor_user_v2";
 const THEME_STORAGE_KEY = "bymoor_theme_v2";
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
@@ -126,19 +126,21 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return null;
     try {
       const saved = localStorage.getItem(USER_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-      // Pre-seed with user's email if not already present
-      return {
-        id: "usr_prasad",
-        name: "Prasad Velip",
-        email: "prasadvelip2002@gmail.com",
-        phone: "9108553083",
-        joinedDate: "October 2026",
-      };
+      return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
     }
   });
+
+  const [pendingPurchase, setPendingPurchase] = useState<{
+    mode: "cart" | "buyNow";
+    product: Product;
+    variantWeight: string;
+    grind: GrindType;
+    quantity: number;
+    openDrawer: boolean;
+    purchasePlan: "one-time" | "monthly";
+  } | null>(null);
 
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") return "light";
@@ -260,12 +262,40 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     toast.success(`Welcome, ${newUser.name}!`, {
       description: `Signed in as ${cleanEmail}`,
     });
+
+    if (pendingPurchase) {
+      const p = pendingPurchase;
+      setPendingPurchase(null);
+      executeAddToCart(
+        p.product,
+        p.variantWeight,
+        p.grind,
+        p.quantity,
+        p.mode === "cart" ? p.openDrawer : false,
+        p.purchasePlan
+      );
+      if (p.mode === "buyNow") {
+        setIsCartOpen(false);
+        setIsCheckoutOpen(true);
+      }
+    }
+
+    // Persist customer profile to PostgreSQL backend asynchronously
+    void syncUserLoginToApi(cleanEmail, newUser.name, newUser.phone).then((res) => {
+      if (res?.id) {
+        setUser((prev) => (prev && prev.email === cleanEmail ? { ...prev, id: res.id! } : prev));
+      }
+    });
   };
 
   const logout = () => {
     setUser(null);
+    setCart([]);
     setOrders([]);
     setSavedAddress(null);
+    setPendingPurchase(null);
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
     toast.info("Signed out successfully");
   };
 
@@ -280,7 +310,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const discount = mrpTotal > subtotal ? mrpTotal - subtotal : 0;
   const totalSavings = discount + couponDiscount;
 
-  const addToCart = (
+  const executeAddToCart = (
     product: Product,
     variantWeight: string,
     grind: GrindType,
@@ -336,6 +366,32 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const addToCart = (
+    product: Product,
+    variantWeight: string,
+    grind: GrindType,
+    quantity: number = 1,
+    openDrawer: boolean = true,
+    purchasePlan: "one-time" | "monthly" = "one-time"
+  ) => {
+    if (!user) {
+      setPendingPurchase({
+        mode: "cart",
+        product,
+        variantWeight,
+        grind,
+        quantity,
+        openDrawer,
+        purchasePlan,
+      });
+      toast.info("Please sign in to add items to your cart");
+      setIsAuthModalOpen(true);
+      return;
+    }
+
+    executeAddToCart(product, variantWeight, grind, quantity, openDrawer, purchasePlan);
+  };
+
   const buyNow = (
     product: Product,
     variantWeight: string,
@@ -343,7 +399,22 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     quantity: number = 1,
     purchasePlan: "one-time" | "monthly" = "one-time"
   ) => {
-    addToCart(product, variantWeight, grind, quantity, false, purchasePlan);
+    if (!user) {
+      setPendingPurchase({
+        mode: "buyNow",
+        product,
+        variantWeight,
+        grind,
+        quantity,
+        openDrawer: false,
+        purchasePlan,
+      });
+      toast.info("Please sign in to buy this product");
+      setIsAuthModalOpen(true);
+      return;
+    }
+
+    executeAddToCart(product, variantWeight, grind, quantity, false, purchasePlan);
     setIsCartOpen(false);
     setIsCheckoutOpen(true);
   };
@@ -455,7 +526,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       })),
       shippingAddress: address,
       paymentMethod,
-      paymentStatus: (paymentMethod === "razorpay" || paymentMethod === "razorpay_link") ? "paid" : "pending",
+      paymentStatus: paymentMethod === "razorpay" ? "paid" : "pending",
       razorpayPaymentId: paymentId ?? undefined,
       subtotal,
       discount: totalSavings,

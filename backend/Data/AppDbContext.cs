@@ -195,7 +195,7 @@ namespace BymoorCoffee.Api.Data
                 db.SaveChanges();
             }
 
-            if (db.Products.Any()) return;
+            if (db.Products.Count() >= 9) return;
 
             var defaultGrinds = new List<string>
             {
@@ -280,8 +280,160 @@ namespace BymoorCoffee.Api.Data
                 }
             };
 
-            db.Products.AddRange(p1, p2, p3);
-            db.SaveChanges();
+            var p4 = new Product
+            {
+                Name = "Bymoor Classic Traditional 70:30",
+                Slug = "bymoor-classic-traditional-70-30",
+                Subtitle = "70% Coffee + 30% Chicory · Strong Morning Kick",
+                Description = "Crafted for lovers of the robust, thick Hotel-Style South Indian filter kaapi.",
+                Category = "signature",
+                RoastLevel = "Dark Roast",
+                Elevation = "3,800 ft",
+                Origin = "Chikmagalur Foothills",
+                BlendRatio = "70% Coffee, 30% Chicory",
+                Notes = new List<string> { "Bold Roast", "Caramelized Sugar", "Molasses" },
+                AvailableGrinds = defaultGrinds,
+                ImageUrl = "/assets/story-harvest.jpg",
+                Badge = "Strong & Bold",
+                Rating = 4.8m,
+                ReviewsCount = 134,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "250 g", Price = 180, Mrp = 280, Sku = "BYM-7030-250G" },
+                    new() { Weight = "500 g", Price = 330, Mrp = 520, Sku = "BYM-7030-500G" },
+                    new() { Weight = "1 kg", Price = 620, Mrp = 990, Sku = "BYM-7030-1KG" }
+                }
+            };
+
+            var p5 = new Product
+            {
+                Name = "Bymoor Togetherness Family Mega Pack",
+                Slug = "bymoor-togetherness-family-pack",
+                Subtitle = "1 KG (2 × 500g Fresh-Sealed Zip Pouches)",
+                Description = "Our best value offering designed for daily coffee loving households.",
+                Category = "signature",
+                RoastLevel = "Medium-Dark Roast",
+                Elevation = "4,000 ft",
+                Origin = "Chikmagalur Valley",
+                BlendRatio = "80% Arabica, 20% Chicory",
+                Notes = new List<string> { "Dark Chocolate", "Smooth Cream", "Roasted Nut" },
+                AvailableGrinds = defaultGrinds,
+                ImageUrl = "/assets/product-hero.jpg",
+                Badge = "Best Value Pack",
+                Rating = 5.0m,
+                ReviewsCount = 312,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "1 kg (2 × 500g)", Price = 720, Mrp = 1190, Sku = "BYM-FAM-1KG" },
+                    new() { Weight = "2 kg (4 × 500g)", Price = 1390, Mrp = 2350, Sku = "BYM-FAM-2KG" }
+                }
+            };
+
+            var p6 = new Product
+            {
+                Name = "Chikmagalur Heritage Brass Filter & Dabarah Set + 500g Coffee",
+                Slug = "heritage-brass-filter-set-combo",
+                Subtitle = "Authentic Pure Brass Brewing Set + Royal Reserve 500g",
+                Description = "Heavy-gauge pure polished brass traditional South Indian drip filter, brass dabarah & tumbler + 500g Royal Reserve.",
+                Category = "combos",
+                RoastLevel = "Medium-Dark Roast",
+                Elevation = "4,100 ft",
+                Origin = "Chikmagalur Heritage Craft",
+                BlendRatio = "Brass Kit + 80:20 Blend",
+                Notes = new List<string> { "Traditional Heritage", "Long-Lasting Heavy Brass", "Festive Gifting" },
+                AvailableGrinds = new List<string> { "South Indian Filter (Medium-Fine)", "Whole Beans" },
+                ImageUrl = "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+                Badge = "Heritage Gift Box",
+                Rating = 4.9m,
+                ReviewsCount = 78,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "Kit + 500g Coffee", Price = 1290, Mrp = 1899, Sku = "BYM-BRASS-500G" },
+                    new() { Weight = "Kit + 1kg Coffee", Price = 1590, Mrp = 2399, Sku = "BYM-BRASS-1KG" }
+                }
+            };
+
+            var p7 = new Product
+            {
+                Name = "Bymoor Degree Heritage 60:40 Filter Blend",
+                Slug = "bymoor-degree-heritage-60-40",
+                Subtitle = "60% Coffee + 40% Chicory · Velvety Smooth Temple-Town Style",
+                Description = "Balanced 60:40 roast-and-ground blend crafted for thick, syrupy decoction.",
+                Category = "signature",
+                RoastLevel = "Medium-Dark Roast",
+                Elevation = "3,700 ft",
+                Origin = "Chikmagalur & Hassan Estates",
+                BlendRatio = "60% Coffee, 40% Roasted Chicory",
+                Notes = new List<string> { "Sweet Caramel", "Creamy Malt", "Warm Spice" },
+                AvailableGrinds = defaultGrinds,
+                ImageUrl = "/assets/story-harvest.jpg",
+                Badge = "Degree Classic",
+                Rating = 4.8m,
+                ReviewsCount = 164,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "250 g", Price = 165, Mrp = 250, Sku = "BYM-6040-250G" },
+                    new() { Weight = "500 g", Price = 299, Mrp = 470, Sku = "BYM-6040-500G" },
+                    new() { Weight = "1 kg", Price = 560, Mrp = 890, Sku = "BYM-6040-1KG" }
+                }
+            };
+
+            var p8 = new Product
+            {
+                Name = "Bymoor Estate Freeze-Dried Instant Coffee",
+                Slug = "bymoor-estate-instant-coffee",
+                Subtitle = "100% Pure Chikmagalur Arabica Crystals · Ready in 10 Seconds",
+                Description = "Micro-ground freeze-dried crystals crafted from shade-grown Chikmagalur Arabica.",
+                Category = "instant",
+                RoastLevel = "Medium Roast",
+                Elevation = "4,100 ft",
+                Origin = "Chikmagalur Estate Reserve",
+                BlendRatio = "100% Pure Freeze-Dried Arabica",
+                Notes = new List<string> { "Velvet Cocoa", "Roasted Hazelnut", "Clean Finish" },
+                AvailableGrinds = new List<string> { "Whole Beans" },
+                ImageUrl = "/assets/bymoor-product.jpg",
+                Badge = "Instant Gold",
+                Rating = 4.8m,
+                ReviewsCount = 118,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "100 g Glass Jar", Price = 285, Mrp = 420, Sku = "BYM-INST-100G" },
+                    new() { Weight = "200 g Refill Pouch", Price = 495, Mrp = 750, Sku = "BYM-INST-200G" }
+                }
+            };
+
+            var p9 = new Product
+            {
+                Name = "Bymoor Misty Hills Cold Brew Steep Bags",
+                Slug = "bymoor-misty-hills-cold-brew",
+                Subtitle = "12 Nitro-Sealed Steep Pouches · Zero Bitterness",
+                Description = "Coarse-ground 100% Chikmagalur Arabica packed in biodegradable steep bags.",
+                Category = "cold-brew",
+                RoastLevel = "Light-Medium Roast",
+                Elevation = "4,300 ft",
+                Origin = "Mullayanagiri Shade Lots",
+                BlendRatio = "100% Single Origin Arabica",
+                Notes = new List<string> { "Dark Berry", "Milk Chocolate", "Citrus Zest" },
+                AvailableGrinds = new List<string> { "French Press / Cold Brew (Coarse)" },
+                ImageUrl = "/assets/gallery-roasting.jpg",
+                Badge = "Summer Favorite",
+                Rating = 4.9m,
+                ReviewsCount = 89,
+                Variants = new List<ProductVariant>
+                {
+                    new() { Weight = "Box of 12 Bags", Price = 340, Mrp = 499, Sku = "BYM-CB-12" },
+                    new() { Weight = "Box of 24 Bags", Price = 640, Mrp = 950, Sku = "BYM-CB-24" }
+                }
+            };
+
+            var allCatalog = new[] { p1, p2, p3, p4, p5, p6, p7, p8, p9 };
+            var existingSlugs = db.Products.Select(p => p.Slug).ToHashSet();
+            var missing = allCatalog.Where(p => !existingSlugs.Contains(p.Slug)).ToList();
+            if (missing.Count > 0)
+            {
+                db.Products.AddRange(missing);
+                db.SaveChanges();
+            }
         }
     }
 }

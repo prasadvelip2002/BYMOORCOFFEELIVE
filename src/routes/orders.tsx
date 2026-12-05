@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
 import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
+import { getCourierTrackingUrl } from "@/lib/tracking";
 import {
   fetchOrderByNumberFromApi,
   fetchOrdersByEmailFromApi,
@@ -18,6 +19,7 @@ import {
   MessageCircle,
   Search,
   RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 import { waLink } from "@/components/bymoor/WhatsAppFloat";
 
@@ -36,11 +38,19 @@ const ORDER_STEPS = [
 ];
 
 function OrdersPage() {
-  const { orders, setActiveOrder, addToCart } = useShop();
+  const { orders, user, setActiveOrder, addToCart } = useShop();
   const [lookupQuery, setLookupQuery] = useState("");
   const [lookupLoading, setLookupLoading] = useState(false);
   const [remoteOrders, setRemoteOrders] = useState<BackendOrderSummary[]>([]);
   const [searchedOnce, setSearchedOnce] = useState(false);
+
+  useEffect(() => {
+    if (user?.email) {
+      void fetchOrdersByEmailFromApi(user.email).then((list) => {
+        if (list.length > 0) setRemoteOrders(list);
+      });
+    }
+  }, [user?.email]);
 
   const handleLookup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,14 +127,18 @@ function OrdersPage() {
 
       <section className="py-14">
         <div className="mx-auto max-w-5xl px-5 lg:px-10 space-y-10">
-          {/* Remote PostgreSQL Lookup Results */}
-          {searchedOnce && (
+          {/* Remote PostgreSQL Lookup / Synced Account Results */}
+          {(searchedOnce || remoteOrders.length > 0) && (
             <div className="rounded-3xl border border-accent/30 bg-card p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold">
-                  Server Tracking Results ({remoteOrders.length})
+                  {searchedOnce
+                    ? `Server Tracking Results (${remoteOrders.length})`
+                    : `Synced Account Orders (${remoteOrders.length})`}
                 </h2>
-                <span className="text-xs text-muted-foreground">Query: {lookupQuery}</span>
+                <span className="text-xs text-muted-foreground">
+                  {searchedOnce ? `Query: ${lookupQuery}` : user?.email}
+                </span>
               </div>
               {remoteOrders.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
@@ -132,33 +146,48 @@ function OrdersPage() {
                 </p>
               ) : (
                 <div className="space-y-4">
-                  {remoteOrders.map((ord) => (
-                    <div
-                      key={ord.id}
-                      className="rounded-2xl border border-border bg-background p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    >
-                      <div>
-                        <p className="font-mono font-bold text-foreground">
-                          {ord.orderNumber}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {ord.customerName} · {ord.items.map((i) => `${i.name} (${i.weight}) ×${i.quantity}`).join(", ")}
-                        </p>
-                        <p className="text-xs text-accent mt-1 font-semibold">
-                          Est. Delivery: {ord.estimatedDeliveryDate}
-                          {ord.trackingNumber ? ` · AWB: ${ord.trackingNumber}` : ""}
-                        </p>
+                  {remoteOrders.map((ord) => {
+                    const liveTrackUrl = getCourierTrackingUrl(ord.courierPartner, ord.trackingNumber);
+                    return (
+                      <div
+                        key={ord.id}
+                        className="rounded-2xl border border-border bg-background p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      >
+                        <div>
+                          <p className="font-mono font-bold text-foreground">
+                            {ord.orderNumber}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {ord.customerName} · {ord.items.map((i) => `${i.name} (${i.weight}) ×${i.quantity}`).join(", ")}
+                          </p>
+                          <p className="text-xs text-accent mt-1 font-semibold">
+                            Est. Delivery: {ord.estimatedDeliveryDate}
+                            {ord.courierPartner ? ` · ${ord.courierPartner}` : ""}
+                            {ord.trackingNumber ? ` · AWB: ${ord.trackingNumber}` : ""}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {liveTrackUrl && (
+                            <a
+                              href={liveTrackUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-3.5 py-1.5 text-xs font-bold text-cream hover:bg-primary transition-colors"
+                            >
+                              Track Live ({ord.courierPartner || "Courier"})
+                              <ExternalLink className="size-3.5 text-accent" />
+                            </a>
+                          )}
+                          <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-500">
+                            {ord.orderStatus}
+                          </span>
+                          <span className="font-mono font-bold text-secondary">
+                            ₹{ord.total}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-500">
-                          {ord.orderStatus}
-                        </span>
-                        <span className="font-mono font-bold text-secondary">
-                          ₹{ord.total}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>

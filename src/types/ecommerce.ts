@@ -151,6 +151,8 @@ export interface Order {
   couponCode?: string | undefined;
   total: number;
   status: "Order Confirmed" | "Roasting & Packing" | "Dispatched from Chikmagalur" | "Out for Delivery" | "Delivered";
+  trackingNumber?: string | undefined;
+  courierPartner?: string | undefined;
   estimatedDeliveryDate: string;
 }
 

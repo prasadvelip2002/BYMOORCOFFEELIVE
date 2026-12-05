@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -72,6 +74,55 @@ namespace BymoorCoffee.Api.Controllers
                 message = "Payment verified successfully.",
                 paymentId = req.RazorpayPaymentId
             });
+        }
+
+        // POST: /api/payments/webhook (Razorpay Server-to-Server Webhook)
+        [HttpPost("webhook")]
+        public async Task<IActionResult> RazorpayWebhook()
+        {
+            using var reader = new StreamReader(Request.Body);
+            var rawPayload = await reader.ReadToEndAsync();
+            var signature = Request.Headers["X-Razorpay-Signature"].ToString();
+
+            if (!_razorpay.VerifyWebhookSignature(rawPayload, signature))
+            {
+                return Unauthorized(new { message = "Invalid webhook signature." });
+            }
+
+            try
+            {
+                using var doc = JsonDocument.Parse(rawPayload);
+                var root = doc.RootElement;
+                var evt = root.TryGetProperty("event", out var evtEl) ? evtEl.GetString() : null;
+                if (evt == "payment.captured" || evt == "order.paid")
+                {
+                    if (root.TryGetProperty("payload", out var payloadEl) &&
+                        payloadEl.TryGetProperty("payment", out var paymentWrap) &&
+                        paymentWrap.TryGetProperty("entity", out var entityEl))
+                    {
+                        var rzpOrderId = entityEl.TryGetProperty("order_id", out var oidEl) ? oidEl.GetString() : null;
+                        var rzpPaymentId = entityEl.TryGetProperty("id", out var pidEl) ? pidEl.GetString() : null;
+
+                        if (!string.IsNullOrWhiteSpace(rzpOrderId))
+                        {
+                            var order = await _db.Orders.FirstOrDefaultAsync(o => o.RazorpayOrderId == rzpOrderId);
+                            if (order != null && order.PaymentStatus != "Paid")
+                            {
+                                order.PaymentStatus = "Paid";
+                                if (!string.IsNullOrWhiteSpace(rzpPaymentId))
+                                    order.RazorpayPaymentId = rzpPaymentId;
+                                await _db.SaveChangesAsync();
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                return BadRequest(new { message = "Malformed webhook payload." });
+            }
+
+            return Ok(new { received = true });
         }
     }
 }
