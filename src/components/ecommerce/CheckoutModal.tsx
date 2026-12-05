@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useShop } from "@/context/ShopContext";
 import type { DeliveryAddress } from "@/types/ecommerce";
-import { processRazorpayPayment, RAZORPAY_ME_URL, RAZORPAY_ME_HANDLE } from "@/lib/razorpay";
+import { processRazorpayPayment, RAZORPAY_ME_URL } from "@/lib/razorpay";
+import {
+  createRazorpayOrderOnApi,
+  verifyRazorpayPaymentOnApi,
+} from "@/lib/api";
 import {
   X,
   MapPin,
@@ -61,6 +65,7 @@ export function CheckoutModal() {
     total,
     totalSavings,
     appliedCoupon,
+    user,
     createOrder,
   } = useShop();
 
@@ -85,10 +90,21 @@ export function CheckoutModal() {
   useEffect(() => {
     if (savedAddress) {
       setFormData(savedAddress);
+    } else if (user) {
+      setFormData((prev) => ({
+        ...prev,
+        fullName: prev.fullName || user.name || "",
+        email: prev.email || user.email || "",
+        phone: prev.phone || user.phone || "",
+      }));
     }
-  }, [savedAddress]);
+  }, [savedAddress, user]);
 
   if (!isCheckoutOpen) return null;
+
+  if (!user) {
+    return null;
+  }
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -136,20 +152,35 @@ export function CheckoutModal() {
 
     if (paymentMethod === "razorpay") {
       const tempOrderNumber = `BYM-${Date.now().toString().slice(-6)}`;
+      const rzpOrder = await createRazorpayOrderOnApi(total, tempOrderNumber);
+
       await processRazorpayPayment({
         orderNumber: tempOrderNumber,
         amount: total,
         customerName: formData.fullName,
         customerEmail: formData.email || "customer@bymoorcoffee.com",
         customerPhone: formData.phone,
-        onSuccess: (response) => {
+        razorpayOrderId: rzpOrder?.orderId,
+        keyId: rzpOrder?.keyId,
+        onSuccess: async (response) => {
+          if (
+            response.razorpay_order_id &&
+            response.razorpay_signature
+          ) {
+            await verifyRazorpayPaymentOnApi(
+              response.razorpay_order_id,
+              response.razorpay_payment_id,
+              response.razorpay_signature,
+              tempOrderNumber
+            );
+          }
           setIsProcessing(false);
           const placedOrder = createOrder(
             formData,
             "razorpay",
             response.razorpay_payment_id
           );
-          toast.success("Payment Received & Order Confirmed! 🎉", {
+          toast.success("Payment Received & Order Confirmed!", {
             description: `Order #${placedOrder.orderNumber}`,
           });
         },
@@ -198,10 +229,10 @@ export function CheckoutModal() {
         }}
       />
 
-      <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
-        <div className="relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
+      <div className="flex min-h-full items-center justify-center p-3 sm:p-6">
+        <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col transform overflow-hidden rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border bg-background px-6 py-4">
+          <div className="shrink-0 flex items-center justify-between border-b border-border bg-background px-5 sm:px-6 py-4">
             <div className="flex items-center gap-3">
               <span className="flex size-9 items-center justify-center rounded-full bg-accent/20 text-accent">
                 <Lock className="size-4" />
@@ -223,7 +254,7 @@ export function CheckoutModal() {
           </div>
 
           {/* Flipkart-like Step Progress */}
-          <div className="grid grid-cols-3 border-b border-border bg-espresso/5 text-xs font-semibold">
+          <div className="shrink-0 grid grid-cols-3 border-b border-border bg-espresso/5 text-xs font-semibold">
             <button
               onClick={() => !isProcessing && setStep(1)}
               className={`flex items-center justify-center gap-2 py-3 px-2 border-b-2 transition-all ${
@@ -274,6 +305,8 @@ export function CheckoutModal() {
               <span>Payment</span>
             </button>
           </div>
+
+          <div className="overflow-y-auto flex-1">
 
           {/* Step 1: Delivery Address */}
           {step === 1 && (
@@ -652,18 +685,15 @@ export function CheckoutModal() {
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-foreground flex items-center gap-1.5">
                         <Smartphone className="size-4 text-accent" />
-                        Direct UPI via Razorpay.me ({RAZORPAY_ME_HANDLE})
+                        Bymoor Verified UPI Payment Link
                       </span>
                       <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
                         KYC Verified
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Direct payment via Google Pay, PhonePe, Paytm or BHIM UPI to your verified merchant account.
+                      Pay directly via Google Pay, PhonePe, Paytm or BHIM UPI on our verified Razorpay merchant page.
                     </p>
-                    <div className="mt-2 flex items-center gap-2 text-[0.7rem] text-accent font-medium">
-                      <ExternalLink className="size-3.5" /> Opens verified link: {RAZORPAY_ME_URL}
-                    </div>
                   </div>
                 </label>
 
@@ -734,7 +764,7 @@ export function CheckoutModal() {
                     </>
                   ) : paymentMethod === "razorpay_link" ? (
                     <>
-                      <span>Pay ₹{total} via @prasadprabhakarvelip</span>
+                      <span>Pay ₹{total} via Bymoor UPI Link</span>
                       <ExternalLink className="size-4" />
                     </>
                   ) : (
@@ -747,6 +777,7 @@ export function CheckoutModal() {
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

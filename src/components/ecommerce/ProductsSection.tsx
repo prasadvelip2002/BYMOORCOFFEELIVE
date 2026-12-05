@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
+import { fetchProductsFromApi } from "@/lib/api";
 import type { Product, GrindType } from "@/types/ecommerce";
 import { Reveal } from "@/components/bymoor/Reveal";
 import {
@@ -48,6 +49,7 @@ export function ProductsSection({
     setQuickViewProduct,
   } = useShop();
 
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>(initialCategory);
   const [packFormat, setPackFormat] = useState<PackFormatFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -56,6 +58,10 @@ export function ProductsSection({
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   // Selected grind map per product id
   const [selectedGrinds, setSelectedGrinds] = useState<Record<string, GrindType>>({});
+
+  useEffect(() => {
+    void fetchProductsFromApi().then(setProducts);
+  }, []);
 
   useEffect(() => {
     setActiveCategory(initialCategory);
@@ -70,7 +76,7 @@ export function ProductsSection({
     return !weights.includes("jar") && !weights.includes("bag") && !weights.includes("kit");
   };
 
-  const filteredProducts = PRODUCTS.filter((product) => {
+  const filteredProducts = products.filter((product) => {
     const matchesCategory =
       activeCategory === "all" || product.category === activeCategory;
     const matchesSearch =

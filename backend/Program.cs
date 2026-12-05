@@ -13,14 +13,37 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 // Configure CORS for Frontend
+var allowedOriginsRaw = builder.Configuration["Cors:AllowedOrigins"] ?? builder.Configuration["CORS_ORIGIN"];
+var allowedOrigins = string.IsNullOrWhiteSpace(allowedOriginsRaw)
+    ? Array.Empty<string>()
+    : allowedOriginsRaw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.SetIsOriginAllowed(origin => true) // allow localhost & vercel deployments
-              .AllowAnyMethod()
-              .AllowAnyHeader()
-              .AllowCredentials();
+        if (allowedOrigins.Length > 0)
+        {
+            policy.WithOrigins(allowedOrigins)
+                  .AllowAnyMethod()
+                  .AllowAnyHeader()
+                  .AllowCredentials();
+        }
+        else
+        {
+            policy.SetIsOriginAllowed(origin =>
+                  {
+                      if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)) return false;
+                      return uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                             uri.Host.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+                             uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase) ||
+                             uri.Host.EndsWith(".onrender.com", StringComparison.OrdinalIgnoreCase) ||
+                             uri.Host.EndsWith(".lovable.app", StringComparison.OrdinalIgnoreCase);
+                  })
+                  .AllowAnyMethod()
+                  .AllowAnyHeader()
+                  .AllowCredentials();
+        }
     });
 });
 
@@ -55,7 +78,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 });
 
 // Register Services
+builder.Services.AddHttpClient();
 builder.Services.AddScoped<IRazorpayService, RazorpayService>();
+builder.Services.AddScoped<IShippingService, ShippingService>();
+builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
+builder.Services.AddSingleton<IAdminAuthService, AdminAuthService>();
+builder.Services.AddSingleton<IPasswordResetStore, PasswordResetStore>();
+builder.Services.AddSingleton<INotificationService, NotificationService>();
 
 builder.Services.AddOpenApi();
 

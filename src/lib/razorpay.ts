@@ -62,6 +62,8 @@ export interface ProcessPaymentParams {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  razorpayOrderId?: string | undefined;
+  keyId?: string | undefined;
   onSuccess: (response: RazorpaySuccessResponse) => void;
   onDismiss?: () => void;
   onError?: (err: unknown) => void;
@@ -73,6 +75,8 @@ export const processRazorpayPayment = async ({
   customerName,
   customerEmail,
   customerPhone,
+  razorpayOrderId,
+  keyId,
   onSuccess,
   onDismiss,
   onError,
@@ -80,6 +84,7 @@ export const processRazorpayPayment = async ({
   try {
     const loaded = await loadRazorpayScript();
     const envKey =
+      keyId ||
       (import.meta.env["VITE_RAZORPAY_KEY_ID"] as string) ||
       "rzp_live_Tng3rrjcSfesuW";
 
@@ -92,6 +97,7 @@ export const processRazorpayPayment = async ({
         name: "Bymoor Coffee Chikmagalur",
         description: `Order #${orderNumber} — Fresh Roasted Single Estate Coffee`,
         image: "/favicon.svg",
+        ...(razorpayOrderId ? { order_id: razorpayOrderId } : {}),
         handler: (response: RazorpaySuccessResponse) => {
           onSuccess(response);
         },
@@ -104,7 +110,7 @@ export const processRazorpayPayment = async ({
           orderNumber,
         },
         theme: {
-          color: "#2C1810", // Luxury espresso tone
+          color: "#6B422C",
         },
         modal: {
           ondismiss: () => {

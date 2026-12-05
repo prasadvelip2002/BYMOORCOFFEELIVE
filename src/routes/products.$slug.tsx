@@ -5,9 +5,10 @@ import { PRODUCTS } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
 import {
   fetchProductReviewsFromApi,
+  fetchProductsFromApi,
   submitProductReviewToApi,
 } from "@/lib/api";
-import type { GrindType, ProductReviewItem } from "@/types/ecommerce";
+import type { GrindType, Product, ProductReviewItem } from "@/types/ecommerce";
 import { toast } from "sonner";
 import {
   ArrowLeft,
@@ -68,8 +69,13 @@ function ScoreMeter({ label, score }: { label: string; score: number }) {
 
 function ProductDetailPage() {
   const { slug } = Route.useParams();
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
+  const product = catalog.find((p) => p.slug === slug);
   const { addToCart, buyNow, toggleWishlist, isInWishlist } = useShop();
+
+  useEffect(() => {
+    void fetchProductsFromApi().then(setCatalog);
+  }, []);
 
   const [selectedWeight, setSelectedWeight] = useState(
     product?.variants[0]?.weight ?? "500 g"
@@ -124,7 +130,7 @@ function ProductDetailPage() {
     ((currentVariant.mrp - effectivePrice) / currentVariant.mrp) * 100
   );
   const inWishlist = isInWishlist(product.id);
-  const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const related = catalog.filter((p) => p.id !== product.id).slice(0, 3);
 
   const totalReviewCount = Math.max(product.reviewsCount, reviews.length);
   const avgRating =

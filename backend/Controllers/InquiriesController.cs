@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BymoorCoffee.Api.Data;
 using BymoorCoffee.Api.Models;
+using BymoorCoffee.Api.Services;
 
 namespace BymoorCoffee.Api.Controllers
 {
@@ -20,6 +21,7 @@ namespace BymoorCoffee.Api.Controllers
         }
 
         // GET: /api/inquiries?type=franchise
+        [AdminAuthorize]
         [HttpGet]
         public async Task<IActionResult> GetInquiries([FromQuery] string? type)
         {
@@ -63,6 +65,7 @@ namespace BymoorCoffee.Api.Controllers
         }
 
         // PATCH: /api/inquiries/{id}/status
+        [AdminAuthorize]
         [HttpPatch("{id:guid}/status")]
         public async Task<IActionResult> UpdateInquiryStatus(Guid id, [FromBody] UpdateInquiryStatusDto req)
         {
