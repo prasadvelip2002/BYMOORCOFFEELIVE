@@ -1,8 +1,8 @@
 import type { Product, Coupon, GrindType } from "@/types/ecommerce";
-import productHero from "@/assets/product-hero.jpg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
 import storyHarvest from "@/assets/story-harvest.jpg";
-import bymoorProduct from "@/assets/bymoor-product.jpg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
 
 export const DEFAULT_GRINDS: GrindType[] = [
   "South Indian Filter (Medium-Fine)",
@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 740, mrp: 1180 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: productHero,
+    image: packHills,
     badge: "Festive 35% OFF",
     rating: 4.9,
     reviewsCount: 248,
@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 890, mrp: 1420 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: bymoorProduct,
+    image: packCloseup,
     badge: "Pure Estate Harvest",
     rating: 4.9,
     reviewsCount: 182,
@@ -144,7 +144,7 @@ export const PRODUCTS: Product[] = [
       { weight: "2 kg (4 × 500g)", price: 1390, mrp: 2350 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: productHero,
+    image: packCloseup,
     badge: "Best Value Pack",
     rating: 5.0,
     reviewsCount: 312,
@@ -229,7 +229,7 @@ export const PRODUCTS: Product[] = [
       { weight: "200 g Refill Pouch", price: 495, mrp: 750 },
     ],
     availableGrinds: ["Whole Beans"],
-    image: bymoorProduct,
+    image: packHills,
     badge: "Instant Gold",
     rating: 4.8,
     reviewsCount: 118,

@@ -4,7 +4,11 @@ import { PageShell } from "@/components/bymoor/PageShell";
 import heroPlantation from "@/assets/hero-plantation.jpg";
 import storyHarvest from "@/assets/story-harvest.jpg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import bymoorProduct from "@/assets/bymoor-product.jpg";
+import logoDark from "@/assets/customer/logo-dark.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
 import {
   ArrowRight,
   Award,
@@ -87,12 +91,11 @@ const LEADERSHIP_AND_TEAM = [
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
   },
   {
-    name: "Estate Grower Collective",
-    role: "45+ Partner Shade Farms",
-    location: "Bababudangiri Ranges",
-    bio: "Generational farming families hand-picking only ripe red cherries during winter harvests for ethical, traceable quality.",
-    image:
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
+    name: "Team Bymoor Pop-Up Crew",
+    role: "Brew Baristas & Tasting Specialists",
+    location: "Bengaluru & Chikkamagaluru Events",
+    bio: "Connecting souls and creating memories at live weekend tasting bars with traditional brass davara-tumbler filter kaapi.",
+    image: teamBymoor,
   },
 ];
 
@@ -200,19 +203,19 @@ function AboutPage() {
                     controls
                     autoPlay
                     playsInline
-                    poster={galleryRoasting}
+                    poster={packHills}
                     className="size-full object-cover"
                   >
                     <source
-                      src="https://videos.pexels.com/video-files/2849982/2849982-hd_1280_720_24fps.mp4"
+                      src="/videos/bymoor-live.mp4"
                       type="video/mp4"
                     />
                   </video>
                 ) : (
                   <>
                     <img
-                      src={galleryRoasting}
-                      alt="Inside Bymoor Coffee Roastery in Chikkamagaluru"
+                      src={packHills}
+                      alt="Bymoor Coffee Premium Chikkamagaluru Filter Coffee & Pop-Up Film"
                       className="size-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-6 text-center text-white">
@@ -225,10 +228,10 @@ function AboutPage() {
                         <Play className="size-7 sm:size-8 fill-white ml-1" />
                       </button>
                       <p className="mt-4 font-display text-lg sm:text-xl font-bold">
-                        Watch Our Harvest &amp; Roasting Film
+                        Watch Bymoor Live Showcase
                       </p>
                       <p className="text-xs text-white/80 mt-1">
-                        Inside Chikkamagaluru Estates &amp; Roastery (1:30)
+                        Chikkamagaluru Filter Coffee &amp; Live Pop-Up Moments
                       </p>
                     </div>
                   </>
@@ -366,7 +369,7 @@ function AboutPage() {
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            {[heroPlantation, storyHarvest, galleryRoasting, bymoorProduct].map(
+            {[packHills, popupStall, teamBymoor, packCloseup, heroPlantation, storyHarvest, galleryRoasting, logoDark].map(
               (img, idx) => (
                 <div
                   key={idx}

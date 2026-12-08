@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
+import logoDark from "@/assets/customer/logo-dark.jpeg";
 
 const navItems = [
   { label: "Home", route: "/" as const },
@@ -107,9 +108,11 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-10">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <span className="flex size-10 items-center justify-center rounded-full bg-[#174F40] text-white transition-transform group-hover:scale-105">
-              <Coffee className="size-5" />
-            </span>
+            <img
+              src={logoDark}
+              alt="Bymoor Coffee Logo"
+              className="size-10 rounded-full object-cover ring-2 ring-[#F5B301]/60 shadow-sm transition-transform group-hover:scale-105"
+            />
             <span className="leading-tight">
               <span className="block font-display text-xl tracking-wide text-foreground font-bold">
                 Bymoor <span className="text-[#174F40] font-semibold">Coffee</span>

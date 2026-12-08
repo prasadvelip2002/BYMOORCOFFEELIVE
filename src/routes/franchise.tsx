@@ -3,6 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
 import { FRANCHISE_MODELS, FALLBACK_OUTLETS } from "@/data/brandContent";
 import { fetchOutletsFromApi, submitInquiryToApi } from "@/lib/api";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
 import type { StoreOutletItem } from "@/types/ecommerce";
 import { toast } from "sonner";
 import {
@@ -134,6 +136,43 @@ function FranchisePage() {
                 </a>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Live Pop-Up & Kiosk Visual Showcase */}
+      <section className="pb-16">
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+          <div className="grid gap-6 md:grid-cols-2 items-center rounded-3xl border border-border bg-card overflow-hidden shadow-lg">
+            <div className="grid grid-cols-2 gap-1 bg-border h-full min-h-[280px]">
+              <img
+                src={popupStall}
+                alt="Bymoor Coffee Live Tasting Canopy & Pop-Up Counter"
+                loading="lazy"
+                className="size-full object-cover"
+              />
+              <img
+                src={teamBymoor}
+                alt="Team Bymoor Coffee Branded Apparel & Event Crew"
+                loading="lazy"
+                className="size-full object-cover object-top"
+              />
+            </div>
+            <div className="p-8 space-y-4">
+              <span className="eyebrow text-accent">Real Kiosk &amp; Event Presence</span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
+                Connecting Souls, Creating Memories — Live Pop-Up Blueprint
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                From weekend carnival filter-kaapi stalls to permanent mall and high-street kiosks, partners receive official Bymoor branding, barista uniform kits, brass brewing hardware, and fresh estate-roasted coffee supply.
+              </p>
+              <a
+                href="#franchise-form"
+                className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-2.5 text-xs font-bold text-cream hover:bg-primary transition-colors"
+              >
+                Request Franchise Deck →
+              </a>
+            </div>
           </div>
         </div>
       </section>

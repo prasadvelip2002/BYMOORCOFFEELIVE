@@ -39,3 +39,6 @@ appsettings.Development.json
 # .NET Build Artifacts
 **/bin/
 **/obj/
+
+# Raw uncompressed source videos (>100MB GitHub limit; compressed web video lives in public/videos/)
+Videos/

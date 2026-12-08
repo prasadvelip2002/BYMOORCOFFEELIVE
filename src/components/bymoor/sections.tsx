@@ -21,7 +21,11 @@ import { toast } from "sonner";
 import storyHarvest from "@/assets/story-harvest.jpg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
 import heroPlantation from "@/assets/hero-plantation.jpg";
-import productHero from "@/assets/product-hero.jpg";
+import logoDark from "@/assets/customer/logo-dark.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
 import { Reveal } from "./Reveal";
 import { waLink } from "./WhatsAppFloat";
 
@@ -97,12 +101,12 @@ export function About() {
               className="rounded-[2rem] object-cover shadow-luxe"
             />
             <img
-              src={heroPlantation}
-              alt="Misty Chikkamagalur hills and coffee plantations"
+              src={teamBymoor}
+              alt="Team Bymoor Coffee in official black and gold estate apparel"
               loading="lazy"
-              width={1920}
-              height={1280}
-              className="absolute -bottom-10 -right-4 hidden w-52 rounded-2xl border-4 border-background object-cover shadow-luxe lg:block"
+              width={1200}
+              height={1000}
+              className="absolute -bottom-10 -right-4 hidden w-56 rounded-2xl border-4 border-background object-cover shadow-luxe lg:block"
             />
           </div>
         </Reveal>
@@ -193,7 +197,7 @@ const products = [
     mrp: 600,
     rating: 4.9,
     reviews: 148,
-    image: productHero,
+    image: packHills,
     badge: "Festive 35% OFF",
     note: "Our flagship pouch. 100% Arabica Bean + 20% Chicory Blend. Strong, smooth & soulful.",
   },
@@ -447,10 +451,10 @@ export function Testimonials() {
 }
 
 const gallery = [
-  { src: heroPlantation, alt: "Chikkamagalur plantation at sunrise", span: "md:row-span-2" },
-  { src: galleryRoasting, alt: "Roasting Bymoor coffee beans", span: "" },
-  { src: storyHarvest, alt: "Ripe coffee cherries on shade trees", span: "" },
-  { src: productHero, alt: "Bymoor Coffee 500g pouch and brass filter coffee tumbler", span: "md:row-span-2" },
+  { src: packHills, alt: "Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee packs in the hills", span: "md:row-span-2" },
+  { src: popupStall, alt: "Bymoor Coffee live pop-up stall and brass filter kaapi tasting bar", span: "" },
+  { src: teamBymoor, alt: "Team Bymoor — Connecting Souls, Creating Memories", span: "" },
+  { src: packCloseup, alt: "Bymoor Coffee 80:20 Arabica-Chicory 500g fresh-lock pouches", span: "md:row-span-2" },
 ];
 
 export function Gallery() {
@@ -458,24 +462,58 @@ export function Gallery() {
     <section id="gallery" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Gallery"
+          eyebrow="Gallery & Live Craft"
           title="From Estate to Tumbler"
-          sub="Experience the origin, the craft, and the timeless ritual of Bymoor Coffee."
+          sub="Real Chikkamagaluru pouches, our community filter coffee stalls, and the people behind Bymoor Coffee."
         />
         <div className="mt-14 grid auto-rows-[16rem] gap-5 md:grid-cols-3">
           {gallery.map((g, i) => (
             <Reveal key={g.alt} delay={i * 90} className={g.span}>
-              <div className="h-full overflow-hidden rounded-2xl">
+              <div className="h-full overflow-hidden rounded-2xl border border-border">
                 <img
                   src={g.src}
                   alt={g.alt}
                   loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 hover:scale-110"
+                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </Reveal>
           ))}
         </div>
+
+        {/* Live Video Showcase */}
+        <Reveal delay={180} className="mt-12">
+          <div className="overflow-hidden rounded-3xl border border-border bg-espresso text-cream shadow-luxe grid lg:grid-cols-5">
+            <div className="lg:col-span-3 aspect-video bg-black">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={popupStall}
+                className="size-full object-cover"
+              >
+                <source src="/videos/bymoor-live.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="lg:col-span-2 p-7 sm:p-9 flex flex-col justify-center space-y-4">
+              <span className="eyebrow text-accent">Bymoor Live Video</span>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                See Bymoor Coffee Brewed &amp; Shared Live
+              </h3>
+              <p className="text-sm text-cream/75 leading-relaxed">
+                Experience the aroma, community pop-up tastings, and authentic South Indian brass davara froth in action.
+              </p>
+              <div>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground hover:brightness-105 transition-all"
+                >
+                  Explore Full Story &amp; Gallery →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -496,7 +534,7 @@ const faqs = [
   },
   {
     q: "What is the shelf life and packaging?",
-    a: "Our coffee is packed in premium multi-layer matte black pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
+    a: "Our coffee is packed in signature estate-green multi-layer pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
   },
   {
     q: "How do I order and how fast is delivery?",
@@ -709,10 +747,19 @@ export function Footer() {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-5 lg:px-10">
         <div className="lg:col-span-2">
-          <p className="font-display text-2xl text-cream">
-            Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
-          </p>
-          <p className="eyebrow mt-2 text-accent">Pure · Premium · Timeless</p>
+          <div className="flex items-center gap-3">
+            <img
+              src={logoDark}
+              alt="Bymoor Coffee Brand Emblem"
+              className="size-12 rounded-2xl object-cover border border-accent/40 shadow-md"
+            />
+            <div>
+              <p className="font-display text-2xl text-cream">
+                Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
+              </p>
+              <p className="eyebrow text-accent text-[0.65rem]">Connecting Souls, Creating Memories</p>
+            </div>
+          </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">
             Strong. Smooth. Soulful. Authentic South Indian filter coffee sourced from the
             misty shade-grown hills of Chikkamagaluru to your cup.

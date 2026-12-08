@@ -4,8 +4,8 @@ import type {
   ProductReviewItem,
   StoreOutletItem,
 } from "@/types/ecommerce";
-import productHero from "@/assets/product-hero.jpg";
-import bymoorProduct from "@/assets/bymoor-product.jpg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
 import galleryRoasting from "@/assets/gallery-roasting.jpg";
 import storyHarvest from "@/assets/story-harvest.jpg";
 import heroPlantation from "@/assets/hero-plantation.jpg";
@@ -16,14 +16,14 @@ export const SHOP_CATEGORIES = [
     title: "Filter Coffee Blends",
     subtitle: "80:20, 70:30 & 60:40 Degree Ratios",
     badge: "Most Popular",
-    image: productHero,
+    image: packHills,
   },
   {
     id: "pure-arabica" as const,
     title: "100% Pure Arabica",
     subtitle: "Zero Chicory Single-Estate Lots",
     badge: "Purist Reserve",
-    image: bymoorProduct,
+    image: packCloseup,
   },
   {
     id: "instant" as const,
@@ -347,7 +347,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 30, 2026",
     author: "Bymoor Roastery Team",
     readTime: "4 min read",
-    image: productHero,
+    image: packHills,
     recommendedSlug: "bymoor-degree-heritage-60-40",
     title: "From Streets to Homes: The Evolution of Filter Coffee Powder & Degree Kaapi",
     excerpt:
@@ -402,7 +402,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 22, 2026",
     author: "Bymoor Cafe Kitchen",
     readTime: "4 min read",
-    image: bymoorProduct,
+    image: packCloseup,
     recommendedSlug: "bymoor-estate-instant-coffee",
     title: "6 Easy Café-Style Coffee Recipes You Can Make at Home in 5 Minutes",
     excerpt:
