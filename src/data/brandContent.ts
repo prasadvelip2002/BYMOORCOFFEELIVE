@@ -4,11 +4,11 @@ import type {
   ProductReviewItem,
   StoreOutletItem,
 } from "@/types/ecommerce";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 import packHills from "@/assets/customer/pack-hills.jpeg";
 import packCloseup from "@/assets/customer/pack-closeup.jpeg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import storyHarvest from "@/assets/story-harvest.jpg";
-import heroPlantation from "@/assets/hero-plantation.jpg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
 
 export const SHOP_CATEGORIES = [
   {
@@ -16,7 +16,7 @@ export const SHOP_CATEGORIES = [
     title: "Filter Coffee Blends",
     subtitle: "80:20, 70:30 & 60:40 Degree Ratios",
     badge: "Most Popular",
-    image: packHills,
+    image: singlePack1,
   },
   {
     id: "pure-arabica" as const,
@@ -30,29 +30,28 @@ export const SHOP_CATEGORIES = [
     title: "Estate Instant Coffee",
     subtitle: "Freeze-Dried Arabica Crystals",
     badge: "10-Sec Brew",
-    image: storyHarvest,
+    image: packHills,
   },
   {
     id: "cold-brew" as const,
     title: "Cold Brew Bags",
     subtitle: "Smooth Zero-Bitterness Steep Packs",
     badge: "Summer Hit",
-    image: galleryRoasting,
+    image: packCloseup,
   },
   {
     id: "specialty" as const,
     title: "Specialty Grade AAA",
     subtitle: "Mysore Nuggets Extra Bold",
     badge: "Screen 19",
-    image: galleryRoasting,
+    image: singlePack1,
   },
   {
     id: "combos" as const,
     title: "Brassware & Gift Kits",
     subtitle: "Pure Brass Drip Filter & Davara Sets",
     badge: "Heritage Gift",
-    image:
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+    image: popupStall,
   },
 ];
 
@@ -329,7 +328,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Dec 02, 2026",
     author: "Bymoor Heritage Desk",
     readTime: "5 min read",
-    image: heroPlantation,
+    image: packHills,
     recommendedSlug: "bymoor-royal-reserve-filter-coffee",
     title: "From Seven Seeds to Every Home: The History of Chikkamagaluru Coffee",
     excerpt:
@@ -347,7 +346,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 30, 2026",
     author: "Bymoor Roastery Team",
     readTime: "4 min read",
-    image: packHills,
+    image: singlePack1,
     recommendedSlug: "bymoor-degree-heritage-60-40",
     title: "From Streets to Homes: The Evolution of Filter Coffee Powder & Degree Kaapi",
     excerpt:
@@ -365,7 +364,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 28, 2026",
     author: "Prasad Velip · Master Taster",
     readTime: "4 min read",
-    image: galleryRoasting,
+    image: packCloseup,
     recommendedSlug: "bymoor-royal-reserve-filter-coffee",
     title: "Chikmagalur Coffee Powder: How to Choose 100%, 80:20, 70:30, or 60:40",
     excerpt:
@@ -383,8 +382,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 26, 2026",
     author: "Bymoor Brew Lab",
     readTime: "3 min read",
-    image:
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+    image: popupStall,
     recommendedSlug: "heritage-brass-filter-set-combo",
     title: "How to Use a Traditional Indian Brass Coffee Filter for Authentic Decoction",
     excerpt:
@@ -420,7 +418,7 @@ export const COFFEE_JOURNAL_ARTICLES: JournalArticle[] = [
     date: "Nov 18, 2026",
     author: "Bymoor Curation Team",
     readTime: "3 min read",
-    image: storyHarvest,
+    image: teamBymoor,
     recommendedSlug: "bymoor-mysore-nuggets-aaa",
     title: "Best Coffee in Chikkamagaluru for Home Brewing & Festive Gifting",
     excerpt:

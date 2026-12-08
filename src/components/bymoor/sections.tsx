@@ -18,9 +18,7 @@ import {
 } from "lucide-react";
 import { submitInquiryToApi, subscribeNewsletterToApi } from "@/lib/api";
 import { toast } from "sonner";
-import storyHarvest from "@/assets/story-harvest.jpg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import heroPlantation from "@/assets/hero-plantation.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 import logoDark from "@/assets/customer/logo-dark.jpeg";
 import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
 import packHills from "@/assets/customer/pack-hills.jpeg";
@@ -93,8 +91,8 @@ export function About() {
         <Reveal>
           <div className="relative">
             <img
-              src={storyHarvest}
-              alt="Coffee cherries maturing under shade trees in Chikkamagalur"
+              src={packHills}
+              alt="Bymoor Coffee 500g Filter Coffee pouches in Chikkamagaluru hills"
               loading="lazy"
               width={1200}
               height={1000}
@@ -197,7 +195,7 @@ const products = [
     mrp: 600,
     rating: 4.9,
     reviews: 148,
-    image: packHills,
+    image: singlePack1,
     badge: "Festive 35% OFF",
     note: "Our flagship pouch. 100% Arabica Bean + 20% Chicory Blend. Strong, smooth & soulful.",
   },
@@ -208,7 +206,7 @@ const products = [
     mrp: 320,
     rating: 4.8,
     reviews: 92,
-    image: galleryRoasting,
+    image: packHills,
     badge: "Save 35%",
     note: "Rich aroma and velvety body for your daily morning South Indian filter brew.",
   },
@@ -219,7 +217,7 @@ const products = [
     mrp: 1150,
     rating: 5.0,
     reviews: 115,
-    image: storyHarvest,
+    image: packCloseup,
     badge: "Best Value · 35% OFF",
     note: "Bring people closer. Double aroma-lock packs from the misty hills of Chikkamagalur.",
   },
@@ -358,8 +356,8 @@ export function Difference() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-10">
         <Reveal>
           <img
-            src={galleryRoasting}
-            alt="Freshly roasted filter coffee beans for Bymoor Coffee"
+            src={singlePack1}
+            alt="Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee"
             loading="lazy"
             width={1000}
             height={1200}

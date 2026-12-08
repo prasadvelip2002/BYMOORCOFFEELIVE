@@ -1,8 +1,8 @@
 import type { Product, Coupon, GrindType } from "@/types/ecommerce";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import storyHarvest from "@/assets/story-harvest.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 import packHills from "@/assets/customer/pack-hills.jpeg";
 import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
 
 export const DEFAULT_GRINDS: GrindType[] = [
   "South Indian Filter (Medium-Fine)",
@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 740, mrp: 1180 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: packHills,
+    image: singlePack1,
     badge: "Festive 35% OFF",
     rating: 4.9,
     reviewsCount: 248,
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 990, mrp: 1590 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: galleryRoasting,
+    image: packHills,
     badge: "Specialty Grade AAA",
     rating: 5.0,
     reviewsCount: 96,
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 620, mrp: 990 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: storyHarvest,
+    image: singlePack1,
     badge: "Strong & Bold",
     rating: 4.8,
     reviewsCount: 134,
@@ -174,7 +174,7 @@ export const PRODUCTS: Product[] = [
       "South Indian Filter (Medium-Fine)",
       "Whole Beans",
     ],
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+    image: popupStall,
     badge: "Heritage Gift Box",
     rating: 4.9,
     reviewsCount: 78,
@@ -202,7 +202,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 560, mrp: 890 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: storyHarvest,
+    image: packHills,
     badge: "Degree Classic",
     rating: 4.8,
     reviewsCount: 164,
@@ -229,7 +229,7 @@ export const PRODUCTS: Product[] = [
       { weight: "200 g Refill Pouch", price: 495, mrp: 750 },
     ],
     availableGrinds: ["Whole Beans"],
-    image: packHills,
+    image: singlePack1,
     badge: "Instant Gold",
     rating: 4.8,
     reviewsCount: 118,
@@ -256,7 +256,7 @@ export const PRODUCTS: Product[] = [
       { weight: "Box of 24 Bags", price: 640, mrp: 950 },
     ],
     availableGrinds: ["French Press / Cold Brew (Coarse)"],
-    image: galleryRoasting,
+    image: packCloseup,
     badge: "Summer Favorite",
     rating: 4.9,
     reviewsCount: 89,

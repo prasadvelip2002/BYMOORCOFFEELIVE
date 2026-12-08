@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
-import heroPlantation from "@/assets/hero-plantation.jpg";
-import storyHarvest from "@/assets/story-harvest.jpg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 import logoDark from "@/assets/customer/logo-dark.jpeg";
+import logoLight from "@/assets/customer/logo-light.jpeg";
 import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
 import packHills from "@/assets/customer/pack-hills.jpeg";
 import packCloseup from "@/assets/customer/pack-closeup.jpeg";
@@ -67,35 +66,32 @@ const TIMELINE_MILESTONES = [
 
 const LEADERSHIP_AND_TEAM = [
   {
-    name: "Prasad Velip",
-    role: "Founder & Estate Sourcing Lead",
+    name: "Team Bymoor Estate Crew",
+    role: "Founders & Sourcing Partners",
     location: "Chikkamagaluru & Bengaluru",
-    bio: "Partners directly with Western Ghats growers to curate single-estate Arabica and signature South Indian filter blends.",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "Raghavendra Gowda",
-    role: "Head Master Roaster",
-    location: "Chikkamagaluru Roastery",
-    bio: "18+ years crafting medium-dark South Indian filter roast curves for rich golden decoction and zero bitterness.",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "Kavitha Shetty",
-    role: "Quality & Cupping Specialist",
-    location: "Sensory & Brew Lab",
-    bio: "Leads daily cupping, screen-19 Mysore Nuggets grading, and grind calibration across filter, espresso, and cold brew.",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "Team Bymoor Pop-Up Crew",
-    role: "Brew Baristas & Tasting Specialists",
-    location: "Bengaluru & Chikkamagaluru Events",
-    bio: "Connecting souls and creating memories at live weekend tasting bars with traditional brass davara-tumbler filter kaapi.",
+    bio: "Working directly with Western Ghats growers and leading daily small-batch filter coffee production under the Bymoor crest.",
     image: teamBymoor,
+  },
+  {
+    name: "Live Tasting & Pop-Up Baristas",
+    role: "Community Experience Team",
+    location: "Bengaluru Events & Exhibitions",
+    bio: "Serving authentic brass davara-tumbler filter kaapi at weekend pop-ups—connecting souls and creating memories.",
+    image: popupStall,
+  },
+  {
+    name: "Chikkamagaluru Estate Craft",
+    role: "Single-Origin Quality Promise",
+    location: "Bababudangiri Ranges (4,200+ ft)",
+    bio: "Every green & gold 500g pouch is small-batch roasted and aroma-lock sealed for rich golden decoction and zero harshness.",
+    image: singlePack1,
+  },
+  {
+    name: "The Bymoor Heritage Seal",
+    role: "Pure · Premium · Timeless",
+    location: "Official Brand Emblem",
+    bio: "Rooted in warmth, togetherness, and authentic South Indian filter coffee heritage crafted for homes and cafés.",
+    image: logoDark,
   },
 ];
 
@@ -140,8 +136,8 @@ function AboutPage() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-[#173D31] py-16 sm:py-24 text-white">
         <img
-          src={heroPlantation}
-          alt="Misty Chikkamagaluru coffee plantation"
+          src={packHills}
+          alt="Bymoor Coffee Chikkamagaluru mountain estate packs"
           className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
@@ -368,8 +364,8 @@ function AboutPage() {
       {/* Visual Estate Gallery & Explore CTA */}
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            {[packHills, popupStall, teamBymoor, packCloseup, heroPlantation, storyHarvest, galleryRoasting, logoDark].map(
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-10">
+            {[singlePack1, packHills, popupStall, teamBymoor, packCloseup, logoLight].map(
               (img, idx) => (
                 <div
                   key={idx}

@@ -8,7 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import heroPlantation from "@/assets/hero-plantation.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 
 export function Hero() {
   const [muted, setMuted] = useState(true);
@@ -52,7 +52,7 @@ export function Hero() {
           muted={muted}
           loop
           playsInline
-          poster={heroPlantation}
+          poster={singlePack1}
           className="absolute inset-0 size-full object-cover"
         >
           <source src="/videos/bymoor-live.mp4" type="video/mp4" />

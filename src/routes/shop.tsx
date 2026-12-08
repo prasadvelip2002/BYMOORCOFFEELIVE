@@ -10,10 +10,10 @@ import {
   MarketplaceBadges,
 } from "@/components/bymoor/ReferenceHighlights";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
-import heroPlantation from "@/assets/hero-plantation.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
 import packHills from "@/assets/customer/pack-hills.jpeg";
 import popupStall from "@/assets/customer/popup-stall.jpeg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
 import {
   ArrowRight,
   ChevronLeft,
@@ -51,7 +51,7 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Shop Filter Coffee",
     ctaCategory: "signature",
     badge: "Festive Offer: Flat 35% OFF",
-    image: heroPlantation,
+    image: singlePack1,
   },
   {
     eyebrow: "ROASTED FRESH IN SMALL BATCHES",
@@ -81,7 +81,7 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Shop Instant & Cold Brew",
     ctaCategory: "instant",
     badge: "New Estate Launch",
-    image: galleryRoasting,
+    image: packCloseup,
   },
 ];
 
