@@ -135,22 +135,22 @@ function ShopPage() {
   return (
     <PageShell topPadding>
       {/* Shop Promotional Hero Carousel */}
-      <section className="relative overflow-hidden bg-[#173D31] border-b border-accent/20">
+      <section className="relative overflow-hidden bg-[#0E382E] border-b border-accent/20">
         <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[540px] flex items-center">
           <img
             src={slide.image}
             alt={slide.title}
             className="absolute inset-0 size-full object-cover transition-all duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#173D31]/92 via-[#241E17]/75 to-[#241E17]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E382E]/92 via-[#241E17]/75 to-[#241E17]/30" />
 
           <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 py-12 sm:py-16 lg:px-10">
             <div className="max-w-2xl text-white">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#C5382E] px-3 py-1 text-[0.62rem] sm:text-[0.7rem] font-bold uppercase tracking-wider text-white">
+                <span className="rounded-full bg-[#6B3E26] px-3 py-1 text-[0.62rem] sm:text-[0.7rem] font-bold uppercase tracking-wider text-white">
                   {slide.badge}
                 </span>
-                <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#F5B301]">
+                <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#D9A441]">
                   {slide.eyebrow}
                 </span>
               </div>
@@ -167,7 +167,7 @@ function ShopPage() {
                 {slide.ctaTo ? (
                   <Link
                     to={slide.ctaTo}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1F5E46] border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1F5E46] transition-all shadow-lg"
                   >
                     <ShoppingBag className="size-3.5 sm:size-4" />
                     {slide.ctaLabel}
@@ -177,7 +177,7 @@ function ShopPage() {
                   <button
                     type="button"
                     onClick={() => handleHeroCta(slide.ctaCategory ?? "all")}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1F5E46] border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1F5E46] transition-all shadow-lg"
                   >
                     <ShoppingBag className="size-3.5 sm:size-4" />
                     {slide.ctaLabel}
@@ -186,7 +186,7 @@ function ShopPage() {
                 )}
                 <Link
                   to="/recipes"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#241E17] hover:bg-[#FAF7F3] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#241E17] hover:bg-[#FBF5EC] transition-colors"
                 >
                   Brewing Guides
                 </Link>
@@ -222,7 +222,7 @@ function ShopPage() {
                 aria-label={`Go to slide ${i + 1}`}
                 className={`h-2 rounded-full transition-all ${
                   active === i
-                    ? "w-8 bg-[#F5B301]"
+                    ? "w-8 bg-[#D9A441]"
                     : "w-2 bg-white/45 hover:bg-white/75"
                 }`}
               />

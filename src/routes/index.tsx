@@ -4,17 +4,11 @@ import { Hero } from "@/components/bymoor/Hero";
 import {
   About,
   Contact,
-  Difference,
   Faq,
-  Gallery,
-  Journey,
-  PromoBar,
   Testimonials,
-  WhyUs,
 } from "@/components/bymoor/sections";
 import {
   BlendRatioGuide,
-  MarketplaceBadges,
   PartnerShowcaseBanner,
   ShopByCategoryStrip,
 } from "@/components/bymoor/ReferenceHighlights";
@@ -67,19 +61,13 @@ function Index() {
   return (
     <PageShell>
       <Hero />
-      <PromoBar />
       <TrustBadges />
       <ShopByCategoryStrip />
-      <ProductsSection limit={6} showExploreAll />
+      <ProductsSection limit={4} showExploreAll />
       <BlendRatioGuide />
       <About />
-      <WhyUs />
-      <Journey />
-      <Difference />
-      <MarketplaceBadges />
       <PartnerShowcaseBanner />
       <Testimonials />
-      <Gallery />
       <Faq />
       <Contact />
     </PageShell>

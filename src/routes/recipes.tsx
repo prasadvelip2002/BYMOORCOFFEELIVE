@@ -81,9 +81,9 @@ function RecipesPage() {
   return (
     <PageShell topPadding>
       {/* Top Banner (Levista Blog Header Style) */}
-      <section className="bg-[#173D31] py-14 sm:py-16 text-white border-b border-white/10">
+      <section className="bg-[#0E382E] py-14 sm:py-16 text-white border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 text-center">
-          <span className="eyebrow inline-flex items-center gap-2 text-[#F5B301]">
+          <span className="eyebrow inline-flex items-center gap-2 text-[#D9A441]">
             <BookOpen className="size-3.5" /> BLOGS &amp; BREWING GUIDES
           </span>
           <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold">
@@ -100,7 +100,7 @@ function RecipesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="eyebrow text-[#174F40]">OUR BLOGS</span>
+              <span className="eyebrow text-[#1F5E46]">OUR BLOGS</span>
               <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-foreground">
                 Stories, Coffee History &amp; Brew Guides
               </h2>
@@ -114,8 +114,8 @@ function RecipesPage() {
                   onClick={() => setSelectedTag(tag)}
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     selectedTag === tag
-                      ? "bg-[#174F40] text-white shadow-sm"
-                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-[#174F40]/40"
+                      ? "bg-[#1F5E46] text-white shadow-sm"
+                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-[#1F5E46]/40"
                   }`}
                 >
                   {tag}
@@ -128,7 +128,7 @@ function RecipesPage() {
             {visibleArticles.map((article) => (
               <article
                 key={article.id}
-                className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-lg hover:border-[#174F40]/40"
+                className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-lg hover:border-[#1F5E46]/40"
               >
                 <div>
                   <button
@@ -142,7 +142,7 @@ function RecipesPage() {
                       loading="lazy"
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#174F40] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white shadow-sm">
+                    <span className="absolute left-3 top-3 rounded-full bg-[#1F5E46] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white shadow-sm">
                       {article.tag}
                     </span>
                   </button>
@@ -150,14 +150,14 @@ function RecipesPage() {
                   <div className="p-5 sm:p-6">
                     <div className="flex items-center justify-between text-[0.72rem] text-muted-foreground">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="size-3.5 text-[#174F40]" /> Date: {article.date}
+                        <Calendar className="size-3.5 text-[#1F5E46]" /> Date: {article.date}
                       </span>
                       <span>{article.readTime}</span>
                     </div>
 
                     <h3
                       onClick={() => setActiveArticle(article)}
-                      className="mt-2.5 font-display text-lg sm:text-xl font-bold text-foreground group-hover:text-[#174F40] transition-colors cursor-pointer line-clamp-2"
+                      className="mt-2.5 font-display text-lg sm:text-xl font-bold text-foreground group-hover:text-[#1F5E46] transition-colors cursor-pointer line-clamp-2"
                     >
                       {article.title}
                     </h3>
@@ -175,7 +175,7 @@ function RecipesPage() {
                   <button
                     type="button"
                     onClick={() => setActiveArticle(article)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#174F40] hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#1F5E46] hover:underline shrink-0"
                   >
                     Read Blog <ArrowUpRight className="size-3.5" />
                   </button>
@@ -187,10 +187,10 @@ function RecipesPage() {
       </section>
 
       {/* Chikkamagaluru Coffee Heritage Timeline */}
-      <section className="bg-[#FAF7F3] dark:bg-card py-14 border-y border-border">
+      <section className="bg-[#FBF5EC] dark:bg-card py-14 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="max-w-2xl">
-            <span className="eyebrow inline-flex items-center gap-1.5 text-[#174F40]">
+            <span className="eyebrow inline-flex items-center gap-1.5 text-[#1F5E46]">
               <History className="size-3.5" /> Coffee Heritage Timeline
             </span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-foreground">
@@ -204,7 +204,7 @@ function RecipesPage() {
                 key={step.era}
                 className="rounded-2xl border border-border bg-background p-4 sm:p-6 space-y-2"
               >
-                <span className="inline-block rounded-full bg-[#E9F2EF] px-3 py-1 font-mono text-xs font-bold text-[#174F40]">
+                <span className="inline-block rounded-full bg-[#F3E9DB] px-3 py-1 font-mono text-xs font-bold text-[#1F5E46]">
                   {step.era}
                 </span>
                 <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
@@ -223,7 +223,7 @@ function RecipesPage() {
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-12">
           <div>
-            <span className="eyebrow inline-flex items-center gap-1.5 text-[#174F40]">
+            <span className="eyebrow inline-flex items-center gap-1.5 text-[#1F5E46]">
               <Coffee className="size-3.5" /> Home Brewing Guides
             </span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-foreground">
@@ -235,15 +235,15 @@ function RecipesPage() {
             {BREW_RECIPES.map((recipe) => (
               <article
                 key={recipe.id}
-                className="rounded-2xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#174F40]/40 transition-colors"
+                className="rounded-2xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#1F5E46]/40 transition-colors"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#E9F2EF] px-3 py-1 text-xs font-bold text-[#174F40]">
+                    <span className="rounded-full bg-[#F3E9DB] px-3 py-1 text-xs font-bold text-[#1F5E46]">
                       {recipe.method}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                      <Clock className="size-3.5 text-[#174F40]" /> {recipe.prepTime} · {recipe.difficulty}
+                      <Clock className="size-3.5 text-[#1F5E46]" /> {recipe.prepTime} · {recipe.difficulty}
                     </span>
                   </div>
 
@@ -259,13 +259,13 @@ function RecipesPage() {
                       <strong className="text-foreground">Brew Ratio:</strong>{" "}
                       <span className="text-muted-foreground">{recipe.ratio}</span>
                     </span>
-                    <span className="font-semibold text-[#174F40]">{recipe.recommendedBlend}</span>
+                    <span className="font-semibold text-[#1F5E46]">{recipe.recommendedBlend}</span>
                   </div>
 
                   <ol className="mt-5 space-y-3">
                     {recipe.steps.map((step, idx) => (
                       <li key={idx} className="flex gap-3 text-sm text-muted-foreground">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#E9F2EF] font-mono text-xs font-bold text-[#174F40]">
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#F3E9DB] font-mono text-xs font-bold text-[#1F5E46]">
                           {idx + 1}
                         </span>
                         <span className="leading-relaxed">{step}</span>
@@ -274,8 +274,8 @@ function RecipesPage() {
                   </ol>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-[#174F40]/20 bg-[#E9F2EF]/60 dark:bg-muted p-4 text-xs">
-                  <p className="font-semibold text-[#174F40] flex items-center gap-1.5">
+                <div className="mt-6 rounded-xl border border-[#1F5E46]/20 bg-[#F3E9DB]/60 dark:bg-muted p-4 text-xs">
+                  <p className="font-semibold text-[#1F5E46] flex items-center gap-1.5">
                     <Sparkles className="size-3.5" /> Roaster's Pro Tip
                   </p>
                   <p className="mt-1 text-muted-foreground">{recipe.proTip}</p>
@@ -289,7 +289,7 @@ function RecipesPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="font-display text-2xl font-bold flex items-center gap-2">
-                  <Flame className="size-5 text-[#174F40]" /> Quick Blend Pairing Chart
+                  <Flame className="size-5 text-[#1F5E46]" /> Quick Blend Pairing Chart
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
                   Pick the right coffee-to-chicory balance for your household preference.
@@ -298,7 +298,7 @@ function RecipesPage() {
               <Link
                 to="/shop"
                 search={{}}
-                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#173d31]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1F5E46] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0E382E]"
               >
                 Shop All Blends <ArrowRight className="size-3.5" />
               </Link>
@@ -309,9 +309,9 @@ function RecipesPage() {
                   key={b.ratio}
                   to="/products/$slug"
                   params={{ slug: b.slug }}
-                  className="rounded-xl border border-border bg-background p-4 hover:border-[#174F40]/50 transition-colors"
+                  className="rounded-xl border border-border bg-background p-4 hover:border-[#1F5E46]/50 transition-colors"
                 >
-                  <span className="font-mono text-sm font-bold text-[#174F40]">{b.ratio}</span>
+                  <span className="font-mono text-sm font-bold text-[#1F5E46]">{b.ratio}</span>
                   <p className="mt-1 font-display font-bold text-foreground">{b.name}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{b.bestFor}</p>
                 </Link>
@@ -344,7 +344,7 @@ function RecipesPage() {
                 >
                   <X className="size-5" />
                 </button>
-                <span className="absolute left-4 bottom-4 rounded-full bg-[#174F40] px-3.5 py-1 text-xs font-bold text-white">
+                <span className="absolute left-4 bottom-4 rounded-full bg-[#1F5E46] px-3.5 py-1 text-xs font-bold text-white">
                   {activeArticle.tag}
                 </span>
               </div>
@@ -352,13 +352,13 @@ function RecipesPage() {
               <div className="p-6 sm:p-8 space-y-4">
                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="size-3.5 text-[#174F40]" /> {activeArticle.date}
+                    <Calendar className="size-3.5 text-[#1F5E46]" /> {activeArticle.date}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <User className="size-3.5 text-[#174F40]" /> {activeArticle.author}
+                    <User className="size-3.5 text-[#1F5E46]" /> {activeArticle.author}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="size-3.5 text-[#174F40]" /> {activeArticle.readTime}
+                    <Clock className="size-3.5 text-[#1F5E46]" /> {activeArticle.readTime}
                   </span>
                 </div>
 
@@ -378,7 +378,7 @@ function RecipesPage() {
                       to="/products/$slug"
                       params={{ slug: activeArticle.recommendedSlug }}
                       onClick={() => setActiveArticle(null)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#173d31]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1F5E46] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0E382E]"
                     >
                       Shop Featured Blend <ArrowRight className="size-3.5" />
                     </Link>

@@ -42,7 +42,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative mt-[82px] sm:mt-[92px] overflow-hidden bg-[#173D31]"
+      className="relative mt-[82px] sm:mt-[92px] overflow-hidden bg-[#0E382E]"
     >
       <div className="relative min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center">
         {/* Single Continuous Hero Video */}
@@ -59,16 +59,16 @@ export function Hero() {
         </video>
 
         {/* Gradient Scrim for Crisp Headline Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#173D31]/92 via-[#241E17]/72 to-[#241E17]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0E382E]/92 via-[#0E382E]/68 to-[#6B3E26]/25" />
 
         {/* Levista-Style Crisp Summary Overlay & CTAs */}
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 py-14 sm:py-20 lg:px-10">
-          <div className="max-w-2xl text-white">
+          <div className="max-w-2xl text-[#FBF5EC]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full bg-[#C5382E] px-3 py-1 text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider text-white">
+              <span className="rounded-full bg-[#6B3E26] border border-[#D4B483]/40 px-3 py-1 text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider text-[#FBF5EC]">
                 Free Shipping Above ₹499
               </span>
-              <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#F5B301]">
+              <span className="rounded-full bg-[#D9A441] px-3 py-1 text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider text-[#0E382E]">
                 ROASTED FRESH IN SMALL BATCHES
               </span>
             </div>
@@ -77,7 +77,7 @@ export function Hero() {
               Strong. Smooth. Soulful Filter Kaapi
             </h1>
 
-            <p className="mt-3 text-xs sm:text-base leading-relaxed text-white/90 max-w-xl">
+            <p className="mt-3 text-xs sm:text-base leading-relaxed text-[#FBF5EC]/90 max-w-xl">
               Slow-roasted for a thick golden decoction and velvety crema. Delivered fresh in aroma-lock zipper pouches.
             </p>
 
@@ -85,7 +85,7 @@ export function Hero() {
               <Link
                 to="/shop"
                 search={{}}
-                className="inline-flex items-center gap-2 rounded-full bg-[#174F40] border border-white/25 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#155C48] transition-all shadow-lg"
+                className="inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-[#0E382E] hover:brightness-105 transition-all shadow-lg"
               >
                 <ShoppingBag className="size-3.5 sm:size-4" />
                 Explore All Blends
@@ -93,7 +93,7 @@ export function Hero() {
               </Link>
               <Link
                 to="/recipes"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#241E17] hover:bg-[#FAF7F3] transition-colors shadow-md"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0E382E]/85 border border-[#D4B483]/60 px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-[#FBF5EC] hover:bg-[#1F5E46] transition-colors shadow-md backdrop-blur-sm"
               >
                 Brewing Guides
               </Link>
@@ -107,7 +107,7 @@ export function Hero() {
             type="button"
             onClick={togglePlayPause}
             aria-label={videoPaused ? "Play video" : "Pause video"}
-            className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[0.7rem] font-semibold text-white backdrop-blur-md border border-white/20 hover:bg-black/75 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0E382E]/75 px-3 py-1.5 text-[0.7rem] font-semibold text-[#FBF5EC] backdrop-blur-md border border-[#D4B483]/35 hover:bg-[#0E382E] transition-colors"
           >
             {videoPaused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
             <span className="hidden sm:inline">{videoPaused ? "Play" : "Pause"}</span>
@@ -116,12 +116,12 @@ export function Hero() {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? "Unmute video" : "Mute video"}
-            className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[0.7rem] font-semibold text-white backdrop-blur-md border border-white/20 hover:bg-black/75 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0E382E]/75 px-3 py-1.5 text-[0.7rem] font-semibold text-[#FBF5EC] backdrop-blur-md border border-[#D4B483]/35 hover:bg-[#0E382E] transition-colors"
           >
             {muted ? (
-              <VolumeX className="size-3.5 text-[#F5B301]" />
+              <VolumeX className="size-3.5 text-[#D9A441]" />
             ) : (
-              <Volume2 className="size-3.5 text-[#F5B301]" />
+              <Volume2 className="size-3.5 text-[#D9A441]" />
             )}
             <span className="hidden sm:inline">{muted ? "Sound Off" : "Sound On"}</span>
           </button>
