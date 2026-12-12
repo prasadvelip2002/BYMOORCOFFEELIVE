@@ -10,8 +10,9 @@ import {
 import {
   BlendRatioGuide,
   PartnerShowcaseBanner,
-  ShopByCategoryStrip,
 } from "@/components/bymoor/ReferenceHighlights";
+import { ExperienceShowcase } from "@/components/bymoor/ExperienceShowcase";
+import { SipOfHeavenBanner } from "@/components/bymoor/SipOfHeavenBanner";
 import { ProductsSection } from "@/components/ecommerce/ProductsSection";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
 
@@ -62,10 +63,11 @@ function Index() {
     <PageShell>
       <Hero />
       <TrustBadges />
-      <ShopByCategoryStrip />
-      <ProductsSection limit={4} showExploreAll />
+      <ProductsSection limit={5} showExploreAll />
+      <SipOfHeavenBanner />
       <BlendRatioGuide />
       <About />
+      <ExperienceShowcase />
       <PartnerShowcaseBanner />
       <Testimonials />
       <Faq />

@@ -113,7 +113,14 @@ const ROAST_OPTIONS: Product["roastLevel"][] = [
 ];
 
 const ADMIN_SESSION_KEY = "bymoor_admin_session_v2";
-const CHART_COLORS = ["#C88A36", "#1F4A2D", "#5D3422", "#9A4627", "#7A5238", "#D9A95E"];
+const CHART_COLORS = [
+  "var(--gold)",
+  "var(--primary)",
+  "var(--coffee)",
+  "var(--sand)",
+  "var(--espresso)",
+  "var(--accent)",
+];
 
 interface AdminSession {
   email: string;
@@ -925,11 +932,11 @@ function AdminDashboardPage() {
                         <AreaChart data={kpis.revenueTrend}>
                           <defs>
                             <linearGradient id="bymoorGoldFill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#C88A36" stopOpacity={0.35} />
-                              <stop offset="95%" stopColor="#C88A36" stopOpacity={0.02} />
+                              <stop offset="5%" stopColor="var(--gold)" stopOpacity={0.35} />
+                              <stop offset="95%" stopColor="var(--gold)" stopOpacity={0.02} />
                             </linearGradient>
                           </defs>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e5ddd3" />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                           <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                           <YAxis tick={{ fontSize: 11 }} />
                           <Tooltip
@@ -938,7 +945,7 @@ function AdminDashboardPage() {
                           <Area
                             type="monotone"
                             dataKey="revenue"
-                            stroke="#C88A36"
+                            stroke="var(--gold)"
                             strokeWidth={2.5}
                             fillOpacity={1}
                             fill="url(#bymoorGoldFill)"
@@ -1012,11 +1019,11 @@ function AdminDashboardPage() {
                   <div className="h-56 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={kpis.statusData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5ddd3" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                         <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="orders" fill="#1F4A2D" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="orders" fill="var(--primary)" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -1739,7 +1746,7 @@ function AdminDashboardPage() {
                             onClick={() => toggleGrindSelection(grind)}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                               active
-                                ? "bg-forest text-white"
+                                ? "bg-primary text-primary-foreground"
                                 : "border border-border bg-background text-muted-foreground"
                             }`}
                           >

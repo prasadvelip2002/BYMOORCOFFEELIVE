@@ -2,7 +2,17 @@ import type { Product, Coupon, GrindType } from "@/types/ecommerce";
 import singlePack1 from "@/assets/customer/single-pack1.png";
 import packHills from "@/assets/customer/pack-hills.jpeg";
 import packCloseup from "@/assets/customer/pack-closeup.jpeg";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
+import bymoorPouchStudio from "@/assets/customer/bymoor-pouch-studio.jpg";
+import bymoorPairStudio from "@/assets/products/bymoor-pair-studio.jpg";
+import bymoorTrioStudio from "@/assets/products/bymoor-trio-studio.jpg";
+import instantJarStudio from "@/assets/products/instant-jar-studio.jpg";
+import coldBrewStudio from "@/assets/products/cold-brew-studio.jpg";
+import brassFilterStudio from "@/assets/products/brass-filter-studio.jpg";
+import chikmagalurEstate from "@/assets/estate/chikmagalur-misty-estate.jpg";
+import filterKaapiPour from "@/assets/recipes/filter-kaapi-pour.jpg";
+import icedCoffeeMocha from "@/assets/recipes/iced-coffee-mocha.jpg";
+import artisanRoasting from "@/assets/blogs/artisan-drum-roasting.jpg";
+import coffeeGrindMethods from "@/assets/blogs/coffee-grind-methods.jpg";
 
 export const DEFAULT_GRINDS: GrindType[] = [
   "South Indian Filter (Medium-Fine)",
@@ -33,7 +43,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 740, mrp: 1180 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: singlePack1,
+    image: bymoorPouchStudio,
     badge: "Festive 35% OFF",
     rating: 4.9,
     reviewsCount: 248,
@@ -61,7 +71,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 890, mrp: 1420 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: packCloseup,
+    image: bymoorPairStudio,
     badge: "Pure Estate Harvest",
     rating: 4.9,
     reviewsCount: 182,
@@ -89,7 +99,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 990, mrp: 1590 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: packHills,
+    image: bymoorTrioStudio,
     badge: "Specialty Grade AAA",
     rating: 5.0,
     reviewsCount: 96,
@@ -117,7 +127,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 620, mrp: 990 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: singlePack1,
+    image: bymoorPouchStudio,
     badge: "Strong & Bold",
     rating: 4.8,
     reviewsCount: 134,
@@ -144,7 +154,7 @@ export const PRODUCTS: Product[] = [
       { weight: "2 kg (4 × 500g)", price: 1390, mrp: 2350 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: packCloseup,
+    image: bymoorPairStudio,
     badge: "Best Value Pack",
     rating: 5.0,
     reviewsCount: 312,
@@ -174,7 +184,7 @@ export const PRODUCTS: Product[] = [
       "South Indian Filter (Medium-Fine)",
       "Whole Beans",
     ],
-    image: popupStall,
+    image: brassFilterStudio,
     badge: "Heritage Gift Box",
     rating: 4.9,
     reviewsCount: 78,
@@ -202,7 +212,7 @@ export const PRODUCTS: Product[] = [
       { weight: "1 kg", price: 560, mrp: 890 },
     ],
     availableGrinds: DEFAULT_GRINDS,
-    image: packHills,
+    image: bymoorTrioStudio,
     badge: "Degree Classic",
     rating: 4.8,
     reviewsCount: 164,
@@ -229,7 +239,7 @@ export const PRODUCTS: Product[] = [
       { weight: "200 g Refill Pouch", price: 495, mrp: 750 },
     ],
     availableGrinds: ["Whole Beans"],
-    image: singlePack1,
+    image: instantJarStudio,
     badge: "Instant Gold",
     rating: 4.8,
     reviewsCount: 118,
@@ -256,7 +266,7 @@ export const PRODUCTS: Product[] = [
       { weight: "Box of 24 Bags", price: 640, mrp: 950 },
     ],
     availableGrinds: ["French Press / Cold Brew (Coarse)"],
-    image: packCloseup,
+    image: coldBrewStudio,
     badge: "Summer Favorite",
     rating: 4.9,
     reviewsCount: 89,
@@ -264,6 +274,80 @@ export const PRODUCTS: Product[] = [
     category: "cold-brew",
   },
 ];
+
+export interface ProductGallerySlide {
+  url: string;
+  label: string;
+}
+
+/** Returns 4 deduplicated product angles (front, detail/pack, brew cup, estate/roast) for Flipkart-style galleries. */
+export function getProductGallery(product: Product): ProductGallerySlide[] {
+  const candidatesByCategory: Record<Product["category"], ProductGallerySlide[]> = {
+    signature: [
+      { url: product.image, label: "Front Pack" },
+      { url: packCloseup, label: "Aroma Pouch" },
+      { url: filterKaapiPour, label: "Brewed Kaapi" },
+      { url: chikmagalurEstate, label: "Estate Origin" },
+    ],
+    "pure-arabica": [
+      { url: product.image, label: "Front Pack" },
+      { url: singlePack1, label: "500g Pouch" },
+      { url: artisanRoasting, label: "Small-Batch Roast" },
+      { url: chikmagalurEstate, label: "Mullayanagiri Estate" },
+    ],
+    specialty: [
+      { url: product.image, label: "Estate Trio" },
+      { url: singlePack1, label: "Single Pack" },
+      { url: artisanRoasting, label: "AAA Drum Roast" },
+      { url: coffeeGrindMethods, label: "Grind Profiles" },
+    ],
+    instant: [
+      { url: product.image, label: "Crystal Jar" },
+      { url: singlePack1, label: "Refill Pouch" },
+      { url: artisanRoasting, label: "Freeze-Dried Roast" },
+      { url: chikmagalurEstate, label: "Chikmagalur Hills" },
+    ],
+    "cold-brew": [
+      { url: product.image, label: "Steep Box" },
+      { url: icedCoffeeMocha, label: "Overnight Pour" },
+      { url: coffeeGrindMethods, label: "Coarse Grind" },
+      { url: packCloseup, label: "Nitro-Sealed Lots" },
+    ],
+    combos: [
+      { url: product.image, label: "Brass Filter Set" },
+      { url: filterKaapiPour, label: "Frothy Kaapi" },
+      { url: singlePack1, label: "500g Blend Pack" },
+      { url: packHills, label: "Estate Crafted" },
+    ],
+  };
+
+  const extraPool: ProductGallerySlide[] = [
+    { url: packHills, label: "Estate Pack" },
+    { url: packCloseup, label: "Close-up" },
+    { url: filterKaapiPour, label: "Brewed Cup" },
+    { url: singlePack1, label: "Front Pack" },
+    { url: artisanRoasting, label: "Drum Roast" },
+    { url: chikmagalurEstate, label: "Coffee Estate" },
+  ];
+
+  const customSlides: ProductGallerySlide[] = (product.gallery ?? []).map((url, idx) => ({
+    url,
+    label: idx === 0 ? "Front View" : `View ${idx + 1}`,
+  }));
+
+  const combined = [...customSlides, ...candidatesByCategory[product.category], ...extraPool];
+  const unique: ProductGallerySlide[] = [];
+  const seen = new Set<string>();
+
+  for (const slide of combined) {
+    if (!slide.url || seen.has(slide.url)) continue;
+    seen.add(slide.url);
+    unique.push(slide);
+    if (unique.length === 4) break;
+  }
+
+  return unique;
+}
 
 export const AVAILABLE_COUPONS: Coupon[] = [
   {

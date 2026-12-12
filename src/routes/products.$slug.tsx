@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
+import { ProductGalleryViewer } from "@/components/ecommerce/ProductGalleryViewer";
 import { PRODUCTS } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
 import {
@@ -170,24 +171,22 @@ function ProductDetailPage() {
         </Link>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14 items-start">
-          {/* Image */}
-          <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <span className="absolute left-5 top-5 rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-foreground shadow-gold">
-              {product.badge}
-            </span>
-            <button
-              onClick={() => toggleWishlist(product)}
-              aria-label="Toggle Wishlist"
-              className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground backdrop-blur-sm shadow-md hover:scale-105 transition-transform"
-            >
-              <Heart className={`size-5 ${inWishlist ? "fill-rose-500 text-rose-500" : ""}`} />
-            </button>
-          </div>
+          {/* Flipkart-style 4-image Product Gallery */}
+          <ProductGalleryViewer
+            product={product}
+            aspectClass="aspect-[4/3]"
+            roundedClass="rounded-[2rem] shadow-xl"
+            topRightSlot={
+              <button
+                type="button"
+                onClick={() => toggleWishlist(product)}
+                aria-label="Toggle Wishlist"
+                className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground backdrop-blur-sm shadow-md hover:scale-105 transition-transform"
+              >
+                <Heart className={`size-5 ${inWishlist ? "fill-rose-500 text-rose-500" : ""}`} />
+              </button>
+            }
+          />
 
           {/* Info & Purchase Controls */}
           <div className="space-y-6">

@@ -110,7 +110,12 @@ export const processRazorpayPayment = async ({
           orderNumber,
         },
         theme: {
-          color: "#6B422C",
+          color:
+            typeof window !== "undefined"
+              ? getComputedStyle(document.documentElement)
+                  .getPropertyValue("--primary")
+                  .trim() || "#1F5E46"
+              : "#1F5E46",
         },
         modal: {
           ondismiss: () => {

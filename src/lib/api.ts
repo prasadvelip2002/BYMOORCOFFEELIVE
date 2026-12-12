@@ -73,7 +73,10 @@ function mapBackendProduct(raw: BackendProductDto): Product {
   const staticMatch = PRODUCTS.find((p) => p.slug === raw.slug);
   const rawImg = raw.imageUrl || raw.image || "";
   const resolvedImage =
-    staticMatch && (!rawImg || rawImg.startsWith("/assets/"))
+    staticMatch &&
+    (!rawImg ||
+      rawImg.startsWith("/assets/") ||
+      rawImg.includes("images.unsplash.com"))
       ? staticMatch.image
       : rawImg || staticMatch?.image || PRODUCTS[0]?.image || "";
 
@@ -120,13 +123,16 @@ function mapBackendProduct(raw: BackendProductDto): Product {
     blendRatio: raw.blendRatio ?? staticMatch?.blendRatio ?? "80:20",
     variants:
       raw.variants && raw.variants.length > 0
-        ? raw.variants.map((v) => ({ weight: v.weight, price: Number(v.price), mrp: Number(v.mrp) }))
+        ? [...raw.variants]
+            .map((v) => ({ weight: v.weight, price: Number(v.price), mrp: Number(v.mrp) }))
+            .sort((a, b) => a.price - b.price)
         : staticMatch?.variants ?? [{ weight: "250 g", price: 249, mrp: 299 }],
     availableGrinds:
       raw.availableGrinds && raw.availableGrinds.length > 0
         ? (raw.availableGrinds as Product["availableGrinds"])
         : fallbackGrinds,
     image: resolvedImage,
+    ...(staticMatch?.gallery ? { gallery: staticMatch.gallery } : {}),
     badge: raw.badge ?? staticMatch?.badge ?? "New Launch",
     rating: Number(raw.rating ?? staticMatch?.rating ?? 4.8),
     reviewsCount: Number(raw.reviewsCount ?? staticMatch?.reviewsCount ?? 1),
@@ -147,7 +153,14 @@ export async function fetchProductsFromApi(includeInactive = false): Promise<Pro
     if (!res.ok) throw new Error("Failed to fetch products");
     const data = (await res.json()) as BackendProductDto[];
     if (data && data.length > 0) {
-      const mapped = data.map(mapBackendProduct);
+      const mapped = data.map(mapBackendProduct).sort((a, b) => {
+        const idxA = PRODUCTS.findIndex((p) => p.slug === a.slug);
+        const idxB = PRODUCTS.findIndex((p) => p.slug === b.slug);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return 0;
+      });
       const seenSlugs = new Set(mapped.map((m) => m.slug));
       const extras = customLocal.filter((c) => !seenSlugs.has(c.slug) && (includeInactive || c.inStock));
       return [...extras, ...mapped];

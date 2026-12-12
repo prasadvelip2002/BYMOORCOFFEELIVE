@@ -65,11 +65,11 @@ export function PromoBar() {
     "100% Arabica Bean + Chicory Blend",
   ];
   return (
-    <div className="overflow-hidden border-y border-[#1F5E46]/20 bg-[#1F5E46] py-3">
+    <div className="overflow-hidden border-y border-primary/20 bg-primary py-3">
       <div className="animate-marquee flex w-max gap-12 pr-12">
         {[...items, ...items, ...items, ...items].map((item, i) => (
           <span key={i} className="eyebrow flex items-center gap-3 text-white/95">
-            <Sparkles className="size-3.5 text-[#D9A441]" /> {item}
+            <Sparkles className="size-3.5 text-gold" /> {item}
           </span>
         ))}
       </div>
@@ -89,7 +89,7 @@ export function About() {
     <section id="about" className="bg-background py-16 lg:py-24 border-t border-border/60">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#D4B483]/50 shadow-luxe bg-card">
+          <div className="relative overflow-hidden rounded-[2rem] border border-sand/50 shadow-luxe bg-card">
             <img
               src={teamBymoor}
               alt="Team Bymoor Coffee in Chikkamagaluru"
@@ -98,9 +98,9 @@ export function About() {
               height={1000}
               className="aspect-[4/3] w-full object-cover object-top"
             />
-            <div className="bg-[#0E382E] px-5 py-3 text-xs font-semibold text-[#FBF5EC] flex items-center justify-between">
+            <div className="bg-espresso px-5 py-3 text-xs font-semibold text-cream flex items-center justify-between">
               <span>Team Bymoor · Chikkamagaluru</span>
-              <span className="text-[#D9A441]">Connecting Souls, Creating Memories</span>
+              <span className="text-gold">Connecting Souls, Creating Memories</span>
             </div>
           </div>
         </Reveal>
@@ -138,7 +138,7 @@ export function About() {
           <div className="mt-8">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1F5E46] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#0E382E] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground hover:opacity-90 transition-colors"
             >
               Read Full Estate Story &amp; Meet Our Team →
             </Link>
@@ -158,7 +158,7 @@ const reasons = [
 
 export function WhyUs() {
   return (
-    <section id="why" className="bg-[#FBF5EC] dark:bg-card py-20 lg:py-28 border-y border-border">
+    <section id="why" className="bg-cream dark:bg-card py-20 lg:py-28 border-y border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Why Choose Bymoor"
@@ -168,8 +168,8 @@ export function WhyUs() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={i * 100}>
-              <div className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1F5E46]/50 hover:shadow-lg">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-[#F3E9DB] text-[#1F5E46] transition-colors group-hover:bg-[#1F5E46] group-hover:text-white">
+              <div className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-lg">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <r.icon className="size-5" />
                 </span>
                 <h3 className="mt-6 font-display text-xl font-bold text-foreground">{r.title}</h3>
@@ -589,7 +589,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[#FBF5EC] dark:bg-card py-20 lg:py-28 border-t border-border">
+    <section id="contact" className="bg-cream dark:bg-card py-20 lg:py-28 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Order & Enquiries"
@@ -609,11 +609,11 @@ export function Contact() {
                   key={c.label}
                   className="flex items-start gap-4 rounded-2xl border border-border bg-background p-5"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#F3E9DB] text-[#1F5E46]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-primary">
                     <c.icon className="size-4" />
                   </span>
                   <div>
-                    <p className="eyebrow text-[#1F5E46]">{c.label}</p>
+                    <p className="eyebrow text-primary">{c.label}</p>
                     <p className="mt-1 text-sm text-foreground">{c.value}</p>
                   </div>
                 </div>
@@ -639,32 +639,32 @@ export function Contact() {
                   { label: "Email", type: "email", name: "email" },
                 ].map((f) => (
                   <label key={f.name} className="block">
-                    <span className="eyebrow text-[#1F5E46]">{f.label}</span>
+                    <span className="eyebrow text-primary">{f.label}</span>
                     <input
                       required
                       type={f.type}
                       name={f.name}
                       maxLength={120}
-                      className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-[#1F5E46]"
+                      className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-primary"
                     />
                   </label>
                 ))}
                 <label className="block">
-                  <span className="eyebrow text-[#1F5E46]">Message / Order details</span>
+                  <span className="eyebrow text-primary">Message / Order details</span>
                   <textarea
                     required
                     name="message"
                     rows={4}
                     maxLength={1000}
                     placeholder="e.g. I want to order 2 packs of Bymoor 500g Filter Coffee with the 35% festive offer."
-                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-[#1F5E46]"
+                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </label>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-6 w-full rounded-full bg-[#1F5E46] px-6 py-4 text-sm font-semibold text-white hover:bg-[#0E382E] transition-colors disabled:opacity-60"
+                className="mt-6 w-full rounded-full bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-colors disabled:opacity-60"
               >
                 {submitting ? "Sending..." : sent ? "Thank you — we'll be in touch!" : "Send Order Request"}
               </button>
@@ -674,7 +674,7 @@ export function Contact() {
                   href={waLink("Hello Bymoor Coffee! I would like to place an order.")}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#1F5E46] font-semibold underline"
+                  className="text-primary font-semibold underline"
                 >
                   Order on WhatsApp
                 </a>

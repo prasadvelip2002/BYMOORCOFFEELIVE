@@ -134,14 +134,14 @@ function AboutPage() {
   return (
     <PageShell topPadding>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#0E382E] py-16 sm:py-24 text-white">
+      <section className="relative overflow-hidden bg-espresso py-16 sm:py-24 text-white">
         <img
           src={packHills}
           alt="Bymoor Coffee Chikkamagaluru mountain estate packs"
           className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
-          <span className="eyebrow inline-flex items-center gap-2 text-[#D9A441]">
+          <span className="eyebrow inline-flex items-center gap-2 text-gold">
             <Sparkles className="size-3.5" /> PURE · PREMIUM · TIMELESS
           </span>
           <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
@@ -158,7 +158,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-2 items-center">
             <div className="space-y-5">
-              <span className="eyebrow text-[#1F5E46]">
+              <span className="eyebrow text-primary">
                 CHIKKAMAGALURU: WHERE OUR STORY IS WRITTEN
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground leading-tight">
@@ -173,7 +173,7 @@ function AboutPage() {
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="rounded-2xl border border-border bg-muted p-4">
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#1F5E46]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
                     4,200+ ft
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -181,7 +181,7 @@ function AboutPage() {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-border bg-muted p-4">
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#1F5E46]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
                     100%
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -193,7 +193,7 @@ function AboutPage() {
 
             {/* Interactive Estate & Roasting Video Showcase */}
             <div className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl">
-              <div className="relative aspect-video bg-[#0E382E]">
+              <div className="relative aspect-video bg-espresso">
                 {playVideo ? (
                   <video
                     controls
@@ -219,7 +219,7 @@ function AboutPage() {
                         type="button"
                         onClick={() => setPlayVideo(true)}
                         aria-label="Play estate story video"
-                        className="flex size-16 sm:size-20 items-center justify-center rounded-full bg-[#1F5E46] text-white shadow-2xl border-2 border-white/40 hover:scale-110 transition-transform"
+                        className="flex size-16 sm:size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl border-2 border-white/40 hover:scale-110 transition-transform"
                       >
                         <Play className="size-7 sm:size-8 fill-white ml-1" />
                       </button>
@@ -239,10 +239,10 @@ function AboutPage() {
       </section>
 
       {/* A Timeline of Excellence */}
-      <section className="bg-[#FBF5EC] dark:bg-card py-14 sm:py-20 border-y border-border">
+      <section className="bg-cream dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-[#1F5E46]">A TIMELINE OF EXCELLENCE</span>
+            <span className="eyebrow text-primary">A TIMELINE OF EXCELLENCE</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
               The Chikkamagaluru Connection
             </h2>
@@ -255,7 +255,7 @@ function AboutPage() {
                 className="rounded-2xl border border-border bg-background p-5 sm:p-6 space-y-2.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#1F5E46] bg-[#F3E9DB] px-2.5 py-1 rounded-full">
+                  <span className="font-mono text-xs font-bold text-primary bg-muted px-2.5 py-1 rounded-full">
                     {m.era}
                   </span>
                   <span className="font-display text-2xl font-bold text-muted-foreground/30">
@@ -278,7 +278,7 @@ function AboutPage() {
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow inline-flex items-center gap-1.5 text-[#1F5E46]">
+            <span className="eyebrow inline-flex items-center gap-1.5 text-primary">
               <Users className="size-3.5" /> THE PEOPLE BEHIND EVERY CUP
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
@@ -307,7 +307,7 @@ function AboutPage() {
                   <h3 className="font-display text-sm sm:text-lg font-bold text-foreground">
                     {person.name}
                   </h3>
-                  <p className="text-[0.7rem] sm:text-xs font-semibold text-[#1F5E46] mt-0.5">
+                  <p className="text-[0.7rem] sm:text-xs font-semibold text-primary mt-0.5">
                     {person.role}
                   </p>
                   <p className="text-[0.65rem] text-muted-foreground mt-0.5">
@@ -324,10 +324,10 @@ function AboutPage() {
       </section>
 
       {/* The 5-Step Bymoor Process (GROWN -> HAND-PICKED -> PROCESSED -> GRADED -> CRAFTED) */}
-      <section className="bg-[#F3E9DB] dark:bg-card py-14 sm:py-20 border-y border-border">
+      <section className="bg-muted dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-[#1F5E46]">THE BYMOOR PROCESS</span>
+            <span className="eyebrow text-primary">THE BYMOOR PROCESS</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
               From Estate Cherry to Golden Decoction
             </h2>
@@ -341,10 +341,10 @@ function AboutPage() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-[#1F5E46] text-white">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                       <item.icon className="size-5" />
                     </span>
-                    <span className="font-mono text-xs font-bold text-[#1F5E46]">
+                    <span className="font-mono text-xs font-bold text-primary">
                       {item.step}
                     </span>
                   </div>
@@ -382,9 +382,9 @@ function AboutPage() {
             )}
           </div>
 
-          <div className="rounded-3xl bg-[#0E382E] p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="rounded-3xl bg-espresso p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D9A441]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold">
                 <CheckCircle2 className="size-4" /> Fresh-Roasted &amp; Ready to Brew
               </span>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">
@@ -398,7 +398,7 @@ function AboutPage() {
               <Link
                 to="/shop"
                 search={{}}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-bold text-[#0E382E] hover:bg-[#FBF5EC]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-bold text-espresso hover:bg-cream"
               >
                 <ShoppingBag className="size-4" /> Explore Our Products
               </Link>
