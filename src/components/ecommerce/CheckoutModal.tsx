@@ -505,7 +505,7 @@ export function CheckoutModal() {
                 <div className="text-xs space-y-0.5">
                   <div className="flex items-center gap-2 font-bold text-foreground text-sm">
                     <span>Deliver to: {formData.fullName}</span>
-                    <span className="rounded-full bg-secondary/15 px-2 py-0.5 text-[0.65rem] text-secondary font-semibold uppercase">
+                    <span className="rounded-full bg-secondary/15 dark:bg-gold/15 px-2 py-0.5 text-[0.65rem] text-secondary dark:text-gold font-semibold uppercase">
                       {formData.addressType}
                     </span>
                   </div>
@@ -519,7 +519,7 @@ export function CheckoutModal() {
                 </div>
                 <button
                   onClick={() => setStep(1)}
-                  className="text-xs font-semibold text-secondary hover:underline shrink-0"
+                  className="text-xs font-semibold text-secondary dark:text-gold hover:underline shrink-0"
                 >
                   Change
                 </button>
@@ -592,7 +592,7 @@ export function CheckoutModal() {
                 </div>
                 <div className="border-t border-border pt-2 flex justify-between font-bold text-sm text-foreground">
                   <span>Total Amount</span>
-                  <span className="font-display text-base text-secondary">₹{total}</span>
+                  <span className="font-display text-base text-secondary dark:text-gold">₹{total}</span>
                 </div>
               </div>
 
@@ -623,7 +623,7 @@ export function CheckoutModal() {
                 <h4 className="font-display text-base font-bold flex items-center gap-2">
                   <CreditCard className="size-4 text-accent" /> Select Payment Method
                 </h4>
-                <div className="flex items-center gap-1 text-xs font-bold text-secondary">
+                <div className="flex items-center gap-1 text-xs font-bold text-secondary dark:text-gold">
                   <span>Amount to Pay:</span>
                   <span className="font-display text-base">₹{total}</span>
                 </div>

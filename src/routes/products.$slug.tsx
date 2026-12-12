@@ -206,14 +206,14 @@ function ProductDetailPage() {
               <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-foreground">
                 {product.name}
               </h1>
-              <p className="mt-1.5 text-sm font-medium text-secondary">
+              <p className="mt-1.5 text-sm font-medium text-secondary dark:text-gold">
                 {product.subtitle}
               </p>
             </div>
 
             {/* Pricing */}
             <div className="flex items-baseline gap-3 rounded-2xl border border-border bg-card p-5">
-              <span className="font-display text-4xl font-bold text-secondary">
+              <span className="font-display text-4xl font-bold text-secondary dark:text-gold">
                 ₹{effectivePrice}
               </span>
               <span className="text-base text-muted-foreground line-through">
@@ -300,7 +300,7 @@ function ProductDetailPage() {
                   }`}
                 >
                   <p className="text-xs font-bold text-foreground">One-Time Purchase</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-secondary">
+                  <p className="mt-0.5 font-mono text-sm font-bold text-secondary dark:text-gold">
                     ₹{currentVariant.price}
                   </p>
                 </button>
@@ -321,7 +321,7 @@ function ProductDetailPage() {
                       +10% OFF
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-secondary">
+                  <p className="mt-0.5 font-mono text-sm font-bold text-secondary dark:text-gold">
                     ₹{Math.round(currentVariant.price * 0.9)} / month
                   </p>
                 </button>
@@ -573,7 +573,7 @@ function ProductDetailPage() {
                       {item.name}
                     </h3>
                     <div className="mt-2 flex items-baseline gap-2">
-                      <span className="font-bold text-secondary">₹{v.price}</span>
+                      <span className="font-bold text-secondary dark:text-gold">₹{v.price}</span>
                       <span className="text-xs text-muted-foreground line-through">₹{v.mrp}</span>
                       <span className="ml-auto inline-flex items-center gap-1 text-[0.7rem] text-emerald-500 font-semibold">
                         <Check className="size-3" /> In Stock

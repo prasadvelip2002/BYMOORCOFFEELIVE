@@ -87,7 +87,10 @@ namespace BymoorCoffee.Api.Controllers
                 couponDiscount = Math.Round(subtotal * 0.20m, MidpointRounding.AwayFromZero);
 
             decimal discount = itemDiscount + couponDiscount;
-            decimal shippingFee = subtotal >= 499 ? 0 : 50;
+            bool isTrialOnly = validatedItems.Count > 0 && validatedItems.All(i =>
+                !string.IsNullOrEmpty(i.Weight) &&
+                i.Weight.Contains("trial", StringComparison.OrdinalIgnoreCase));
+            decimal shippingFee = (subtotal >= 499 || isTrialOnly) ? 0 : 50;
             decimal total = Math.Max(0, subtotal - couponDiscount + shippingFee);
 
             var estDate = DateTime.UtcNow.AddDays(4).ToString("ddd, d MMM");

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { useShop } from "@/context/ShopContext";
 import { SiteNav } from "@/components/bymoor/SiteNav";
 import { Footer } from "@/components/bymoor/sections";
 import { WhatsAppFloat } from "@/components/bymoor/WhatsAppFloat";
@@ -19,7 +20,7 @@ export function PageShell({
   children: React.ReactNode;
   topPadding?: boolean;
 }) {
-  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
+  const { isOrdersOpen, setIsOrdersOpen } = useShop();
 
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0 flex flex-col">

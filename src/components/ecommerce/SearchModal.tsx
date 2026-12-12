@@ -134,7 +134,7 @@ export function SearchModal() {
                           <h5 className="font-display text-xs font-bold truncate">
                             {p.name}
                           </h5>
-                          <p className="text-[0.68rem] text-secondary mt-0.5">
+                          <p className="text-[0.68rem] text-secondary dark:text-gold mt-0.5">
                             From ₹{p.variants[0]?.price ?? 390}
                           </p>
                           <div className="mt-1 flex items-center gap-1 text-[0.68rem] text-muted-foreground">
@@ -185,7 +185,7 @@ export function SearchModal() {
                           <h5 className="font-display text-sm font-bold text-foreground truncate">
                             {product.name}
                           </h5>
-                          <p className="text-xs text-secondary font-medium mt-0.5">
+                          <p className="text-xs text-secondary dark:text-gold font-medium mt-0.5">
                             {variant.weight} · {product.roastLevel}
                           </p>
                           <div className="mt-1 flex items-baseline gap-2">

@@ -41,7 +41,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative mt-[82px] sm:mt-[92px] overflow-hidden bg-blush border-b border-border"
+      className="relative mt-[98px] sm:mt-[106px] overflow-hidden bg-blush border-b border-border"
     >
       <div className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex items-end lg:items-center bg-cream dark:bg-espresso">
         {/* Continuous Crystal-Clear Hero Video Positioned Clearly on Right */}

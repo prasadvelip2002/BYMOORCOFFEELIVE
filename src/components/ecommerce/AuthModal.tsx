@@ -197,8 +197,8 @@ export function AuthModal() {
                   </span>
                 </div>
                 <div className="p-3 rounded-2xl border border-border bg-background">
-                  <Sparkles className="size-4 text-secondary mx-auto mb-1" />
-                  <span className="font-display text-lg font-bold text-secondary block">
+                  <Sparkles className="size-4 text-secondary dark:text-gold mx-auto mb-1" />
+                  <span className="font-display text-lg font-bold text-secondary dark:text-gold block">
                     Estate VIP
                   </span>
                   <span className="text-[0.68rem] text-muted-foreground uppercase font-semibold">
@@ -243,7 +243,7 @@ export function AuthModal() {
                             {ord.status}
                           </span>
                         </div>
-                        <span className="font-bold text-secondary">₹{ord.total}</span>
+                        <span className="font-bold text-secondary dark:text-gold">₹{ord.total}</span>
                       </div>
                     ))}
                   </div>

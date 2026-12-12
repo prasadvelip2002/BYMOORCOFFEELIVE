@@ -10,10 +10,10 @@ import {
   MarketplaceBadges,
 } from "@/components/bymoor/ReferenceHighlights";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
-import singlePack1 from "@/assets/customer/single-pack1.png";
-import packHills from "@/assets/customer/pack-hills.jpeg";
+import bymoorNatureVisual from "@/assets/customer/bymoor-nature-visual.jpg";
+import bymoorTrioStudio from "@/assets/products/bymoor-trio-studio.jpg";
 import popupStall from "@/assets/customer/popup-stall.jpeg";
-import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import instantJarStudio from "@/assets/products/instant-jar-studio.jpg";
 import {
   ArrowRight,
   ChevronLeft,
@@ -39,7 +39,10 @@ interface ShopSlide {
   ctaCategory?: CategoryFilter;
   ctaTo?: "/franchise";
   badge: string;
+  caption: string;
   image: string;
+  fit: "cover" | "studio";
+  objectPos?: string;
 }
 
 const SHOP_SLIDES: ShopSlide[] = [
@@ -51,7 +54,10 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Shop Filter Coffee",
     ctaCategory: "signature",
     badge: "Festive Offer: Flat 35% OFF",
-    image: singlePack1,
+    caption: "Bymoor 500g Aroma-Lock Filter Pouches",
+    image: bymoorNatureVisual,
+    fit: "cover",
+    objectPos: "object-center",
   },
   {
     eyebrow: "ROASTED FRESH IN SMALL BATCHES",
@@ -61,7 +67,9 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Explore All Blends",
     ctaCategory: "all",
     badge: "Free Shipping Above ₹499",
-    image: packHills,
+    caption: "Roasted Small-Batch Estate Range",
+    image: bymoorTrioStudio,
+    fit: "studio",
   },
   {
     eyebrow: "CONNECTING SOULS, CREATING MEMORIES",
@@ -71,7 +79,10 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Explore Franchise & Events",
     ctaTo: "/franchise",
     badge: "Fresh Estate Pop-Ups",
+    caption: "Bymoor Live Tasting Counter",
     image: popupStall,
+    fit: "cover",
+    objectPos: "object-[center_30%]",
   },
   {
     eyebrow: "INSTANT CRYSTALS & COLD BREW",
@@ -81,7 +92,9 @@ const SHOP_SLIDES: ShopSlide[] = [
     ctaLabel: "Shop Instant & Cold Brew",
     ctaCategory: "instant",
     badge: "New Estate Launch",
-    image: packCloseup,
+    caption: "Freeze-Dried Crystal Glass Jar",
+    image: instantJarStudio,
+    fit: "studio",
   },
 ];
 
@@ -134,99 +147,128 @@ function ShopPage() {
 
   return (
     <PageShell topPadding>
-      {/* Shop Promotional Hero Carousel */}
-      <section className="relative overflow-hidden bg-espresso border-b border-accent/20">
-        <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[540px] flex items-center">
-          <img
-            src={slide.image}
-            alt={slide.title}
-            className="absolute inset-0 size-full object-cover transition-all duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/75 to-espresso/30" />
+      {/* Shop Promotional Hero Carousel (Balanced Responsive Split Showcase) */}
+      <section className="relative overflow-hidden bg-espresso border-b border-gold/20 text-cream">
+        {/* Subtle decorative botanical glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-gold/10 blur-3xl"
+        />
 
-          <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 py-12 sm:py-16 lg:px-10">
-            <div className="max-w-2xl text-white">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-secondary px-3 py-1 text-[0.62rem] sm:text-[0.7rem] font-bold uppercase tracking-wider text-secondary-foreground">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+            {/* Left Copy & Controls */}
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded-full bg-gold px-3 py-1 text-[0.62rem] sm:text-xs font-bold uppercase tracking-wider text-gold-foreground shadow-xs">
                   {slide.badge}
                 </span>
-                <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                <span className="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                   {slide.eyebrow}
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
+              <h1 className="mt-4 font-display text-2xl sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.12] tracking-tight text-cream">
                 {slide.title}
               </h1>
 
-              <p className="mt-3 text-xs sm:text-base leading-relaxed text-white/85 max-w-xl">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-cream/80 max-w-xl">
                 {slide.subtitle}
               </p>
 
-              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3">
                 {slide.ctaTo ? (
                   <Link
                     to={slide.ctaTo}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-primary-foreground hover:bg-primary transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs sm:text-sm font-bold text-gold-foreground shadow-gold transition-all hover:brightness-105 active:scale-[0.98]"
                   >
-                    <ShoppingBag className="size-3.5 sm:size-4" />
-                    {slide.ctaLabel}
-                    <ArrowRight className="size-3.5 sm:size-4" />
+                    <ShoppingBag className="size-4" />
+                    <span>{slide.ctaLabel}</span>
+                    <ArrowRight className="size-4" />
                   </Link>
                 ) : (
                   <button
                     type="button"
                     onClick={() => handleHeroCta(slide.ctaCategory ?? "all")}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary border border-white/20 px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-primary-foreground hover:bg-primary transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs sm:text-sm font-bold text-gold-foreground shadow-gold transition-all hover:brightness-105 active:scale-[0.98]"
                   >
-                    <ShoppingBag className="size-3.5 sm:size-4" />
-                    {slide.ctaLabel}
-                    <ArrowRight className="size-3.5 sm:size-4" />
+                    <ShoppingBag className="size-4" />
+                    <span>{slide.ctaLabel}</span>
+                    <ArrowRight className="size-4" />
                   </button>
                 )}
+
                 <Link
                   to="/recipes"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-espresso hover:bg-cream transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-cream/30 bg-cream/8 px-5 py-3 text-xs sm:text-sm font-semibold text-cream hover:border-gold hover:text-gold transition-colors"
                 >
                   Brewing Guides
                 </Link>
               </div>
+
+              {/* Clean Responsive Slide Controls (Works smoothly on Mobile & Desktop without overlapping text) */}
+              <div className="mt-7 flex items-center gap-4 pt-4 border-t border-cream/15">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActive((prev) => (prev - 1 + SHOP_SLIDES.length) % SHOP_SLIDES.length)
+                    }
+                    aria-label="Previous slide"
+                    className="flex size-8 sm:size-9 items-center justify-center rounded-full border border-cream/25 bg-cream/8 text-cream hover:border-gold hover:text-gold transition-colors"
+                  >
+                    <ChevronLeft className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActive((prev) => (prev + 1) % SHOP_SLIDES.length)}
+                    aria-label="Next slide"
+                    className="flex size-8 sm:size-9 items-center justify-center rounded-full border border-cream/25 bg-cream/8 text-cream hover:border-gold hover:text-gold transition-colors"
+                  >
+                    <ChevronRight className="size-4" />
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {SHOP_SLIDES.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setActive(i)}
+                      aria-label={`Go to slide ${i + 1}`}
+                      className={`h-2 rounded-full transition-all ${
+                        active === i
+                          ? "w-7 bg-gold"
+                          : "w-2 bg-cream/35 hover:bg-cream/65"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <span className="ml-auto text-xs font-medium text-cream/60">
+                  {active + 1} / {SHOP_SLIDES.length}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActive((prev) => (prev - 1 + SHOP_SLIDES.length) % SHOP_SLIDES.length)
-            }
-            aria-label="Previous slide"
-            className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 size-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setActive((prev) => (prev + 1) % SHOP_SLIDES.length)}
-            aria-label="Next slide"
-            className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 size-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
-          >
-            <ChevronRight className="size-5" />
-          </button>
-
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-            {SHOP_SLIDES.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  active === i
-                    ? "w-8 bg-gold"
-                    : "w-2 bg-white/45 hover:bg-white/75"
-                }`}
-              />
-            ))}
+            {/* Right Cleanly Proportioned Showcase Image Frame (Zero stretching / clipping) */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div className="relative mx-auto w-full max-w-[480px] lg:max-w-none overflow-hidden rounded-2xl sm:rounded-3xl border border-gold/25 bg-[#FAF6EE] shadow-2xl aspect-[5/4] sm:aspect-[4/3]">
+                <img
+                  key={slide.image}
+                  src={slide.image}
+                  alt={slide.title}
+                  className={`size-full transition-all duration-500 ${
+                    slide.fit === "studio"
+                      ? "object-contain p-2 sm:p-3"
+                      : `object-cover ${slide.objectPos ?? "object-center"}`
+                  }`}
+                />
+                <span className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 rounded-full bg-espresso/85 px-3 py-1 text-[0.65rem] sm:text-xs font-semibold text-cream backdrop-blur-sm border border-gold/25">
+                  {slide.caption}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

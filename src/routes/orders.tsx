@@ -181,7 +181,7 @@ function OrdersPage() {
                           <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-500">
                             {ord.orderStatus}
                           </span>
-                          <span className="font-mono font-bold text-secondary">
+                          <span className="font-mono font-bold text-secondary dark:text-gold">
                             ₹{ord.total}
                           </span>
                         </div>
@@ -300,7 +300,7 @@ function OrdersPage() {
                         · Est. {order.estimatedDeliveryDate}
                       </div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-display text-xl font-bold text-secondary mr-1">
+                        <span className="font-display text-xl font-bold text-secondary dark:text-gold mr-1">
                           Total: ₹{order.total}
                         </span>
                         <button

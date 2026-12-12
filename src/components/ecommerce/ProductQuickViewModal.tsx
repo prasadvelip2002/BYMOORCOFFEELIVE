@@ -117,7 +117,7 @@ export function ProductQuickViewModal() {
                 <h3 className="mt-2 font-display text-2xl font-bold text-foreground">
                   {quickViewProduct.name}
                 </h3>
-                <p className="text-xs text-secondary font-medium mt-1">
+                <p className="text-xs text-secondary dark:text-gold font-medium mt-1">
                   {quickViewProduct.subtitle}
                 </p>
 

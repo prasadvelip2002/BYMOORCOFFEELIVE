@@ -1,11 +1,10 @@
 import React from "react";
 import { useShop } from "@/context/ShopContext";
-import { PRODUCTS } from "@/data/products";
 import { X, Heart, ShoppingBag, Trash2 } from "lucide-react";
 
 export function WishlistDrawer() {
   const {
-    wishlist,
+    wishlistProducts,
     isWishlistOpen,
     setIsWishlistOpen,
     toggleWishlist,
@@ -13,8 +12,6 @@ export function WishlistDrawer() {
   } = useShop();
 
   if (!isWishlistOpen) return null;
-
-  const wishlistProducts = PRODUCTS.filter((p) => wishlist.includes(p.id));
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -24,10 +21,10 @@ export function WishlistDrawer() {
         onClick={() => setIsWishlistOpen(false)}
       />
 
-      <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
-        <div className="w-screen max-w-md bg-card text-card-foreground shadow-2xl flex flex-col border-l border-border">
+      <div className="fixed inset-y-0 right-0 flex w-full justify-end pl-0 sm:pl-10 pointer-events-none">
+        <div className="pointer-events-auto w-full max-w-md bg-card text-card-foreground shadow-2xl flex flex-col border-l border-border overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border px-6 py-5 bg-background">
+          <div className="flex items-center justify-between border-b border-border px-4 sm:px-6 py-4 sm:py-5 bg-background">
             <div className="flex items-center gap-3">
               <span className="flex size-9 items-center justify-center rounded-full bg-rose-500/15 text-rose-500">
                 <Heart className="size-5 fill-rose-500" />
@@ -49,7 +46,7 @@ export function WishlistDrawer() {
           </div>
 
           {/* Content */}
-          <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
             {wishlistProducts.length === 0 ? (
               <div className="py-16 text-center space-y-4">
                 <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -69,12 +66,12 @@ export function WishlistDrawer() {
                   return (
                     <div
                       key={product.id}
-                      className="flex gap-4 p-3.5 rounded-2xl border border-border bg-background transition-shadow hover:shadow-sm"
+                      className="flex gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-2xl border border-border bg-background transition-shadow hover:shadow-sm"
                     >
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="size-20 rounded-xl object-cover shrink-0 border border-border"
+                        className="size-16 sm:size-20 rounded-xl object-cover shrink-0 border border-border"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
@@ -89,7 +86,7 @@ export function WishlistDrawer() {
                             <Trash2 className="size-4" />
                           </button>
                         </div>
-                        <p className="text-xs text-secondary font-medium mt-0.5">
+                        <p className="text-xs text-primary dark:text-gold font-medium mt-0.5">
                           {defaultVariant.weight} · {product.roastLevel}
                         </p>
                         <div className="mt-2 flex items-baseline gap-2">

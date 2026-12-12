@@ -41,7 +41,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const {
     totalItemsCount,
-    wishlist,
+    wishlistProducts,
     orders,
     user,
     theme,
@@ -193,9 +193,9 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
               title="Wishlist"
             >
               <Heart className="size-4" />
-              {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-coffee text-[0.6rem] font-bold text-white shadow-sm">
-                  {wishlist.length}
+              {wishlistProducts.length > 0 && (
+                <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-primary text-[0.6rem] font-bold text-primary-foreground shadow-sm">
+                  {wishlistProducts.length}
                 </span>
               )}
             </button>
@@ -251,7 +251,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
                 }}
                 className="w-full text-left rounded-lg px-3 py-2.5 text-sm text-foreground/85 font-medium hover:bg-muted hover:text-primary flex items-center gap-2"
               >
-                <Heart className="size-4 text-coffee" /> Wishlist ({wishlist.length})
+                <Heart className="size-4 text-primary dark:text-gold" /> Wishlist ({wishlistProducts.length})
               </button>
             </li>
             {onOpenOrders && (
