@@ -1,16 +1,24 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType, UserProfile } from "@/types/ecommerce";
 import { AVAILABLE_COUPONS, PRODUCTS } from "@/data/products";
-import { createOrderOnApi, fetchProductsFromApi, syncUserLoginToApi } from "@/lib/api";
+import {
+  createOrderOnApi,
+  fetchOrdersByEmailFromApi,
+  fetchProductsFromApi,
+  mapBackendOrderToOrder,
+  syncUserLoginToApi,
+} from "@/lib/api";
 import { toast } from "sonner";
 
 interface ShopContextType {
   cart: CartItem[];
+  selectedCartItems: CartItem[];
   wishlist: string[]; // product IDs or slugs
   wishlistProducts: Product[];
   catalogProducts: Product[];
   savedAddress: DeliveryAddress | null;
   orders: Order[];
+  isOrdersLoading: boolean;
   appliedCoupon: Coupon | null;
   user: UserProfile | null;
   theme: "dark" | "light";
@@ -34,7 +42,10 @@ interface ShopContextType {
   ) => void;
   updateQuantity: (cartItemId: string, delta: number) => void;
   removeFromCart: (cartItemId: string) => void;
+  toggleCartItemSelected: (cartItemId: string) => void;
+  setAllCartSelected: (selected: boolean) => void;
   clearCart: () => void;
+  refreshUserOrders: () => Promise<void>;
   toggleWishlist: (product: Product) => void;
   isInWishlist: (productId: string) => boolean;
   saveAddress: (address: DeliveryAddress) => void;
@@ -67,6 +78,7 @@ interface ShopContextType {
 
   // Computed
   totalItemsCount: number;
+  selectedItemsCount: number;
   subtotal: number;
   mrpTotal: number;
   discount: number;
@@ -159,6 +171,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [catalogProducts, setCatalogProducts] = useState<Product[]>(PRODUCTS);
+  const [isOrdersLoading, setIsOrdersLoading] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -237,6 +250,39 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     void fetchProductsFromApi().then(setCatalogProducts);
   }, []);
+
+  const refreshUserOrders = async () => {
+    const email = user?.email?.trim();
+    if (!email) return;
+    setIsOrdersLoading(true);
+    try {
+      const remote = await fetchOrdersByEmailFromApi(email);
+      if (remote.length > 0) {
+        const mapped = remote.map(mapBackendOrderToOrder);
+        setOrders((prev) => {
+          const remoteNums = new Set(mapped.map((m) => m.orderNumber));
+          const localOnly = prev.filter((o) => !remoteNums.has(o.orderNumber));
+          return [...mapped, ...localOnly].sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        });
+      }
+    } finally {
+      setIsOrdersLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user?.email) {
+      void refreshUserOrders();
+    }
+  }, [user?.email]);
+
+  useEffect(() => {
+    if ((isOrdersOpen || isAuthModalOpen) && user?.email) {
+      void refreshUserOrders();
+    }
+  }, [isOrdersOpen, isAuthModalOpen, user?.email]);
 
   useEffect(() => {
     if (isWishlistOpen) {
@@ -381,14 +427,17 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     toast.info("Signed out successfully");
   };
 
-  // Calculations
+  // Calculations (totals apply strictly to selected Cart items so customers can pick & pay selectively)
+  const selectedCartItems = cart.filter((item) => item.selected !== false);
   const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const mrpTotal = cart.reduce((acc, item) => acc + item.mrp * item.quantity, 0);
+  const selectedItemsCount = selectedCartItems.reduce((acc, item) => acc + item.quantity, 0);
+  const subtotal = selectedCartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const mrpTotal = selectedCartItems.reduce((acc, item) => acc + item.mrp * item.quantity, 0);
 
   const couponDiscount = appliedCoupon ? Math.round((subtotal * appliedCoupon.discountPercent) / 100) : 0;
   const isTrialSampleOnly =
-    cart.length > 0 && cart.every((item) => item.weight.toLowerCase().includes("trial"));
+    selectedCartItems.length > 0 &&
+    selectedCartItems.every((item) => item.weight.toLowerCase().includes("trial"));
   const shippingFee = subtotal === 0 || subtotal >= 499 || isTrialSampleOnly ? 0 : 50;
   const total = Math.max(0, subtotal - couponDiscount + shippingFee);
   const discount = mrpTotal > subtotal ? mrpTotal - subtotal : 0;
@@ -413,7 +462,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       if (existing) {
         return prev.map((item) =>
           item.cartItemId === cartItemId
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: item.quantity + quantity, selected: true }
             : item
         );
       }
@@ -432,6 +481,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
           mrp: variant.mrp,
           quantity,
           image: product.image,
+          selected: true,
           purchasePlan,
         },
       ];
@@ -522,6 +572,20 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     toast.info("Item removed from cart");
   };
 
+  const toggleCartItemSelected = (cartItemId: string) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.cartItemId === cartItemId
+          ? { ...item, selected: item.selected === false }
+          : item
+      )
+    );
+  };
+
+  const setAllCartSelected = (selected: boolean) => {
+    setCart((prev) => prev.map((item) => ({ ...item, selected })));
+  };
+
   const clearCart = () => {
     setCart([]);
   };
@@ -602,11 +666,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       month: "short",
     });
 
+    const itemsToOrder = selectedCartItems.length > 0 ? selectedCartItems : cart;
+
     const newOrder: Order = {
       id: `ord_${Date.now()}`,
       orderNumber,
       createdAt: now.toISOString(),
-      items: cart.map((i) => ({
+      items: itemsToOrder.map((i) => ({
         productId: i.productId,
         name: i.name,
         weight: i.weight,
@@ -629,12 +695,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       estimatedDeliveryDate,
     };
 
-    const snapshotCart = [...cart];
+    const snapshotCart = [...itemsToOrder];
     const snapshotCoupon = appliedCoupon?.code;
 
     setOrders((prev) => [newOrder, ...prev]);
     saveAddress(address);
-    clearCart();
+    // Keep any unchecked/unselected items in cart for later
+    setCart((prev) => prev.filter((item) => item.selected === false));
     setAppliedCoupon(null);
     setActiveOrder(newOrder);
     setIsCheckoutOpen(false);
@@ -650,6 +717,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         orderNumber: newOrder.orderNumber,
         paymentStatus: newOrder.paymentStatus === "paid" ? "Paid" : "Pending",
         razorpayPaymentId: paymentId,
+        userEmail: user?.email,
       }
     );
 
@@ -666,11 +734,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     <ShopContext.Provider
       value={{
         cart,
+        selectedCartItems,
         wishlist,
         wishlistProducts,
         catalogProducts,
         savedAddress,
         orders,
+        isOrdersLoading,
         appliedCoupon,
         user,
         theme,
@@ -686,7 +756,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         buyNow,
         updateQuantity,
         removeFromCart,
+        toggleCartItemSelected,
+        setAllCartSelected,
         clearCart,
+        refreshUserOrders,
         toggleWishlist,
         isInWishlist,
         saveAddress,
@@ -706,6 +779,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setActiveOrder,
         setQuickViewProduct,
         totalItemsCount,
+        selectedItemsCount,
         subtotal,
         mrpTotal,
         discount,

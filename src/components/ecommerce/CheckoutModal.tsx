@@ -25,6 +25,9 @@ import {
   Smartphone,
   ExternalLink,
   QrCode,
+  Trash2,
+  Plus,
+  Minus,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -53,10 +56,16 @@ const INDIAN_STATES = [
 export function CheckoutModal() {
   const {
     cart,
+    selectedCartItems,
+    selectedItemsCount,
     isCheckoutOpen,
     setIsCheckoutOpen,
     savedAddress,
     saveAddress,
+    updateQuantity,
+    removeFromCart,
+    toggleCartItemSelected,
+    setAllCartSelected,
     subtotal,
     mrpTotal,
     discount,
@@ -68,6 +77,8 @@ export function CheckoutModal() {
     user,
     createOrder,
   } = useShop();
+
+  const allSelected = cart.length > 0 && selectedCartItems.length === cart.length;
 
   const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Address, 2: Summary, 3: Payment
   const [isProcessing, setIsProcessing] = useState(false);
@@ -143,8 +154,8 @@ export function CheckoutModal() {
   };
 
   const handlePaymentSubmit = async () => {
-    if (cart.length === 0) {
-      toast.error("Your cart is empty");
+    if (selectedCartItems.length === 0) {
+      toast.error("Please select at least 1 item to pay");
       return;
     }
 
@@ -310,7 +321,7 @@ export function CheckoutModal() {
 
           {/* Step 1: Delivery Address */}
           {step === 1 && (
-            <form onSubmit={handleAddressSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleAddressSubmit} className="p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="font-display text-base font-bold flex items-center gap-2">
                   <MapPin className="size-4 text-accent" /> Enter Delivery Address
@@ -499,7 +510,7 @@ export function CheckoutModal() {
 
           {/* Step 2: Order Summary */}
           {step === 2 && (
-            <div className="p-6 space-y-5">
+            <div className="p-4 sm:p-6 space-y-5">
               {/* Deliver to card */}
               <div className="flex items-start justify-between p-3.5 rounded-2xl border border-border bg-background">
                 <div className="text-xs space-y-0.5">
@@ -525,29 +536,89 @@ export function CheckoutModal() {
                 </button>
               </div>
 
-              {/* Items List */}
-              <div className="space-y-3 max-h-56 overflow-y-auto pr-1">
-                {cart.map((item) => (
+              {/* Select / Unselect / Remove Items Header */}
+              <div className="flex items-center justify-between rounded-xl border border-border bg-muted/45 px-3.5 py-2 text-xs">
+                <label className="flex items-center gap-2 font-semibold text-foreground cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={allSelected}
+                    onChange={(e) => setAllCartSelected(e.target.checked)}
+                    className="size-4 rounded accent-primary cursor-pointer"
+                  />
+                  <span>
+                    Select items to pay ({selectedCartItems.length}/{cart.length})
+                  </span>
+                </label>
+                <span className="text-[0.68rem] text-muted-foreground hidden sm:inline">
+                  Unchecked items remain in Cart
+                </span>
+              </div>
+
+              {/* Items List with Checkboxes, Qty & Delete */}
+              <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
+                {cart.map((item) => {
+                  const isSelected = item.selected !== false;
+                  return (
                   <div
                     key={item.cartItemId}
-                    className="flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card text-xs"
+                    className={`flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl border text-xs transition-all ${
+                      isSelected
+                        ? "border-border bg-card"
+                        : "border-border/50 bg-muted/30 opacity-60"
+                    }`}
                   >
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onChange={() => toggleCartItemSelected(item.cartItemId)}
+                      aria-label={`Select ${item.name}`}
+                      className="size-4 rounded accent-primary cursor-pointer shrink-0"
+                    />
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="size-14 rounded-lg object-cover border border-border shrink-0"
+                      className="size-12 sm:size-14 rounded-lg object-cover border border-border shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <h5 className="font-semibold text-foreground truncate">
-                        {item.name}
-                      </h5>
-                      <p className="text-muted-foreground text-[0.7rem]">
+                      <div className="flex items-start justify-between gap-2">
+                        <h5 className="font-semibold text-foreground truncate">
+                          {item.name}
+                        </h5>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.cartItemId)}
+                          aria-label={`Remove ${item.name}`}
+                          className="text-muted-foreground hover:text-destructive transition-colors shrink-0 p-0.5"
+                          title="Remove from cart"
+                        >
+                          <Trash2 className="size-3.5" />
+                        </button>
+                      </div>
+                      <p className="text-muted-foreground text-[0.7rem] truncate">
                         {item.weight} • {item.grind}
                       </p>
-                      <div className="mt-1 flex items-center justify-between">
-                        <span className="text-muted-foreground">
-                          Qty: {item.quantity}
-                        </span>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <div className="flex items-center border border-border rounded-full bg-background">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.cartItemId, -1)}
+                            aria-label="Decrease quantity"
+                            className="size-6 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-l-full"
+                          >
+                            <Minus className="size-3" />
+                          </button>
+                          <span className="w-6 text-center text-[0.72rem] font-semibold">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.cartItemId, 1)}
+                            aria-label="Increase quantity"
+                            className="size-6 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-r-full"
+                          >
+                            <Plus className="size-3" />
+                          </button>
+                        </div>
                         <div className="flex items-baseline gap-1.5">
                           <span className="font-bold text-foreground">
                             ₹{item.price * item.quantity}
@@ -559,13 +630,14 @@ export function CheckoutModal() {
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Price Details */}
               <div className="rounded-2xl border border-border bg-background p-4 space-y-2 text-xs">
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Price ({cart.reduce((a, b) => a + b.quantity, 0)} items)</span>
+                  <span>Price ({selectedItemsCount} selected items)</span>
                   <span className="line-through">₹{mrpTotal}</span>
                 </div>
                 <div className="flex justify-between">
@@ -606,10 +678,15 @@ export function CheckoutModal() {
                 </button>
                 <button
                   type="button"
+                  disabled={selectedItemsCount === 0}
                   onClick={() => setStep(3)}
-                  className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground hover:bg-secondary transition-colors"
+                  className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
-                  <span>Continue to Payment</span>
+                  <span>
+                    {selectedItemsCount === 0
+                      ? "Select at least 1 item"
+                      : `Continue to Payment (${selectedItemsCount})`}
+                  </span>
                   <ArrowRight className="size-4" />
                 </button>
               </div>
@@ -618,7 +695,7 @@ export function CheckoutModal() {
 
           {/* Step 3: Payment */}
           {step === 3 && (
-            <div className="p-6 space-y-5">
+            <div className="p-4 sm:p-6 space-y-5">
               <div className="flex items-center justify-between">
                 <h4 className="font-display text-base font-bold flex items-center gap-2">
                   <CreditCard className="size-4 text-accent" /> Select Payment Method

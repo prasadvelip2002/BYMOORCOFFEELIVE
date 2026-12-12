@@ -42,7 +42,7 @@ function SectionHeading({
     <Reveal className="mx-auto max-w-2xl text-center">
       <span className={`eyebrow ${light ? "text-accent" : "text-secondary dark:text-gold"}`}>{eyebrow}</span>
       <h2
-        className={`mt-4 font-display text-4xl leading-tight sm:text-5xl ${light ? "text-cream" : "text-foreground"}`}
+        className={`mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl ${light ? "text-cream" : "text-foreground"}`}
       >
         {title}
       </h2>
@@ -107,7 +107,7 @@ export function About() {
 
         <Reveal delay={120}>
           <span className="eyebrow text-secondary dark:text-gold">Our Heritage</span>
-          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+          <h2 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
             Under the thick shade of coffee gardens...
           </h2>
           <p className="mt-2 font-display text-lg italic text-secondary/85 dark:text-gold">
@@ -364,7 +364,7 @@ export function Difference() {
         </Reveal>
         <Reveal delay={120}>
           <span className="eyebrow text-secondary dark:text-gold">The Bymoor Difference</span>
-          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+          <h2 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
             More than just coffee... it's a feeling of home
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">

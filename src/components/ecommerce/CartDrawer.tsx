@@ -17,10 +17,14 @@ import { AVAILABLE_COUPONS } from "@/data/products";
 export function CartDrawer() {
   const {
     cart,
+    selectedCartItems,
+    selectedItemsCount,
     isCartOpen,
     setIsCartOpen,
     updateQuantity,
     removeFromCart,
+    toggleCartItemSelected,
+    setAllCartSelected,
     subtotal,
     mrpTotal,
     discount,
@@ -40,6 +44,9 @@ export function CartDrawer() {
 
   if (!isCartOpen) return null;
 
+  const allSelected =
+    cart.length > 0 && selectedCartItems.length === cart.length;
+
   const freeShippingThreshold = 499;
   const progressToFreeShipping =
     shippingFee === 0
@@ -56,6 +63,7 @@ export function CartDrawer() {
   };
 
   const handleProceedToCheckout = () => {
+    if (selectedItemsCount === 0) return;
     setIsCartOpen(false);
     if (!user) {
       setIsAuthModalOpen(true);
@@ -85,7 +93,7 @@ export function CartDrawer() {
                 <p className="text-xs text-muted-foreground">
                   {cart.length === 0
                     ? "Cart is empty"
-                    : `${cart.reduce((a, b) => a + b.quantity, 0)} item(s) selected`}
+                    : `${selectedCartItems.length} of ${cart.length} product(s) selected`}
                 </p>
               </div>
             </div>
@@ -139,11 +147,44 @@ export function CartDrawer() {
               </div>
             ) : (
               <div className="space-y-4">
-                {cart.map((item) => (
+                {/* Select All / Unselect All Bar */}
+                <div className="flex items-center justify-between rounded-xl border border-border bg-muted/40 px-3.5 py-2 text-xs">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none font-semibold text-foreground">
+                    <input
+                      type="checkbox"
+                      checked={allSelected}
+                      onChange={(e) => setAllCartSelected(e.target.checked)}
+                      className="size-4 rounded accent-primary cursor-pointer"
+                    />
+                    <span>
+                      Select All ({selectedCartItems.length}/{cart.length})
+                    </span>
+                  </label>
+                  <span className="text-[0.68rem] text-muted-foreground">
+                    Only checked items will be billed
+                  </span>
+                </div>
+
+                {cart.map((item) => {
+                  const isSelected = item.selected !== false;
+                  return (
                   <div
                     key={item.cartItemId}
-                    className="flex gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-2xl border border-border bg-background transition-shadow hover:shadow-sm"
+                    className={`flex gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-2xl border transition-all hover:shadow-sm ${
+                      isSelected
+                        ? "border-border bg-background"
+                        : "border-border/50 bg-muted/30 opacity-65"
+                    }`}
                   >
+                    <div className="flex items-center shrink-0">
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleCartItemSelected(item.cartItemId)}
+                        aria-label={`Select ${item.name} for checkout`}
+                        className="size-4 rounded accent-primary cursor-pointer"
+                      />
+                    </div>
                     <img
                       src={item.image}
                       alt={item.name}
@@ -199,7 +240,8 @@ export function CartDrawer() {
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
 
                 {/* Promo Code Box */}
                 <div className="pt-2">
@@ -271,7 +313,7 @@ export function CartDrawer() {
               {/* Price Breakdown */}
               <div className="space-y-1.5 text-xs text-muted-foreground">
                 <div className="flex justify-between">
-                  <span>Price ({cart.reduce((a, b) => a + b.quantity, 0)} items)</span>
+                  <span>Price ({selectedItemsCount} selected items)</span>
                   <span className="line-through">₹{mrpTotal}</span>
                 </div>
                 <div className="flex justify-between text-foreground">
@@ -315,10 +357,16 @@ export function CartDrawer() {
 
               {/* Checkout Button (Flipkart Style) */}
               <button
+                type="button"
+                disabled={selectedItemsCount === 0}
                 onClick={handleProceedToCheckout}
-                className="w-full flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 px-6 font-semibold text-primary-foreground hover:bg-secondary transition-all shadow-md group"
+                className="w-full flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 px-6 font-semibold text-primary-foreground hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md group"
               >
-                <span>Proceed to Checkout</span>
+                <span>
+                  {selectedItemsCount === 0
+                    ? "Select at least 1 item"
+                    : `Proceed to Checkout (${selectedItemsCount})`}
+                </span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </button>
 

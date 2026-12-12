@@ -60,7 +60,7 @@ export function ProductQuickViewModal() {
       />
 
       <div className="flex min-h-full items-center justify-center p-2.5 text-center sm:p-6">
-        <div className="relative w-full max-w-3xl transform overflow-hidden rounded-2xl sm:rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
+        <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto transform rounded-2xl sm:rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
           {/* Close button */}
           <button
             onClick={() => setQuickViewProduct(null)}
@@ -99,7 +99,7 @@ export function ProductQuickViewModal() {
             </div>
 
             {/* Product Details & Actions */}
-            <div className="p-6 md:p-8 flex flex-col justify-between">
+            <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-between">
               <div>
                 {/* Rating */}
                 <div className="flex items-center gap-1.5 text-accent">

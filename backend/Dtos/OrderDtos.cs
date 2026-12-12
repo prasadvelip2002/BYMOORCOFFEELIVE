@@ -33,6 +33,7 @@ namespace BymoorCoffee.Api.Dtos
     public class CreateOrderRequest
     {
         public string? UserId { get; set; }
+        public string? UserEmail { get; set; }
         public string? OrderNumber { get; set; }
         public string? PaymentStatus { get; set; }
         public string? RazorpayPaymentId { get; set; }

@@ -200,6 +200,22 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
               )}
             </button>
 
+            {onOpenOrders && (
+              <button
+                onClick={onOpenOrders}
+                aria-label="My Coffee Orders"
+                className="relative hidden md:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
+                title="My Coffee Orders"
+              >
+                <Package className="size-4" />
+                {orders.length > 0 && (
+                  <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-gold text-[0.6rem] font-bold text-gold-foreground shadow-sm">
+                    {orders.length}
+                  </span>
+                )}
+              </button>
+            )}
+
             <button
               onClick={() => setIsCartOpen(true)}
               aria-label="Shopping Cart"

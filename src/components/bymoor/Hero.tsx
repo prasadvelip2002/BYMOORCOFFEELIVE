@@ -85,7 +85,7 @@ export function Hero() {
               ESTATE GROWN · SMALL BATCH ROASTED
             </span>
 
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-foreground">
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-foreground">
               Premium Coffee from Chikkamagaluru
             </h1>
 

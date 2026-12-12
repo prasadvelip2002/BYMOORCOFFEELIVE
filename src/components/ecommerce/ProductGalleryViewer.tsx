@@ -173,7 +173,7 @@ export function ProductGalleryViewer({
         {isHoverZoom && !isClickZoom && (
           <div
             aria-hidden="true"
-            className={`pointer-events-none ${sideVisibleClass} absolute left-[calc(100%+18px)] top-0 z-40 h-full w-[330px] lg:w-[360px] overflow-hidden rounded-2xl border-2 border-primary/35 dark:border-gold/45 bg-card shadow-2xl`}
+            className={`pointer-events-none ${sideVisibleClass} absolute left-[calc(100%+18px)] top-0 z-40 h-full md:w-[300px] lg:w-[350px] overflow-hidden rounded-2xl border-2 border-primary/35 dark:border-gold/45 bg-card shadow-2xl`}
           >
             <img
               src={activeImgUrl}
@@ -193,7 +193,7 @@ export function ProductGalleryViewer({
 
       {/* 4-Thumbnail Flipkart-style Strip Below Main Image */}
       {total > 1 && (
-        <div className="mt-3 grid grid-cols-4 gap-2.5">
+        <div className="mt-2.5 sm:mt-3 grid grid-cols-4 gap-1.5 sm:gap-2.5">
           {slides.map((slide, idx) => {
             const isSelected = idx === activeIdx;
             return (
