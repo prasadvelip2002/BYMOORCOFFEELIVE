@@ -195,6 +195,21 @@ namespace BymoorCoffee.Api.Data
                 db.SaveChanges();
             }
 
+            var royal = db.Products.Include(p => p.Variants)
+                .FirstOrDefault(p => p.Slug == "bymoor-royal-reserve-filter-coffee");
+            if (royal != null && !royal.Variants.Any(v => v.Weight == "20 g Trial"))
+            {
+                royal.Variants.Add(new ProductVariant
+                {
+                    ProductId = royal.Id,
+                    Weight = "20 g Trial",
+                    Price = 10,
+                    Mrp = 20,
+                    Sku = "BYM-8020-20G-TRIAL"
+                });
+                db.SaveChanges();
+            }
+
             if (db.Products.Count() >= 9) return;
 
             var defaultGrinds = new List<string>
@@ -226,7 +241,8 @@ namespace BymoorCoffee.Api.Data
                 {
                     new() { Weight = "250 g", Price = 210, Mrp = 320, Sku = "BYM-8020-250G" },
                     new() { Weight = "500 g", Price = 390, Mrp = 600, Sku = "BYM-8020-500G" },
-                    new() { Weight = "1 kg", Price = 740, Mrp = 1180, Sku = "BYM-8020-1KG" }
+                    new() { Weight = "1 kg", Price = 740, Mrp = 1180, Sku = "BYM-8020-1KG" },
+                    new() { Weight = "20 g Trial", Price = 10, Mrp = 20, Sku = "BYM-8020-20G-TRIAL" }
                 }
             };
 

@@ -40,7 +40,7 @@ function SectionHeading({
 }) {
   return (
     <Reveal className="mx-auto max-w-2xl text-center">
-      <span className={`eyebrow ${light ? "text-accent" : "text-secondary"}`}>{eyebrow}</span>
+      <span className={`eyebrow ${light ? "text-accent" : "text-secondary dark:text-gold"}`}>{eyebrow}</span>
       <h2
         className={`mt-4 font-display text-4xl leading-tight sm:text-5xl ${light ? "text-cream" : "text-foreground"}`}
       >
@@ -106,11 +106,11 @@ export function About() {
         </Reveal>
 
         <Reveal delay={120}>
-          <span className="eyebrow text-secondary">Our Heritage</span>
+          <span className="eyebrow text-secondary dark:text-gold">Our Heritage</span>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
             Under the thick shade of coffee gardens...
           </h2>
-          <p className="mt-2 font-display text-lg italic text-secondary/80">
+          <p className="mt-2 font-display text-lg italic text-secondary/85 dark:text-gold">
             "Nature brews the finest moments. In every cup, a promise of togetherness."
           </p>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
@@ -124,11 +124,13 @@ export function About() {
             with warmth and soul.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 90}>
-                <div className="rounded-2xl border border-border bg-card p-5">
-                  <p className="font-display text-3xl text-secondary">{s.value}</p>
+                <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                  <p className="font-display text-xl sm:text-3xl font-bold text-secondary dark:text-gold break-words">
+                    {s.value}
+                  </p>
                   <p className="mt-1 text-xs text-muted-foreground">{s.label}</p>
                 </div>
               </Reveal>
@@ -260,12 +262,12 @@ export function Products() {
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-2xl">{p.name}</h3>
-                  <p className="eyebrow mt-1 text-secondary font-semibold">{p.weight}</p>
+                  <p className="eyebrow mt-1 text-secondary dark:text-gold font-semibold">{p.weight}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {p.note}
                   </p>
                   <div className="mt-5 flex items-baseline gap-3">
-                    <span className="font-display text-3xl text-secondary">₹{p.price}</span>
+                    <span className="font-display text-3xl text-secondary dark:text-gold">₹{p.price}</span>
                     <span className="text-sm text-muted-foreground line-through">₹{p.mrp}</span>
                     <span className="text-xs font-semibold text-accent">35% OFF</span>
                   </div>
@@ -284,7 +286,7 @@ export function Products() {
                       href={waLink(`Tell me more about ${p.name} ${p.weight}.`)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-secondary hover:text-secondary"
+                      className="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-secondary hover:text-secondary dark:hover:border-gold dark:hover:text-gold"
                     >
                       Enquire
                     </a>
@@ -361,7 +363,7 @@ export function Difference() {
           />
         </Reveal>
         <Reveal delay={120}>
-          <span className="eyebrow text-secondary">The Bymoor Difference</span>
+          <span className="eyebrow text-secondary dark:text-gold">The Bymoor Difference</span>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
             More than just coffee... it's a feeling of home
           </h2>
@@ -374,7 +376,7 @@ export function Difference() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {benefits.map((b) => (
               <li key={b} className="flex items-start gap-3 text-sm">
-                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary/12 text-secondary">
+                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary/12 dark:bg-gold/15 text-secondary dark:text-gold">
                   <Leaf className="size-3.5" />
                 </span>
                 {b}
@@ -552,9 +554,9 @@ export function Faq() {
               >
                 <span className="font-display text-lg">{f.q}</span>
                 {open === i ? (
-                  <Minus className="size-4 shrink-0 text-secondary" />
+                  <Minus className="size-4 shrink-0 text-secondary dark:text-gold" />
                 ) : (
-                  <Plus className="size-4 shrink-0 text-secondary" />
+                  <Plus className="size-4 shrink-0 text-secondary dark:text-gold" />
                 )}
               </button>
               {open === i && (

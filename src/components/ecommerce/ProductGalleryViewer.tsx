@@ -7,6 +7,7 @@ interface ProductGalleryViewerProps {
   product: Product;
   aspectClass?: string;
   roundedClass?: string;
+  sideZoomBreakpoint?: "md" | "lg";
   topRightSlot?: React.ReactNode;
 }
 
@@ -20,6 +21,7 @@ export function ProductGalleryViewer({
   product,
   aspectClass = "aspect-square",
   roundedClass = "rounded-2xl",
+  sideZoomBreakpoint = "lg",
   topRightSlot,
 }: ProductGalleryViewerProps) {
   const slides = getProductGallery(product);
@@ -51,6 +53,8 @@ export function ProductGalleryViewer({
 
   const lensLeft = Math.min(82, Math.max(18, zoomPos.x));
   const lensTop = Math.min(82, Math.max(18, zoomPos.y));
+  const sideVisibleClass =
+    sideZoomBreakpoint === "md" ? "hidden md:block" : "hidden lg:block";
 
   return (
     <div className="relative w-full">
@@ -95,7 +99,7 @@ export function ProductGalleryViewer({
             <div
               aria-hidden="true"
               style={{ left: `${lensLeft}%`, top: `${lensTop}%` }}
-              className="pointer-events-none hidden md:block absolute size-28 -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-primary/70 dark:border-gold/80 bg-background/20 backdrop-blur-[0.5px] shadow-sm"
+              className={`pointer-events-none ${sideVisibleClass} absolute size-28 -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-primary/70 dark:border-gold/80 bg-background/20 backdrop-blur-[0.5px] shadow-sm`}
             />
           )}
 
@@ -124,10 +128,10 @@ export function ProductGalleryViewer({
           {/* Subtle Hover-to-Zoom Hint Pill bottom-right */}
           <span className="pointer-events-none absolute bottom-3 right-3.5 inline-flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-0.5 text-[0.62rem] font-semibold text-foreground border border-border/60 backdrop-blur-sm shadow-xs">
             <ZoomIn className="size-3 text-primary dark:text-gold" />
-            <span className="hidden md:inline">
+            <span className={sideZoomBreakpoint === "md" ? "hidden md:inline" : "hidden lg:inline"}>
               {isClickZoom ? "Click to reset" : "Hover to zoom"}
             </span>
-            <span className="md:hidden">
+            <span className={sideZoomBreakpoint === "md" ? "md:hidden" : "lg:hidden"}>
               {isClickZoom ? "Tap to reset" : "Tap to zoom"}
             </span>
           </span>
@@ -169,7 +173,7 @@ export function ProductGalleryViewer({
         {isHoverZoom && !isClickZoom && (
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute left-[calc(100%+18px)] top-0 z-40 h-full w-[330px] lg:w-[360px] overflow-hidden rounded-2xl border-2 border-primary/35 dark:border-gold/45 bg-card shadow-2xl"
+            className={`pointer-events-none ${sideVisibleClass} absolute left-[calc(100%+18px)] top-0 z-40 h-full w-[330px] lg:w-[360px] overflow-hidden rounded-2xl border-2 border-primary/35 dark:border-gold/45 bg-card shadow-2xl`}
           >
             <img
               src={activeImgUrl}

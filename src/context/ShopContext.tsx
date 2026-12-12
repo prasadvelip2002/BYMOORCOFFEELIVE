@@ -1,12 +1,14 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { CartItem, Product, DeliveryAddress, Order, Coupon, GrindType, UserProfile } from "@/types/ecommerce";
-import { AVAILABLE_COUPONS } from "@/data/products";
-import { createOrderOnApi, syncUserLoginToApi } from "@/lib/api";
+import { AVAILABLE_COUPONS, PRODUCTS } from "@/data/products";
+import { createOrderOnApi, fetchProductsFromApi, syncUserLoginToApi } from "@/lib/api";
 import { toast } from "sonner";
 
 interface ShopContextType {
   cart: CartItem[];
-  wishlist: string[]; // product IDs
+  wishlist: string[]; // product IDs or slugs
+  wishlistProducts: Product[];
+  catalogProducts: Product[];
   savedAddress: DeliveryAddress | null;
   orders: Order[];
   appliedCoupon: Coupon | null;
@@ -17,6 +19,7 @@ interface ShopContextType {
   isCheckoutOpen: boolean;
   isAuthModalOpen: boolean;
   isSearchModalOpen: boolean;
+  isOrdersOpen: boolean;
   activeOrder: Order | null;
   quickViewProduct: Product | null;
   
@@ -51,6 +54,7 @@ interface ShopContextType {
   setIsCheckoutOpen: (open: boolean) => void;
   setIsAuthModalOpen: (open: boolean) => void;
   setIsSearchModalOpen: (open: boolean) => void;
+  setIsOrdersOpen: (open: boolean) => void;
   setActiveOrder: (order: Order | null) => void;
   setQuickViewProduct: (product: Product | null) => void;
   buyNow: (
@@ -154,13 +158,91 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>(PRODUCTS);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
   const [activeOrder, setActiveOrder] = useState<Order | null>(null);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  const hasOpenOverlay = Boolean(
+    isCartOpen ||
+      isWishlistOpen ||
+      isCheckoutOpen ||
+      isAuthModalOpen ||
+      isSearchModalOpen ||
+      isOrdersOpen ||
+      activeOrder ||
+      quickViewProduct
+  );
+  const hasOpenOverlayRef = useRef(hasOpenOverlay);
+  hasOpenOverlayRef.current = hasOpenOverlay;
+  const closingFromPopstateRef = useRef(false);
+  const overlaySentinelPathRef = useRef<string | null>(null);
+
+  // Close open drawers/modals when mobile hardware/gesture Back button is pressed
+  // instead of exiting the application.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      if (!hasOpenOverlayRef.current) return;
+      closingFromPopstateRef.current = true;
+      overlaySentinelPathRef.current = null;
+      setIsCartOpen(false);
+      setIsWishlistOpen(false);
+      setIsCheckoutOpen(false);
+      setIsAuthModalOpen(false);
+      setIsSearchModalOpen(false);
+      setIsOrdersOpen(false);
+      setActiveOrder(null);
+      setQuickViewProduct(null);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const currentUrl = window.location.pathname + window.location.search;
+    if (hasOpenOverlay) {
+      if (!window.history.state?.__bymoorOverlay) {
+        overlaySentinelPathRef.current = currentUrl;
+        window.history.pushState(
+          { ...(window.history.state ?? {}), __bymoorOverlay: true },
+          ""
+        );
+      }
+      closingFromPopstateRef.current = false;
+      return;
+    }
+
+    if (
+      !closingFromPopstateRef.current &&
+      window.history.state?.__bymoorOverlay &&
+      overlaySentinelPathRef.current === currentUrl
+    ) {
+      overlaySentinelPathRef.current = null;
+      window.history.back();
+    } else {
+      closingFromPopstateRef.current = false;
+      overlaySentinelPathRef.current = null;
+    }
+  }, [hasOpenOverlay]);
+
+  // Keep catalog synced with backend API & local custom products so Wishlist
+  // resolves both static products, live DB UUIDs, and admin-created items.
+  useEffect(() => {
+    void fetchProductsFromApi().then(setCatalogProducts);
+  }, []);
+
+  useEffect(() => {
+    if (isWishlistOpen) {
+      void fetchProductsFromApi().then(setCatalogProducts);
+    }
+  }, [isWishlistOpen]);
 
   // Sync theme to HTML class
   useEffect(() => {
@@ -305,7 +387,9 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const mrpTotal = cart.reduce((acc, item) => acc + item.mrp * item.quantity, 0);
 
   const couponDiscount = appliedCoupon ? Math.round((subtotal * appliedCoupon.discountPercent) / 100) : 0;
-  const shippingFee = subtotal === 0 || subtotal >= 499 ? 0 : 50;
+  const isTrialSampleOnly =
+    cart.length > 0 && cart.every((item) => item.weight.toLowerCase().includes("trial"));
+  const shippingFee = subtotal === 0 || subtotal >= 499 || isTrialSampleOnly ? 0 : 50;
   const total = Math.max(0, subtotal - couponDiscount + shippingFee);
   const discount = mrpTotal > subtotal ? mrpTotal - subtotal : 0;
   const totalSavings = discount + couponDiscount;
@@ -442,22 +526,30 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setCart([]);
   };
 
+  const wishlistProducts = catalogProducts.filter(
+    (p) => wishlist.includes(p.id) || wishlist.includes(p.slug)
+  );
+
   const toggleWishlist = (product: Product) => {
     setWishlist((prev) => {
-      const exists = prev.includes(product.id);
+      const exists = prev.includes(product.id) || prev.includes(product.slug);
       if (exists) {
         toast.info(`Removed ${product.name} from Wishlist`);
-        return prev.filter((id) => id !== product.id);
+        return prev.filter((id) => id !== product.id && id !== product.slug);
       } else {
         toast.success(`Added to Wishlist!`, {
           description: product.name,
         });
-        return [...prev, product.id];
+        return [...prev, product.slug];
       }
     });
   };
 
-  const isInWishlist = (productId: string) => wishlist.includes(productId);
+  const isInWishlist = (productId: string) => {
+    if (wishlist.includes(productId)) return true;
+    const match = catalogProducts.find((p) => p.id === productId || p.slug === productId);
+    return match ? wishlist.includes(match.id) || wishlist.includes(match.slug) : false;
+  };
 
   const saveAddress = (address: DeliveryAddress) => {
     setSavedAddress(address);
@@ -575,6 +667,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       value={{
         cart,
         wishlist,
+        wishlistProducts,
+        catalogProducts,
         savedAddress,
         orders,
         appliedCoupon,
@@ -585,6 +679,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         isCheckoutOpen,
         isAuthModalOpen,
         isSearchModalOpen,
+        isOrdersOpen,
         activeOrder,
         quickViewProduct,
         addToCart,
@@ -607,6 +702,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setIsCheckoutOpen,
         setIsAuthModalOpen,
         setIsSearchModalOpen,
+        setIsOrdersOpen,
         setActiveOrder,
         setQuickViewProduct,
         totalItemsCount,

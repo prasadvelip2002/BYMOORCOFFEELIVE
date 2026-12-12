@@ -41,9 +41,9 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative mt-[82px] sm:mt-[92px] overflow-hidden bg-blush border-b border-border"
+      className="relative mt-[98px] sm:mt-[106px] overflow-hidden bg-blush border-b border-border"
     >
-      <div className="relative min-h-[450px] sm:min-h-[520px] lg:min-h-[580px] flex items-center bg-cream dark:bg-espresso">
+      <div className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex items-end lg:items-center bg-cream dark:bg-espresso">
         {/* Continuous Crystal-Clear Hero Video Positioned Clearly on Right */}
         <video
           ref={videoRef}
@@ -79,7 +79,7 @@ export function Hero() {
         </svg>
 
         {/* Crisp Editorial Content Matching Design Reference */}
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 py-14 sm:py-20 lg:px-14">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-20 pb-10 sm:py-20 lg:px-14">
           <div className="max-w-xl">
             <span className="eyebrow block text-coffee dark:text-rose tracking-[0.22em]">
               ESTATE GROWN · SMALL BATCH ROASTED

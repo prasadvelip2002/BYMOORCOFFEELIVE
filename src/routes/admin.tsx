@@ -888,14 +888,14 @@ function AdminDashboardPage() {
                 <div className="rounded-2xl border border-border bg-card p-5 shadow-sm flex items-start justify-between">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">Franchise &amp; B2B Leads</p>
-                    <p className="mt-1 font-display text-3xl font-bold text-secondary">
+                    <p className="mt-1 font-display text-3xl font-bold text-secondary dark:text-gold">
                       {inquiries.length}
                     </p>
-                    <p className="mt-1.5 text-[0.72rem] text-amber-700 font-semibold">
+                    <p className="mt-1.5 text-[0.72rem] text-amber-700 dark:text-amber-400 font-semibold">
                       {kpis.newLeads} awaiting first callback
                     </p>
                   </div>
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-secondary/15 text-secondary">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-secondary/15 dark:bg-gold/15 text-secondary dark:text-gold">
                     <Users className="size-5" />
                   </div>
                 </div>
@@ -1169,7 +1169,7 @@ function AdminDashboardPage() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="font-mono font-bold text-secondary">
+                              <span className="font-mono font-bold text-secondary dark:text-gold">
                                 ₹{ord.total}
                               </span>
                               <a
@@ -1282,7 +1282,7 @@ function AdminDashboardPage() {
                           </p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono font-bold text-secondary">
+                          <span className="font-mono font-bold text-secondary dark:text-gold">
                             ₹{ord.total}
                           </span>
                           <select

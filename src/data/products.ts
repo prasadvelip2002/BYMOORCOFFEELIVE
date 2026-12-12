@@ -41,6 +41,7 @@ export const PRODUCTS: Product[] = [
       { weight: "250 g", price: 210, mrp: 320 },
       { weight: "500 g", price: 390, mrp: 600 },
       { weight: "1 kg", price: 740, mrp: 1180 },
+      { weight: "20 g Trial", price: 10, mrp: 20 },
     ],
     availableGrinds: DEFAULT_GRINDS,
     image: bymoorPouchStudio,

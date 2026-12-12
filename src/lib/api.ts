@@ -121,12 +121,27 @@ function mapBackendProduct(raw: BackendProductDto): Product {
     elevation: raw.elevation ?? staticMatch?.elevation ?? "4,200 ft",
     origin: raw.origin ?? staticMatch?.origin ?? "Chikmagalur, Karnataka",
     blendRatio: raw.blendRatio ?? staticMatch?.blendRatio ?? "80:20",
-    variants:
-      raw.variants && raw.variants.length > 0
-        ? [...raw.variants]
-            .map((v) => ({ weight: v.weight, price: Number(v.price), mrp: Number(v.mrp) }))
-            .sort((a, b) => a.price - b.price)
-        : staticMatch?.variants ?? [{ weight: "250 g", price: 249, mrp: 299 }],
+    variants: (() => {
+      const baseVariants =
+        raw.variants && raw.variants.length > 0
+          ? [...raw.variants]
+              .map((v) => ({ weight: v.weight, price: Number(v.price), mrp: Number(v.mrp) }))
+              .sort((a, b) => a.price - b.price)
+          : staticMatch?.variants ?? [{ weight: "250 g", price: 249, mrp: 299 }];
+
+      if (
+        raw.slug === "bymoor-royal-reserve-filter-coffee" &&
+        !baseVariants.some((v) => v.weight.toLowerCase().includes("trial"))
+      ) {
+        baseVariants.push({ weight: "20 g Trial", price: 10, mrp: 20 });
+      }
+
+      // Put normal packs first (e.g. 250g -> 500g -> 1kg) and keep Trial pill crisp at end
+      return [
+        ...baseVariants.filter((v) => !v.weight.toLowerCase().includes("trial")),
+        ...baseVariants.filter((v) => v.weight.toLowerCase().includes("trial")),
+      ];
+    })(),
     availableGrinds:
       raw.availableGrinds && raw.availableGrinds.length > 0
         ? (raw.availableGrinds as Product["availableGrinds"])

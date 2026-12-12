@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
+import chikmagalurEstate from "@/assets/estate/chikmagalur-misty-estate.jpg";
 import singlePack1 from "@/assets/customer/single-pack1.png";
 import logoDark from "@/assets/customer/logo-dark.jpeg";
 import logoLight from "@/assets/customer/logo-light.jpeg";
@@ -136,8 +137,8 @@ function AboutPage() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-espresso py-16 sm:py-24 text-white">
         <img
-          src={packHills}
-          alt="Bymoor Coffee Chikkamagaluru mountain estate packs"
+          src={chikmagalurEstate}
+          alt="Bymoor Coffee misty Chikkamagaluru estate hills"
           className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">

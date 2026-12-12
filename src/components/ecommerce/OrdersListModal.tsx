@@ -133,7 +133,7 @@ export function OrdersListModal({
                           setActiveOrder(order);
                           onClose();
                         }}
-                        className="inline-flex items-center gap-1 font-semibold text-secondary hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-secondary dark:text-gold hover:underline"
                       >
                         <span>View Details & Track</span>
                         <ChevronRight className="size-3.5" />

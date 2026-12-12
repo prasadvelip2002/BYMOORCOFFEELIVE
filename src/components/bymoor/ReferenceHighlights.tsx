@@ -126,7 +126,7 @@ export function BlendRatioGuide() {
                   <h3 className="mt-4 font-display text-xl font-bold text-foreground group-hover:text-accent transition-colors">
                     {item.name}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-secondary">
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-secondary dark:text-gold">
                     {item.strength}
                   </p>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">

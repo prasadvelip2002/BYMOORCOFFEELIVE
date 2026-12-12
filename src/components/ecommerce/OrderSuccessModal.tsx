@@ -214,7 +214,7 @@ export function OrderSuccessModal() {
                     </span>
                   )}
                 </span>
-                <span className="text-base font-bold text-secondary font-display">
+                <span className="text-base font-bold text-secondary dark:text-gold font-display">
                   Total: ₹{activeOrder.total}
                 </span>
               </div>
