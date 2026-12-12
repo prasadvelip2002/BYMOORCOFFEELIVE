@@ -59,20 +59,25 @@ export function ProductQuickViewModal() {
         onClick={() => setQuickViewProduct(null)}
       />
 
-      <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
-        <div className="relative w-full max-w-3xl transform overflow-hidden rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
+      <div className="flex min-h-full items-center justify-center p-2.5 text-center sm:p-6">
+        <div className="relative w-full max-w-3xl transform overflow-hidden rounded-2xl sm:rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
           {/* Close button */}
           <button
             onClick={() => setQuickViewProduct(null)}
-            className="absolute right-4 top-4 z-10 rounded-full bg-background/80 p-2 text-foreground backdrop-blur-md hover:bg-background transition-colors"
+            aria-label="Close Quick View"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 rounded-full bg-background/85 p-2 text-foreground backdrop-blur-md hover:bg-background transition-colors shadow-sm"
           >
             <X className="size-5" />
           </button>
 
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Image Gallery (Flipkart-style 4-thumbnail switcher) & Highlights */}
-            <div className="relative bg-muted/40 p-6 flex flex-col justify-between gap-4">
-              <ProductGalleryViewer product={quickViewProduct} aspectClass="aspect-square" />
+            <div className="relative bg-muted/40 p-4 sm:p-6 flex flex-col justify-between gap-4">
+              <ProductGalleryViewer
+                product={quickViewProduct}
+                aspectClass="aspect-[4/3] md:aspect-square"
+                sideZoomBreakpoint="md"
+              />
 
               {/* Coffee Profile Pills */}
               <div className="grid grid-cols-2 gap-2.5 text-xs">

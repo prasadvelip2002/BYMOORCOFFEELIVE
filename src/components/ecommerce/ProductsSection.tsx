@@ -206,8 +206,8 @@ export function ProductsSection({
           </p>
         </div>
 
-        {/* Levista-Style Visual Image Category Tabs (Interactive Filter on BOTH Home & /shop) */}
-        <div className="mt-8 flex items-end justify-start sm:justify-center gap-4 sm:gap-8 overflow-x-auto pt-2 pb-2 px-2">
+        {/* Levista-Style Visual Image Category Tabs (Swipeable on mobile/tablet, centered on desktop) */}
+        <div className="mt-7 sm:mt-8 flex items-end justify-start lg:justify-center gap-4 sm:gap-7 lg:gap-8 overflow-x-auto pt-2 pb-2 px-2">
           {CATEGORY_TABS.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
@@ -412,17 +412,17 @@ export function ProductsSection({
                       </span>
                     </div>
 
-                    {/* Cohesive Two-Button Action Row: Solid Primary Add to Cart + Outlined Buy Now */}
-                    <div className="mt-auto pt-3 grid grid-cols-2 gap-1.5">
+                    {/* Responsive Action Row: Full-width stacked on <640px phones, side-by-side on sm+ */}
+                    <div className="mt-auto pt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() =>
                           addToCart(product, currentVariant.weight, currentGrind, 1, true)
                         }
-                        className="inline-flex h-9 items-center justify-center gap-1 rounded-md bg-primary px-2 text-[0.7rem] font-semibold text-primary-foreground shadow-xs transition-all hover:brightness-110 active:scale-[0.98]"
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-primary px-2.5 text-xs sm:text-[0.7rem] font-semibold text-primary-foreground shadow-xs transition-all hover:brightness-110 active:scale-[0.98]"
                       >
-                        <ShoppingBag className="size-3 shrink-0" />
-                        <span className="truncate">Add to Cart</span>
+                        <ShoppingBag className="size-3.5 sm:size-3 shrink-0" />
+                        <span>Add to Cart</span>
                       </button>
 
                       <button
@@ -430,10 +430,10 @@ export function ProductsSection({
                         onClick={() =>
                           buyNow(product, currentVariant.weight, currentGrind, 1)
                         }
-                        className="inline-flex h-9 items-center justify-center gap-1 rounded-md border border-primary/40 dark:border-gold/55 bg-card/70 px-2 text-[0.7rem] font-semibold text-primary dark:text-gold transition-all hover:bg-primary/8 dark:hover:bg-gold/12 active:scale-[0.98]"
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-primary/40 dark:border-gold/55 bg-card/70 px-2.5 text-xs sm:text-[0.7rem] font-semibold text-primary dark:text-gold transition-all hover:bg-primary/8 dark:hover:bg-gold/12 active:scale-[0.98]"
                       >
-                        <Zap className="size-3 shrink-0 text-gold" />
-                        <span className="truncate">Buy Now</span>
+                        <Zap className="size-3.5 sm:size-3 shrink-0 text-gold" />
+                        <span>Buy Now</span>
                       </button>
                     </div>
                   </div>
