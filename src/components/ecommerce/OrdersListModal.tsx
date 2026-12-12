@@ -1,13 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import { useShop } from "@/context/ShopContext";
 import {
   X,
   Package,
   Calendar,
   Truck,
-  ExternalLink,
   ChevronRight,
-  MessageCircle,
+  RefreshCw,
 } from "lucide-react";
 
 export function OrdersListModal({
@@ -17,7 +16,13 @@ export function OrdersListModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const { orders, setActiveOrder } = useShop();
+  const { orders, isOrdersLoading, refreshUserOrders, setActiveOrder, user } = useShop();
+
+  useEffect(() => {
+    if (isOpen && user?.email) {
+      void refreshUserOrders();
+    }
+  }, [isOpen, user?.email]);
 
   if (!isOpen) return null;
 
@@ -44,16 +49,35 @@ export function OrdersListModal({
                 </p>
               </div>
             </div>
-            <button
-              onClick={onClose}
-              className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-            >
-              <X className="size-5" />
-            </button>
+            <div className="flex items-center gap-2">
+              {user?.email && (
+                <button
+                  type="button"
+                  onClick={() => void refreshUserOrders()}
+                  disabled={isOrdersLoading}
+                  title="Refresh orders from server"
+                  aria-label="Refresh orders"
+                  className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50"
+                >
+                  <RefreshCw className={`size-4 ${isOrdersLoading ? "animate-spin text-accent" : ""}`} />
+                </button>
+              )}
+              <button
+                onClick={onClose}
+                className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
           </div>
 
-          <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
-            {orders.length === 0 ? (
+          <div className="p-4 sm:p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+            {isOrdersLoading && orders.length === 0 ? (
+              <div className="py-12 text-center space-y-3">
+                <RefreshCw className="size-8 mx-auto animate-spin text-accent" />
+                <p className="text-xs text-muted-foreground">Fetching your orders from Bymoor...</p>
+              </div>
+            ) : orders.length === 0 ? (
               <div className="py-12 text-center space-y-3">
                 <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-muted text-muted-foreground">
                   <Package className="size-8 stroke-1" />

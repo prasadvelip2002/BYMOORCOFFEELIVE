@@ -195,7 +195,7 @@ export function ProductsSection({
 
           <div className="mt-3 flex items-center justify-center gap-4 sm:gap-6">
             <MalnadCrestMotif />
-            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.55rem] font-bold uppercase tracking-[0.04em] leading-tight text-foreground">
+            <h2 className="font-display text-xl sm:text-3xl lg:text-[2.55rem] font-bold uppercase tracking-[0.04em] leading-tight text-foreground">
               Different Blends, Different Strengths
             </h2>
             <MalnadCrestMotif flip />
@@ -306,7 +306,7 @@ export function ProductsSection({
         )}
 
         {/* Levista-Style Compact 5-Column Product Grid: Clean studio tiles, -% pill, minimal text & single Add to Cart CTA */}
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
           {displayedProducts.map((product, i) => {
             const currentVariant = getVariant(product);
             const currentGrind = getGrind(product);

@@ -109,6 +109,7 @@ export interface CartItem {
   mrp: number;
   quantity: number;
   image: string;
+  selected?: boolean | undefined;
   purchasePlan?: "one-time" | "monthly" | undefined;
 }
 

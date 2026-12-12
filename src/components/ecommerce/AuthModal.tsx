@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useShop } from "@/context/ShopContext";
 import { triggerGoogleSignIn } from "@/lib/googleAuth";
 import {
@@ -30,8 +31,11 @@ export function AuthModal() {
     login,
     logout,
     orders,
+    isOrdersLoading,
+    refreshUserOrders,
     savedAddress,
     setActiveOrder,
+    setIsOrdersOpen,
   } = useShop();
 
   const [tab, setTab] = useState<"signin" | "register" | "forgot">("signin");
@@ -187,15 +191,22 @@ export function AuthModal() {
 
               {/* Account Quick Stats */}
               <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="p-3 rounded-2xl border border-border bg-background">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAuthModalOpen(false);
+                    setIsOrdersOpen(true);
+                  }}
+                  className="p-3 rounded-2xl border border-border bg-background hover:border-primary/50 hover:bg-muted/40 transition-colors cursor-pointer"
+                >
                   <Package className="size-4 text-accent mx-auto mb-1" />
                   <span className="font-display text-lg font-bold text-foreground block">
-                    {orders.length}
+                    {isOrdersLoading ? "..." : orders.length}
                   </span>
                   <span className="text-[0.68rem] text-muted-foreground uppercase font-semibold">
-                    Orders Placed
+                    Orders Placed ↗
                   </span>
-                </div>
+                </button>
                 <div className="p-3 rounded-2xl border border-border bg-background">
                   <Sparkles className="size-4 text-secondary dark:text-gold mx-auto mb-1" />
                   <span className="font-display text-lg font-bold text-secondary dark:text-gold block">
@@ -220,6 +231,36 @@ export function AuthModal() {
                   </p>
                 </div>
               )}
+
+              {/* View & Track Orders Shortcuts */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-muted/35 px-3.5 py-2.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAuthModalOpen(false);
+                    setIsOrdersOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-primary dark:text-gold hover:underline"
+                >
+                  <Package className="size-3.5" /> Open My Orders ({orders.length})
+                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => void refreshUserOrders()}
+                    className="text-[0.7rem] font-semibold text-muted-foreground hover:text-foreground underline"
+                  >
+                    {isOrdersLoading ? "Syncing..." : "Refresh"}
+                  </button>
+                  <Link
+                    to="/orders"
+                    onClick={() => setIsAuthModalOpen(false)}
+                    className="text-[0.7rem] font-semibold text-primary dark:text-gold hover:underline"
+                  >
+                    Track by ID →
+                  </Link>
+                </div>
+              </div>
 
               {/* Recent Orders List */}
               {orders.length > 0 && (

@@ -381,6 +381,7 @@ export async function createOrderOnApi(
     orderNumber?: string | undefined;
     paymentStatus?: string | undefined;
     razorpayPaymentId?: string | undefined;
+    userEmail?: string | undefined;
   }
 ): Promise<Order | null> {
   try {
@@ -389,6 +390,7 @@ export async function createOrderOnApi(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         userId,
+        userEmail: meta?.userEmail,
         orderNumber: meta?.orderNumber,
         paymentStatus: meta?.paymentStatus,
         razorpayPaymentId: meta?.razorpayPaymentId,
@@ -593,21 +595,107 @@ export interface BackendOrderSummary {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  shippingAddressJson?: string;
+  subtotal?: number;
+  discount?: number;
+  shippingFee?: number;
+  couponCode?: string;
   total: number;
   paymentMethod: string;
   paymentStatus: string;
+  razorpayPaymentId?: string;
   orderStatus: string;
   trackingNumber?: string;
   courierPartner?: string;
   estimatedDeliveryDate: string;
   createdAt: string;
   items: Array<{
+    productId?: string;
     name: string;
     weight: string;
     grind: string;
     price: number;
+    mrp?: number;
     quantity: number;
+    imageUrl?: string;
   }>;
+}
+
+const VALID_ORDER_STATUSES: Order["status"][] = [
+  "Order Confirmed",
+  "Roasting & Packing",
+  "Dispatched from Chikmagalur",
+  "Out for Delivery",
+  "Delivered",
+];
+
+export function mapBackendOrderToOrder(raw: BackendOrderSummary): Order {
+  let parsedAddr: DeliveryAddress = {
+    fullName: raw.customerName || "Customer",
+    phone: raw.customerPhone || "",
+    email: raw.customerEmail || "",
+    pincode: "",
+    flatHouse: "",
+    streetArea: "",
+    city: "Chikkamagaluru",
+    state: "Karnataka",
+    addressType: "home",
+  };
+  if (raw.shippingAddressJson) {
+    try {
+      const a = JSON.parse(raw.shippingAddressJson) as Partial<DeliveryAddress>;
+      parsedAddr = { ...parsedAddr, ...a };
+    } catch {
+      // keep fallback address fields
+    }
+  }
+
+  const normalizedStatus = VALID_ORDER_STATUSES.includes(raw.orderStatus as Order["status"])
+    ? (raw.orderStatus as Order["status"])
+    : "Order Confirmed";
+
+  const method = (raw.paymentMethod || "cod").toLowerCase();
+  const paymentMethod: Order["paymentMethod"] =
+    method === "razorpay" || method === "razorpay_link" ? method : "cod";
+
+  return {
+    id: raw.id,
+    orderNumber: raw.orderNumber,
+    createdAt: raw.createdAt,
+    items: (raw.items || []).map((item) => {
+      const matched = PRODUCTS.find(
+        (p) => p.id === item.productId || p.name.toLowerCase() === item.name.toLowerCase()
+      );
+      const rawImg = item.imageUrl || "";
+      const safeImage =
+        rawImg && !rawImg.startsWith("/assets/") && !rawImg.includes("unsplash.com")
+          ? rawImg
+          : matched?.image ?? PRODUCTS[0]?.image ?? "";
+      return {
+        productId: item.productId || matched?.id || item.name,
+        name: item.name,
+        weight: item.weight,
+        grind: item.grind,
+        price: Number(item.price),
+        mrp: Number(item.mrp ?? item.price),
+        quantity: item.quantity,
+        image: safeImage,
+      };
+    }),
+    shippingAddress: parsedAddr,
+    paymentMethod,
+    paymentStatus: (raw.paymentStatus || "").toLowerCase() === "paid" ? "paid" : "pending",
+    ...(raw.razorpayPaymentId ? { razorpayPaymentId: raw.razorpayPaymentId } : {}),
+    subtotal: Number(raw.subtotal ?? raw.total),
+    discount: Number(raw.discount ?? 0),
+    shippingFee: Number(raw.shippingFee ?? 0),
+    ...(raw.couponCode ? { couponCode: raw.couponCode } : {}),
+    total: Number(raw.total),
+    status: normalizedStatus,
+    ...(raw.trackingNumber ? { trackingNumber: raw.trackingNumber } : {}),
+    ...(raw.courierPartner ? { courierPartner: raw.courierPartner } : {}),
+    estimatedDeliveryDate: raw.estimatedDeliveryDate || "3–5 Business Days",
+  };
 }
 
 export async function fetchAllOrdersFromApi(): Promise<BackendOrderSummary[]> {

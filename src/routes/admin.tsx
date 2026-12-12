@@ -1078,7 +1078,7 @@ function AdminDashboardPage() {
             <div className="space-y-6">
               {/* Filter Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
-                <div className="relative flex-1 min-w-[220px]">
+                <div className="relative flex-1 w-full sm:w-auto sm:min-w-[220px]">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="text"
@@ -1227,7 +1227,7 @@ function AdminDashboardPage() {
                                 }))
                               }
                               placeholder="Enter AWB / Waybill (or auto via Shiprocket/Delhivery)"
-                              className="flex-1 min-w-[200px] rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-mono focus:border-accent focus:outline-none"
+                              className="flex-1 w-full sm:w-auto sm:min-w-[200px] rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-mono focus:border-accent focus:outline-none"
                             />
                             <button
                               type="button"

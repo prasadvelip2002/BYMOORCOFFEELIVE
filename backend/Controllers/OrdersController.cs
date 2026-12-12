@@ -102,12 +102,16 @@ namespace BymoorCoffee.Api.Controllers
                     ? "Paid"
                     : (req.PaymentStatus == "Verification Pending" ? "Verification Pending" : "Pending"));
 
+            var customerEmail = !string.IsNullOrWhiteSpace(req.UserEmail)
+                ? req.UserEmail.Trim().ToLowerInvariant()
+                : (req.Address.Email ?? string.Empty).Trim().ToLowerInvariant();
+
             var order = new Order
             {
                 OrderNumber = orderNumber,
                 UserId = parsedUserId,
                 CustomerName = req.Address.FullName,
-                CustomerEmail = req.Address.Email ?? string.Empty,
+                CustomerEmail = customerEmail,
                 CustomerPhone = req.Address.Phone,
                 ShippingAddressJson = JsonSerializer.Serialize(req.Address),
                 Subtotal = subtotal,
@@ -146,9 +150,20 @@ namespace BymoorCoffee.Api.Controllers
         [HttpGet("user/{email}")]
         public async Task<IActionResult> GetUserOrders(string email)
         {
+            var cleanEmail = (email ?? string.Empty).Trim().ToLowerInvariant();
+            if (string.IsNullOrEmpty(cleanEmail))
+                return Ok(Array.Empty<Order>());
+
+            var matchedUserIds = await _db.Users
+                .Where(u => u.Email.ToLower() == cleanEmail)
+                .Select(u => u.Id)
+                .ToListAsync();
+
             var orders = await _db.Orders
                 .Include(o => o.Items)
-                .Where(o => o.CustomerEmail.ToLower() == email.ToLower())
+                .Where(o =>
+                    o.CustomerEmail.ToLower() == cleanEmail ||
+                    (o.UserId != null && matchedUserIds.Contains(o.UserId.Value)))
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
 
