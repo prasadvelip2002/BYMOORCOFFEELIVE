@@ -27,6 +27,7 @@ export interface Product {
   variants: ProductVariant[];
   availableGrinds: GrindType[];
   image: string;
+  gallery?: string[];
   badge: string;
   rating: number;
   reviewsCount: number;

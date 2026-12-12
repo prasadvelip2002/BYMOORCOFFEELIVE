@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/bymoor/PageShell";
-import heroPlantation from "@/assets/hero-plantation.jpg";
-import storyHarvest from "@/assets/story-harvest.jpg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import bymoorProduct from "@/assets/bymoor-product.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
+import logoDark from "@/assets/customer/logo-dark.jpeg";
+import logoLight from "@/assets/customer/logo-light.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
 import {
   ArrowRight,
   Award,
@@ -63,36 +66,32 @@ const TIMELINE_MILESTONES = [
 
 const LEADERSHIP_AND_TEAM = [
   {
-    name: "Prasad Velip",
-    role: "Founder & Estate Sourcing Lead",
+    name: "Team Bymoor Estate Crew",
+    role: "Founders & Sourcing Partners",
     location: "Chikkamagaluru & Bengaluru",
-    bio: "Partners directly with Western Ghats growers to curate single-estate Arabica and signature South Indian filter blends.",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    bio: "Working directly with Western Ghats growers and leading daily small-batch filter coffee production under the Bymoor crest.",
+    image: teamBymoor,
   },
   {
-    name: "Raghavendra Gowda",
-    role: "Head Master Roaster",
-    location: "Chikkamagaluru Roastery",
-    bio: "18+ years crafting medium-dark South Indian filter roast curves for rich golden decoction and zero bitterness.",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+    name: "Live Tasting & Pop-Up Baristas",
+    role: "Community Experience Team",
+    location: "Bengaluru Events & Exhibitions",
+    bio: "Serving authentic brass davara-tumbler filter kaapi at weekend pop-ups—connecting souls and creating memories.",
+    image: popupStall,
   },
   {
-    name: "Kavitha Shetty",
-    role: "Quality & Cupping Specialist",
-    location: "Sensory & Brew Lab",
-    bio: "Leads daily cupping, screen-19 Mysore Nuggets grading, and grind calibration across filter, espresso, and cold brew.",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    name: "Chikkamagaluru Estate Craft",
+    role: "Single-Origin Quality Promise",
+    location: "Bababudangiri Ranges (4,200+ ft)",
+    bio: "Every green & gold 500g pouch is small-batch roasted and aroma-lock sealed for rich golden decoction and zero harshness.",
+    image: singlePack1,
   },
   {
-    name: "Estate Grower Collective",
-    role: "45+ Partner Shade Farms",
-    location: "Bababudangiri Ranges",
-    bio: "Generational farming families hand-picking only ripe red cherries during winter harvests for ethical, traceable quality.",
-    image:
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
+    name: "The Bymoor Heritage Seal",
+    role: "Pure · Premium · Timeless",
+    location: "Official Brand Emblem",
+    bio: "Rooted in warmth, togetherness, and authentic South Indian filter coffee heritage crafted for homes and cafés.",
+    image: logoDark,
   },
 ];
 
@@ -135,14 +134,14 @@ function AboutPage() {
   return (
     <PageShell topPadding>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#173D31] py-16 sm:py-24 text-white">
+      <section className="relative overflow-hidden bg-espresso py-16 sm:py-24 text-white">
         <img
-          src={heroPlantation}
-          alt="Misty Chikkamagaluru coffee plantation"
+          src={packHills}
+          alt="Bymoor Coffee Chikkamagaluru mountain estate packs"
           className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
-          <span className="eyebrow inline-flex items-center gap-2 text-[#F5B301]">
+          <span className="eyebrow inline-flex items-center gap-2 text-gold">
             <Sparkles className="size-3.5" /> PURE · PREMIUM · TIMELESS
           </span>
           <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
@@ -159,7 +158,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-2 items-center">
             <div className="space-y-5">
-              <span className="eyebrow text-[#174F40]">
+              <span className="eyebrow text-primary">
                 CHIKKAMAGALURU: WHERE OUR STORY IS WRITTEN
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground leading-tight">
@@ -174,7 +173,7 @@ function AboutPage() {
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="rounded-2xl border border-border bg-muted p-4">
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#174F40]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
                     4,200+ ft
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -182,7 +181,7 @@ function AboutPage() {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-border bg-muted p-4">
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#174F40]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
                     100%
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -194,25 +193,25 @@ function AboutPage() {
 
             {/* Interactive Estate & Roasting Video Showcase */}
             <div className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl">
-              <div className="relative aspect-video bg-[#173D31]">
+              <div className="relative aspect-video bg-espresso">
                 {playVideo ? (
                   <video
                     controls
                     autoPlay
                     playsInline
-                    poster={galleryRoasting}
+                    poster={packHills}
                     className="size-full object-cover"
                   >
                     <source
-                      src="https://videos.pexels.com/video-files/2849982/2849982-hd_1280_720_24fps.mp4"
+                      src="/videos/bymoor-live.mp4"
                       type="video/mp4"
                     />
                   </video>
                 ) : (
                   <>
                     <img
-                      src={galleryRoasting}
-                      alt="Inside Bymoor Coffee Roastery in Chikkamagaluru"
+                      src={packHills}
+                      alt="Bymoor Coffee Premium Chikkamagaluru Filter Coffee & Pop-Up Film"
                       className="size-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-6 text-center text-white">
@@ -220,15 +219,15 @@ function AboutPage() {
                         type="button"
                         onClick={() => setPlayVideo(true)}
                         aria-label="Play estate story video"
-                        className="flex size-16 sm:size-20 items-center justify-center rounded-full bg-[#174F40] text-white shadow-2xl border-2 border-white/40 hover:scale-110 transition-transform"
+                        className="flex size-16 sm:size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl border-2 border-white/40 hover:scale-110 transition-transform"
                       >
                         <Play className="size-7 sm:size-8 fill-white ml-1" />
                       </button>
                       <p className="mt-4 font-display text-lg sm:text-xl font-bold">
-                        Watch Our Harvest &amp; Roasting Film
+                        Watch Bymoor Live Showcase
                       </p>
                       <p className="text-xs text-white/80 mt-1">
-                        Inside Chikkamagaluru Estates &amp; Roastery (1:30)
+                        Chikkamagaluru Filter Coffee &amp; Live Pop-Up Moments
                       </p>
                     </div>
                   </>
@@ -240,10 +239,10 @@ function AboutPage() {
       </section>
 
       {/* A Timeline of Excellence */}
-      <section className="bg-[#FAF7F3] dark:bg-card py-14 sm:py-20 border-y border-border">
+      <section className="bg-cream dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-[#174F40]">A TIMELINE OF EXCELLENCE</span>
+            <span className="eyebrow text-primary">A TIMELINE OF EXCELLENCE</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
               The Chikkamagaluru Connection
             </h2>
@@ -256,7 +255,7 @@ function AboutPage() {
                 className="rounded-2xl border border-border bg-background p-5 sm:p-6 space-y-2.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#174F40] bg-[#E9F2EF] px-2.5 py-1 rounded-full">
+                  <span className="font-mono text-xs font-bold text-primary bg-muted px-2.5 py-1 rounded-full">
                     {m.era}
                   </span>
                   <span className="font-display text-2xl font-bold text-muted-foreground/30">
@@ -279,7 +278,7 @@ function AboutPage() {
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow inline-flex items-center gap-1.5 text-[#174F40]">
+            <span className="eyebrow inline-flex items-center gap-1.5 text-primary">
               <Users className="size-3.5" /> THE PEOPLE BEHIND EVERY CUP
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
@@ -308,7 +307,7 @@ function AboutPage() {
                   <h3 className="font-display text-sm sm:text-lg font-bold text-foreground">
                     {person.name}
                   </h3>
-                  <p className="text-[0.7rem] sm:text-xs font-semibold text-[#174F40] mt-0.5">
+                  <p className="text-[0.7rem] sm:text-xs font-semibold text-primary mt-0.5">
                     {person.role}
                   </p>
                   <p className="text-[0.65rem] text-muted-foreground mt-0.5">
@@ -325,10 +324,10 @@ function AboutPage() {
       </section>
 
       {/* The 5-Step Bymoor Process (GROWN -> HAND-PICKED -> PROCESSED -> GRADED -> CRAFTED) */}
-      <section className="bg-[#E9F2EF] dark:bg-card py-14 sm:py-20 border-y border-border">
+      <section className="bg-muted dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-[#174F40]">THE BYMOOR PROCESS</span>
+            <span className="eyebrow text-primary">THE BYMOOR PROCESS</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
               From Estate Cherry to Golden Decoction
             </h2>
@@ -342,10 +341,10 @@ function AboutPage() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-[#174F40] text-white">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                       <item.icon className="size-5" />
                     </span>
-                    <span className="font-mono text-xs font-bold text-[#174F40]">
+                    <span className="font-mono text-xs font-bold text-primary">
                       {item.step}
                     </span>
                   </div>
@@ -365,8 +364,8 @@ function AboutPage() {
       {/* Visual Estate Gallery & Explore CTA */}
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            {[heroPlantation, storyHarvest, galleryRoasting, bymoorProduct].map(
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-10">
+            {[singlePack1, packHills, popupStall, teamBymoor, packCloseup, logoLight].map(
               (img, idx) => (
                 <div
                   key={idx}
@@ -383,9 +382,9 @@ function AboutPage() {
             )}
           </div>
 
-          <div className="rounded-3xl bg-[#173D31] p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="rounded-3xl bg-espresso p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F5B301]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold">
                 <CheckCircle2 className="size-4" /> Fresh-Roasted &amp; Ready to Brew
               </span>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">
@@ -399,7 +398,7 @@ function AboutPage() {
               <Link
                 to="/shop"
                 search={{}}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-bold text-[#173D31] hover:bg-[#FAF7F3]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-bold text-espresso hover:bg-cream"
               >
                 <ShoppingBag className="size-4" /> Explore Our Products
               </Link>

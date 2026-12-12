@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useShop } from "@/context/ShopContext";
 import type { GrindType } from "@/types/ecommerce";
+import { ProductGalleryViewer } from "@/components/ecommerce/ProductGalleryViewer";
 import {
   X,
   Star,
@@ -69,30 +70,21 @@ export function ProductQuickViewModal() {
           </button>
 
           <div className="grid grid-cols-1 md:grid-cols-2">
-            {/* Image & Highlights */}
-            <div className="relative bg-muted/40 p-6 flex flex-col justify-between">
-              <div className="relative overflow-hidden rounded-2xl border border-border">
-                <img
-                  src={quickViewProduct.image}
-                  alt={quickViewProduct.name}
-                  className="h-80 w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-accent-foreground shadow-gold">
-                  {quickViewProduct.badge}
-                </span>
-              </div>
+            {/* Image Gallery (Flipkart-style 4-thumbnail switcher) & Highlights */}
+            <div className="relative bg-muted/40 p-6 flex flex-col justify-between gap-4">
+              <ProductGalleryViewer product={quickViewProduct} aspectClass="aspect-square" />
 
               {/* Coffee Profile Pills */}
-              <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl border border-border bg-background/80 p-2.5 flex items-center gap-2">
-                  <Coffee className="size-4 text-accent shrink-0" />
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl border border-border bg-card/85 p-2.5 flex items-center gap-2">
+                  <Coffee className="size-4 text-gold shrink-0" />
                   <div>
                     <span className="text-muted-foreground block text-[0.68rem]">Roast Level</span>
                     <strong className="text-foreground">{quickViewProduct.roastLevel}</strong>
                   </div>
                 </div>
-                <div className="rounded-xl border border-border bg-background/80 p-2.5 flex items-center gap-2">
-                  <Mountain className="size-4 text-secondary shrink-0" />
+                <div className="rounded-xl border border-border bg-card/85 p-2.5 flex items-center gap-2">
+                  <Mountain className="size-4 text-primary dark:text-gold shrink-0" />
                   <div>
                     <span className="text-muted-foreground block text-[0.68rem]">Elevation</span>
                     <strong className="text-foreground">{quickViewProduct.elevation}</strong>
@@ -126,13 +118,13 @@ export function ProductQuickViewModal() {
 
                 {/* Price */}
                 <div className="mt-4 flex items-baseline gap-3">
-                  <span className="font-display text-3xl font-bold text-secondary">
+                  <span className="font-display text-3xl font-bold text-foreground">
                     ₹{currentVariant.price}
                   </span>
                   <span className="text-sm text-muted-foreground line-through">
                     ₹{currentVariant.mrp}
                   </span>
-                  <span className="rounded-md bg-accent/20 px-2 py-0.5 text-xs font-bold text-accent">
+                  <span className="rounded-md bg-gold/18 px-2 py-0.5 text-xs font-bold text-coffee dark:text-gold">
                     {discountPercent}% OFF
                   </span>
                 </div>
@@ -166,8 +158,8 @@ export function ProductQuickViewModal() {
                         onClick={() => setSelectedWeight(v.weight)}
                         className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                           selectedWeight === v.weight
-                            ? "border-accent bg-accent text-accent-foreground shadow-sm"
-                            : "border-border bg-background text-foreground hover:border-accent/50"
+                            ? "border-primary bg-primary/10 text-primary dark:border-gold dark:bg-gold/15 dark:text-gold shadow-xs font-bold"
+                            : "border-border bg-background text-foreground hover:border-primary/45"
                         }`}
                       >
                         {v.weight} — ₹{v.price}
@@ -226,7 +218,7 @@ export function ProductQuickViewModal() {
                       addToCart(quickViewProduct, selectedWeight, selectedGrind, quantity, true);
                       setQuickViewProduct(null);
                     }}
-                    className="flex items-center justify-center gap-2 rounded-full border-2 border-primary bg-transparent py-3 text-xs sm:text-sm font-bold text-foreground hover:bg-primary hover:text-primary-foreground transition-all shadow-sm"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-xs sm:text-sm font-bold text-primary-foreground hover:brightness-110 transition-all shadow-sm"
                   >
                     <ShoppingBag className="size-4" /> Add to Cart
                   </button>
@@ -237,9 +229,9 @@ export function ProductQuickViewModal() {
                       buyNow(quickViewProduct, selectedWeight, selectedGrind, quantity);
                       setQuickViewProduct(null);
                     }}
-                    className="flex items-center justify-center gap-2 rounded-full bg-secondary py-3 text-xs sm:text-sm font-bold text-secondary-foreground hover:bg-secondary/90 transition-all shadow-md"
+                    className="flex items-center justify-center gap-2 rounded-xl border border-primary/40 dark:border-gold/55 bg-transparent py-3 text-xs sm:text-sm font-bold text-primary dark:text-gold hover:bg-primary/8 dark:hover:bg-gold/12 transition-all"
                   >
-                    <Zap className="size-4" /> Buy Now
+                    <Zap className="size-4 text-gold" /> Buy Now
                   </button>
                 </div>
 

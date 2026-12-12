@@ -7,66 +7,80 @@ import {
 import { Reveal } from "@/components/bymoor/Reveal";
 import {
   ArrowRight,
+  Award,
   Building2,
   Coffee,
+  CupSoda,
   Factory,
+  Gift,
   ShoppingBag,
+  Snowflake,
   Sparkles,
   Store,
 } from "lucide-react";
 
+const CATEGORY_ICONS = {
+  signature: Coffee,
+  "pure-arabica": Sparkles,
+  instant: CupSoda,
+  "cold-brew": Snowflake,
+  specialty: Award,
+  combos: Gift,
+} as const;
+
 export function ShopByCategoryStrip() {
   return (
-    <section className="bg-background py-14 lg:py-20">
+    <section className="bg-background py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="eyebrow inline-flex items-center gap-1.5 text-accent">
-              <Sparkles className="size-3.5" /> Shop By Category
+            <span className="eyebrow inline-flex items-center gap-1.5 text-coffee dark:text-gold">
+              <Sparkles className="size-3.5 text-gold" /> Shop By Category
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
+            <h2 className="mt-1.5 font-display text-2xl sm:text-4xl font-bold text-foreground">
               Explore Every Roast &amp; Format
             </h2>
           </div>
           <Link
             to="/shop"
             search={{}}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-gold hover:underline"
           >
             Browse All Coffees <ArrowRight className="size-4" />
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {SHOP_CATEGORIES.map((cat, idx) => (
-            <Reveal key={cat.id} delay={idx * 60}>
-              <Link
-                to="/shop"
-                search={{ category: cat.id }}
-                className="group block overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg h-full"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                  <img
-                    src={cat.image}
-                    alt={cat.title}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <span className="absolute left-2.5 top-2.5 rounded-full bg-espresso/90 px-2.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-accent">
-                    {cat.badge}
-                  </span>
-                </div>
-                <div className="p-3.5">
-                  <h3 className="font-display text-sm font-bold text-foreground group-hover:text-accent transition-colors line-clamp-1">
-                    {cat.title}
-                  </h3>
-                  <p className="mt-1 text-[0.7rem] text-muted-foreground line-clamp-2">
-                    {cat.subtitle}
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          {SHOP_CATEGORIES.map((cat, idx) => {
+            const Icon = CATEGORY_ICONS[cat.id] ?? Coffee;
+            return (
+              <Reveal key={cat.id} delay={idx * 50}>
+                <Link
+                  to="/shop"
+                  search={{ category: cat.id }}
+                  className="group flex flex-col justify-between rounded-2xl border border-sand/50 bg-card p-4 sm:p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md h-full"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-muted border border-sand/45 text-coffee transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="size-5" />
+                    </span>
+                    <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                  </div>
+                  <div className="mt-4">
+                    <span className="text-[0.6rem] font-bold uppercase tracking-wider text-gold">
+                      {cat.badge}
+                    </span>
+                    <h3 className="mt-0.5 font-display text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-1 text-[0.7rem] text-muted-foreground line-clamp-2">
+                      {cat.subtitle}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -103,7 +117,7 @@ export function BlendRatioGuide() {
               <Link
                 to="/products/$slug"
                 params={{ slug: item.slug }}
-                className="group flex h-full flex-col justify-between rounded-xl sm:rounded-2xl border border-border bg-card p-4 sm:p-6 transition-all hover:-translate-y-1 hover:border-[#174F40]/50 hover:shadow-md"
+                className="group flex h-full flex-col justify-between rounded-xl sm:rounded-2xl border border-border bg-card p-4 sm:p-6 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
               >
                 <div>
                   <span className="inline-block rounded-full bg-accent/15 px-3 py-1 font-mono text-xs font-bold text-accent">

@@ -30,6 +30,10 @@
   --color-gold-foreground: var(--gold-foreground);
   --color-forest: var(--forest);
   --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-coffee: var(--coffee);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
   --color-espresso: var(--espresso);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -43,85 +47,264 @@
 :root {
   --radius: 0.75rem;
 
-  /* Coffee Theme */
-  --espresso: #2B1B14;
-  --forest: #6B422C;
-  --cream: #F5EFE6;
-  --gold: #C58B52;
-  --gold-foreground: #2B1B14;
+  /* =========================================================================
+     BYMOOR COFFEE - BOTANICAL ESTATE BRAND (Light & Dark Master Palette)
+     ========================================================================= */
+  --forest: #183B2E;
+  --deep-green: #10271F;
+  --walnut: #493024;
+  --bronze: #B78A50;
+  --ivory: #F4EBDD;
 
-  --background: #F5EFE6;
-  --foreground: #2B1B14;
+  /* Semantic Component Aliases (mapped cleanly to Botanical Estate tokens) */
+  --espresso: #10271F;        /* Deep Green (Dark Footer & Strong Headings) */
+  --cream: #F4EBDD;           /* Ivory (Main Light Mode Background) */
+  --sand: #D8CBB7;            /* Warm Stone (Borders & Dividers) */
+  --coffee: #695344;          /* Walnut Muted (Body Copy / Subtitles) */
+  --blush: #EAE1D2;           /* Muted Ivory (Top Bar & Left Hero Base) */
+  --rose: #B78A50;            /* Warm Bronze (Highlights) */
+  --gold: #B78A50;            /* Bronze Gold (Icons / Accents) */
+  --gold-foreground: #10271F;
+
+  /* Light Mode */
+  --background: #F4EBDD;
+  --foreground: #183B2E;
 
   --card: #FFFFFF;
-  --card-foreground: #2B1B14;
+  --card-foreground: #183B2E;
 
   --popover: #FFFFFF;
-  --popover-foreground: #2B1B14;
+  --popover-foreground: #183B2E;
 
-  --primary: #6B422C;
+  --primary: #183B2E;
   --primary-foreground: #FFFFFF;
 
-  --secondary: #A66B3F;
+  --secondary: #493024;
   --secondary-foreground: #FFFFFF;
 
-  --muted: #F5EFE6;
-  --muted-foreground: #6B422C;
+  --muted: #EAE1D2;
+  --muted-foreground: #695344;
 
-  --accent: #C58B52;
-  --accent-foreground: #2B1B14;
+  --accent: #B78A50;
+  --accent-foreground: #10271F;
+
+  --destructive: #B83A32;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #D8CBB7;
+  --input: #D8CBB7;
+  --ring: #B78A50;
+
+  /* Gradients: feathered left-only fade on Hero so right-side video stays crystal clear */
+  --gradient-hero: linear-gradient(
+    90deg,
+    #EAE1D2 0%,
+    #F4EBDD 36%,
+    rgba(244, 235, 221, 0.82) 44%,
+    transparent 56%
+  );
+
+  --gradient-estate: linear-gradient(
+    135deg,
+    #10271F 0%,
+    #183B2E 55%,
+    #493024 100%
+  );
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    #B78A50 0%,
+    #D5AD70 100%
+  );
+
+  /* Shadows */
+  --shadow-luxe: 0 10px 40px -10px rgba(16, 39, 31, 0.16);
+  --shadow-gold: 0 4px 20px rgba(183, 138, 80, 0.22);
+}
+
+.dark {
+  /* Semantic Component Aliases (Dark Mode) */
+  --espresso: #10271F;        /* Deep Green (Dark Mode Main Background) */
+  --forest: #183B2E;          /* Forest Green (Cards & Elevated Surfaces) */
+  --cream: #F4EBDD;           /* Ivory Cream (Headings & Body Text) */
+  --sand: rgba(244, 235, 221, 0.14);
+  --coffee: #D5C3A6;          /* Warm Beige (Secondary Text) */
+  --blush: #183B2E;           /* Forest Surface (Top Bar & Left Hero Base) */
+  --rose: #D5AD70;            /* Light Bronze */
+  --gold: #B78A50;            /* Bronze Gold */
+  --gold-foreground: #10271F;
+
+  /* Dark Mode */
+  --background: #10271F;
+  --foreground: #F4EBDD;
+
+  --card: #183B2E;
+  --card-foreground: #F4EBDD;
+
+  --popover: #183B2E;
+  --popover-foreground: #F4EBDD;
+
+  --primary: #B78A50;
+  --primary-foreground: #10271F;
+
+  --secondary: #493024;
+  --secondary-foreground: #F4EBDD;
+
+  --muted: #24483A;
+  --muted-foreground: #D5C3A6;
+
+  --accent: #B78A50;
+  --accent-foreground: #10271F;
+
+  --destructive: #D45A50;
+  --destructive-foreground: #FFFFFF;
+
+  --border: rgba(244, 235, 221, 0.14);
+  --input: rgba(244, 235, 221, 0.18);
+  --ring: #B78A50;
+
+  /* Dark Mode Gradients */
+  --gradient-hero: linear-gradient(
+    90deg,
+    #10271F 0%,
+    #183B2E 36%,
+    rgba(24, 59, 46, 0.80) 44%,
+    transparent 56%
+  );
+
+  --gradient-estate: linear-gradient(
+    135deg,
+    #10271F 0%,
+    #183B2E 60%,
+    #493024 100%
+  );
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    #B78A50 0%,
+    #D5AD70 100%
+  );
+
+  /* Dark Mode Shadows */
+  --shadow-luxe: 0 10px 40px -10px rgba(0, 0, 0, 0.35);
+  --shadow-gold: 0 4px 20px rgba(183, 138, 80, 0.18);
+}
+
+/* ============================================================================
+   PREVIOUS THEME PRESET: ESPRESSO, CARAMEL & DUSTY ROSE (Commented Backup)
+   Legend:
+     Light: #3B2118 Cocoa, #B8754A Caramel, #FFF8EF Ivory, #E9D6C2 Sand,
+            #70452F Coffee, #F2D9D3 Blush, #D99A91 Dusty Rose, #C69A59 Gold
+     Dark:  #1A0F0C Espresso Black, #2E1B17 Mocha, #4B2A24 Rosewood,
+            #D99A91 Muted Rose, #FFF4E6 Ivory Cream, #D8C3B2 Warm Beige
+   To switch back: comment out the active Botanical Estate :root & .dark above
+   and remove only the outer comment wrapper around :root & .dark below.
+   ============================================================================
+:root {
+  --radius: 0.75rem;
+
+  --espresso: #3B2118;
+  --forest: #B8754A;
+  --cream: #FFF8EF;
+  --sand: #E9D6C2;
+  --coffee: #70452F;
+  --blush: #F2D9D3;
+  --rose: #D99A91;
+  --gold: #C69A59;
+  --gold-foreground: #3B2118;
+
+  --background: var(--cream);
+  --foreground: var(--espresso);
+
+  --card: #FFFFFF;
+  --card-foreground: var(--espresso);
+
+  --popover: #FFFFFF;
+  --popover-foreground: var(--espresso);
+
+  --primary: var(--forest);
+  --primary-foreground: #FFF8EF;
+
+  --secondary: var(--coffee);
+  --secondary-foreground: #FFF8EF;
+
+  --muted: #F5EAE0;
+  --muted-foreground: var(--coffee);
+
+  --accent: var(--gold);
+  --accent-foreground: var(--espresso);
 
   --destructive: #c5382e;
   --destructive-foreground: #FFFFFF;
 
-  --border: #E5D6C7;
-  --input: #E5D6C7;
-  --ring: #A66B3F;
+  --border: var(--sand);
+  --input: var(--sand);
+  --ring: var(--forest);
 
   --gradient-hero: linear-gradient(
     90deg,
-    rgba(43, 27, 20, 0.88) 0%,
-    rgba(107, 66, 44, 0.65) 55%,
-    rgba(166, 107, 63, 0.28) 100%
+    var(--blush) 0%,
+    var(--cream) 36%,
+    color-mix(in oklab, var(--cream) 82%, transparent) 44%,
+    transparent 56%
   );
 
   --gradient-gold: linear-gradient(
     100deg,
-    #6B422C,
-    #A66B3F 50%,
-    #C58B52
+    var(--forest),
+    var(--gold) 55%,
+    var(--rose)
   );
 
-  --shadow-luxe: 0 20px 50px -24px rgba(43, 27, 20, 0.18);
-  --shadow-gold: 0 12px 30px -14px rgba(166, 107, 63, 0.35);
+  --shadow-luxe: 0 20px 50px -24px rgba(59, 33, 24, 0.16);
+  --shadow-gold: 0 12px 30px -14px rgba(184, 117, 74, 0.35);
 }
 
 .dark {
-  --background: #2B1B14;
-  --foreground: #F5EFE6;
+  --espresso: #1A0F0C;
+  --forest: #D99A91;
+  --cream: #FFF4E6;
+  --sand: #4B2A24;
+  --coffee: #D8C3B2;
+  --blush: #2E1B17;
+  --rose: #D99A91;
+  --gold: #C69A59;
+  --gold-foreground: #1A0F0C;
 
-  --card: #39271F;
-  --card-foreground: #F5EFE6;
+  --background: #1A0F0C;
+  --foreground: #FFF4E6;
 
-  --popover: #39271F;
-  --popover-foreground: #F5EFE6;
+  --card: #2E1B17;
+  --card-foreground: #FFF4E6;
 
-  --primary: #C58B52;
-  --primary-foreground: #2B1B14;
+  --popover: #2E1B17;
+  --popover-foreground: #FFF4E6;
 
-  --secondary: #6B422C;
-  --secondary-foreground: #FFFFFF;
+  --primary: #D99A91;
+  --primary-foreground: #1A0F0C;
 
-  --muted: #39271F;
-  --muted-foreground: #D6B99D;
+  --secondary: #4B2A24;
+  --secondary-foreground: #FFF4E6;
 
-  --accent: #A66B3F;
-  --accent-foreground: #FFFFFF;
+  --muted: #2E1B17;
+  --muted-foreground: #D8C3B2;
 
-  --border: rgba(245, 239, 230, 0.12);
-  --input: rgba(245, 239, 230, 0.16);
-  --ring: #C58B52;
+  --accent: #C69A59;
+  --accent-foreground: #1A0F0C;
+
+  --border: #4B2A24;
+  --input: #4B2A24;
+  --ring: #D99A91;
+
+  --gradient-hero: linear-gradient(
+    90deg,
+    #1A0F0C 0%,
+    #2E1B17 36%,
+    rgba(46, 27, 23, 0.80) 44%,
+    transparent 56%
+  );
 }
+============================================================================ */
 
 @layer base {
   * {
@@ -180,6 +363,34 @@
   text-transform: uppercase;
 }
 
+@utility bg-botanical-lattice {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--border) 22%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      225deg,
+      color-mix(in oklab, var(--border) 22%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--border) 16%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      315deg,
+      color-mix(in oklab, var(--border) 16%, transparent) 25%,
+      var(--background) 25%
+    );
+  background-position: 16px 0, 16px 0, 0 0, 0 0;
+  background-size: 32px 32px;
+  background-repeat: repeat;
+}
+
 @keyframes bean-float {
   0% {
     transform: translateY(0) rotate(0deg);
@@ -214,6 +425,24 @@
   }
 }
 
+@keyframes marquee-y-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-y-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .animate-bean-float {
   animation: bean-float linear infinite;
 }
@@ -228,4 +457,39 @@
 
 .animate-marquee {
   animation: marquee-x 40s linear infinite;
+}
+
+.animate-marquee-y-up {
+  animation: marquee-y-up 24s linear infinite;
+}
+
+.animate-marquee-y-down {
+  animation: marquee-y-down 26s linear infinite;
+}
+
+.animate-marquee-y-up-slow {
+  animation: marquee-y-up 30s linear infinite;
+}
+
+.vertical-marquee-container:hover .animate-marquee-y-up,
+.vertical-marquee-container:hover .animate-marquee-y-down,
+.vertical-marquee-container:hover .animate-marquee-y-up-slow {
+  animation-play-state: paused;
+}
+
+.vertical-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
 }

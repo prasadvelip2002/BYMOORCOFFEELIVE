@@ -4,20 +4,15 @@ import { Hero } from "@/components/bymoor/Hero";
 import {
   About,
   Contact,
-  Difference,
   Faq,
-  Gallery,
-  Journey,
-  PromoBar,
   Testimonials,
-  WhyUs,
 } from "@/components/bymoor/sections";
 import {
   BlendRatioGuide,
-  MarketplaceBadges,
   PartnerShowcaseBanner,
-  ShopByCategoryStrip,
 } from "@/components/bymoor/ReferenceHighlights";
+import { ExperienceShowcase } from "@/components/bymoor/ExperienceShowcase";
+import { SipOfHeavenBanner } from "@/components/bymoor/SipOfHeavenBanner";
 import { ProductsSection } from "@/components/ecommerce/ProductsSection";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
 
@@ -67,19 +62,14 @@ function Index() {
   return (
     <PageShell>
       <Hero />
-      <PromoBar />
       <TrustBadges />
-      <ShopByCategoryStrip />
-      <ProductsSection limit={6} showExploreAll />
+      <ProductsSection limit={5} showExploreAll />
+      <SipOfHeavenBanner />
       <BlendRatioGuide />
       <About />
-      <WhyUs />
-      <Journey />
-      <Difference />
-      <MarketplaceBadges />
+      <ExperienceShowcase />
       <PartnerShowcaseBanner />
       <Testimonials />
-      <Gallery />
       <Faq />
       <Contact />
     </PageShell>

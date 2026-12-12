@@ -18,10 +18,12 @@ import {
 } from "lucide-react";
 import { submitInquiryToApi, subscribeNewsletterToApi } from "@/lib/api";
 import { toast } from "sonner";
-import storyHarvest from "@/assets/story-harvest.jpg";
-import galleryRoasting from "@/assets/gallery-roasting.jpg";
-import heroPlantation from "@/assets/hero-plantation.jpg";
-import productHero from "@/assets/product-hero.jpg";
+import singlePack1 from "@/assets/customer/single-pack1.png";
+import logoLight from "@/assets/customer/logo-light.jpeg";
+import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
+import packHills from "@/assets/customer/pack-hills.jpeg";
+import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import popupStall from "@/assets/customer/popup-stall.jpeg";
 import { Reveal } from "./Reveal";
 import { waLink } from "./WhatsAppFloat";
 
@@ -63,11 +65,11 @@ export function PromoBar() {
     "100% Arabica Bean + Chicory Blend",
   ];
   return (
-    <div className="overflow-hidden border-y border-[#174F40]/20 bg-[#174F40] py-3">
+    <div className="overflow-hidden border-y border-primary/20 bg-primary py-3">
       <div className="animate-marquee flex w-max gap-12 pr-12">
         {[...items, ...items, ...items, ...items].map((item, i) => (
           <span key={i} className="eyebrow flex items-center gap-3 text-white/95">
-            <Sparkles className="size-3.5 text-[#F5B301]" /> {item}
+            <Sparkles className="size-3.5 text-gold" /> {item}
           </span>
         ))}
       </div>
@@ -84,26 +86,22 @@ const stats = [
 
 export function About() {
   return (
-    <section id="about" className="bg-background py-24 lg:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-10">
+    <section id="about" className="bg-background py-16 lg:py-24 border-t border-border/60">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-10">
         <Reveal>
-          <div className="relative">
+          <div className="relative overflow-hidden rounded-[2rem] border border-sand/50 shadow-luxe bg-card">
             <img
-              src={storyHarvest}
-              alt="Coffee cherries maturing under shade trees in Chikkamagalur"
+              src={teamBymoor}
+              alt="Team Bymoor Coffee in Chikkamagaluru"
               loading="lazy"
               width={1200}
               height={1000}
-              className="rounded-[2rem] object-cover shadow-luxe"
+              className="aspect-[4/3] w-full object-cover object-top"
             />
-            <img
-              src={heroPlantation}
-              alt="Misty Chikkamagalur hills and coffee plantations"
-              loading="lazy"
-              width={1920}
-              height={1280}
-              className="absolute -bottom-10 -right-4 hidden w-52 rounded-2xl border-4 border-background object-cover shadow-luxe lg:block"
-            />
+            <div className="bg-espresso px-5 py-3 text-xs font-semibold text-cream flex items-center justify-between">
+              <span>Team Bymoor · Chikkamagaluru</span>
+              <span className="text-gold">Connecting Souls, Creating Memories</span>
+            </div>
           </div>
         </Reveal>
 
@@ -140,7 +138,7 @@ export function About() {
           <div className="mt-8">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 rounded-full bg-[#174F40] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#173d31] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground hover:opacity-90 transition-colors"
             >
               Read Full Estate Story &amp; Meet Our Team →
             </Link>
@@ -160,7 +158,7 @@ const reasons = [
 
 export function WhyUs() {
   return (
-    <section id="why" className="bg-[#FAF7F3] dark:bg-card py-20 lg:py-28 border-y border-border">
+    <section id="why" className="bg-cream dark:bg-card py-20 lg:py-28 border-y border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Why Choose Bymoor"
@@ -170,8 +168,8 @@ export function WhyUs() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={i * 100}>
-              <div className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#174F40]/50 hover:shadow-lg">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-[#E9F2EF] text-[#174F40] transition-colors group-hover:bg-[#174F40] group-hover:text-white">
+              <div className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-lg">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <r.icon className="size-5" />
                 </span>
                 <h3 className="mt-6 font-display text-xl font-bold text-foreground">{r.title}</h3>
@@ -193,7 +191,7 @@ const products = [
     mrp: 600,
     rating: 4.9,
     reviews: 148,
-    image: productHero,
+    image: singlePack1,
     badge: "Festive 35% OFF",
     note: "Our flagship pouch. 100% Arabica Bean + 20% Chicory Blend. Strong, smooth & soulful.",
   },
@@ -204,7 +202,7 @@ const products = [
     mrp: 320,
     rating: 4.8,
     reviews: 92,
-    image: galleryRoasting,
+    image: packHills,
     badge: "Save 35%",
     note: "Rich aroma and velvety body for your daily morning South Indian filter brew.",
   },
@@ -215,7 +213,7 @@ const products = [
     mrp: 1150,
     rating: 5.0,
     reviews: 115,
-    image: storyHarvest,
+    image: packCloseup,
     badge: "Best Value · 35% OFF",
     note: "Bring people closer. Double aroma-lock packs from the misty hills of Chikkamagalur.",
   },
@@ -354,8 +352,8 @@ export function Difference() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-10">
         <Reveal>
           <img
-            src={galleryRoasting}
-            alt="Freshly roasted filter coffee beans for Bymoor Coffee"
+            src={singlePack1}
+            alt="Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee"
             loading="lazy"
             width={1000}
             height={1200}
@@ -447,10 +445,10 @@ export function Testimonials() {
 }
 
 const gallery = [
-  { src: heroPlantation, alt: "Chikkamagalur plantation at sunrise", span: "md:row-span-2" },
-  { src: galleryRoasting, alt: "Roasting Bymoor coffee beans", span: "" },
-  { src: storyHarvest, alt: "Ripe coffee cherries on shade trees", span: "" },
-  { src: productHero, alt: "Bymoor Coffee 500g pouch and brass filter coffee tumbler", span: "md:row-span-2" },
+  { src: packHills, alt: "Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee packs in the hills", span: "md:row-span-2" },
+  { src: popupStall, alt: "Bymoor Coffee live pop-up stall and brass filter kaapi tasting bar", span: "" },
+  { src: teamBymoor, alt: "Team Bymoor — Connecting Souls, Creating Memories", span: "" },
+  { src: packCloseup, alt: "Bymoor Coffee 80:20 Arabica-Chicory 500g fresh-lock pouches", span: "md:row-span-2" },
 ];
 
 export function Gallery() {
@@ -458,24 +456,58 @@ export function Gallery() {
     <section id="gallery" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Gallery"
+          eyebrow="Gallery & Live Craft"
           title="From Estate to Tumbler"
-          sub="Experience the origin, the craft, and the timeless ritual of Bymoor Coffee."
+          sub="Real Chikkamagaluru pouches, our community filter coffee stalls, and the people behind Bymoor Coffee."
         />
         <div className="mt-14 grid auto-rows-[16rem] gap-5 md:grid-cols-3">
           {gallery.map((g, i) => (
             <Reveal key={g.alt} delay={i * 90} className={g.span}>
-              <div className="h-full overflow-hidden rounded-2xl">
+              <div className="h-full overflow-hidden rounded-2xl border border-border">
                 <img
                   src={g.src}
                   alt={g.alt}
                   loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 hover:scale-110"
+                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </Reveal>
           ))}
         </div>
+
+        {/* Live Video Showcase */}
+        <Reveal delay={180} className="mt-12">
+          <div className="overflow-hidden rounded-3xl border border-border bg-espresso text-cream shadow-luxe grid lg:grid-cols-5">
+            <div className="lg:col-span-3 aspect-video bg-black">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={popupStall}
+                className="size-full object-cover"
+              >
+                <source src="/videos/bymoor-live.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="lg:col-span-2 p-7 sm:p-9 flex flex-col justify-center space-y-4">
+              <span className="eyebrow text-accent">Bymoor Live Video</span>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                See Bymoor Coffee Brewed &amp; Shared Live
+              </h3>
+              <p className="text-sm text-cream/75 leading-relaxed">
+                Experience the aroma, community pop-up tastings, and authentic South Indian brass davara froth in action.
+              </p>
+              <div>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground hover:brightness-105 transition-all"
+                >
+                  Explore Full Story &amp; Gallery →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -496,7 +528,7 @@ const faqs = [
   },
   {
     q: "What is the shelf life and packaging?",
-    a: "Our coffee is packed in premium multi-layer matte black pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
+    a: "Our coffee is packed in signature estate-green multi-layer pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
   },
   {
     q: "How do I order and how fast is delivery?",
@@ -557,7 +589,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[#FAF7F3] dark:bg-card py-20 lg:py-28 border-t border-border">
+    <section id="contact" className="bg-cream dark:bg-card py-20 lg:py-28 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Order & Enquiries"
@@ -577,11 +609,11 @@ export function Contact() {
                   key={c.label}
                   className="flex items-start gap-4 rounded-2xl border border-border bg-background p-5"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E9F2EF] text-[#174F40]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-primary">
                     <c.icon className="size-4" />
                   </span>
                   <div>
-                    <p className="eyebrow text-[#174F40]">{c.label}</p>
+                    <p className="eyebrow text-primary">{c.label}</p>
                     <p className="mt-1 text-sm text-foreground">{c.value}</p>
                   </div>
                 </div>
@@ -607,32 +639,32 @@ export function Contact() {
                   { label: "Email", type: "email", name: "email" },
                 ].map((f) => (
                   <label key={f.name} className="block">
-                    <span className="eyebrow text-[#174F40]">{f.label}</span>
+                    <span className="eyebrow text-primary">{f.label}</span>
                     <input
                       required
                       type={f.type}
                       name={f.name}
                       maxLength={120}
-                      className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-[#174F40]"
+                      className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-primary"
                     />
                   </label>
                 ))}
                 <label className="block">
-                  <span className="eyebrow text-[#174F40]">Message / Order details</span>
+                  <span className="eyebrow text-primary">Message / Order details</span>
                   <textarea
                     required
                     name="message"
                     rows={4}
                     maxLength={1000}
                     placeholder="e.g. I want to order 2 packs of Bymoor 500g Filter Coffee with the 35% festive offer."
-                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-[#174F40]"
+                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </label>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-6 w-full rounded-full bg-[#174F40] px-6 py-4 text-sm font-semibold text-white hover:bg-[#173d31] transition-colors disabled:opacity-60"
+                className="mt-6 w-full rounded-full bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-colors disabled:opacity-60"
               >
                 {submitting ? "Sending..." : sent ? "Thank you — we'll be in touch!" : "Send Order Request"}
               </button>
@@ -642,7 +674,7 @@ export function Contact() {
                   href={waLink("Hello Bymoor Coffee! I would like to place an order.")}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#174F40] font-semibold underline"
+                  className="text-primary font-semibold underline"
                 >
                   Order on WhatsApp
                 </a>
@@ -709,10 +741,19 @@ export function Footer() {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-5 lg:px-10">
         <div className="lg:col-span-2">
-          <p className="font-display text-2xl text-cream">
-            Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
-          </p>
-          <p className="eyebrow mt-2 text-accent">Pure · Premium · Timeless</p>
+          <div className="flex items-center gap-3">
+            <img
+              src={logoLight}
+              alt="Bymoor Coffee Brand Emblem"
+              className="size-12 rounded-2xl bg-white p-1 object-contain border border-accent/60 shadow-md"
+            />
+            <div>
+              <p className="font-display text-2xl text-cream">
+                Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
+              </p>
+              <p className="eyebrow text-accent text-[0.65rem]">Connecting Souls, Creating Memories</p>
+            </div>
+          </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">
             Strong. Smooth. Soulful. Authentic South Indian filter coffee sourced from the
             misty shade-grown hills of Chikkamagaluru to your cup.
